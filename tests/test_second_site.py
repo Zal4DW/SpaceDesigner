@@ -40,6 +40,8 @@ def test_nottingham_builds_an_empty_shell_with_site_data(tmp_path):
     assert site["context"]["generated"] is True
     assert all((data / ph["file"]).exists() for ph in site["photos"])
     assert not (work / "options").exists()
+    gate = json.loads((work / "outputs" / "entry_egress.json").read_text())
+    assert gate["passed"] and {c["check"] for c in gate["checks"]} >= {"entrances", "egress doors"}
 
 
 def test_shell_views_stand_somewhere_walkable(synthetic):

@@ -1,0 +1,80 @@
+{
+ "gate": "entry and egress",
+ "passed": true,
+ "rules": {
+  "minEntrances": 1,
+  "minEgress": 2,
+  "minClearWidthMm": 750,
+  "onBoundaryToleranceMm": 150,
+  "labelLayer": null,
+  "exitLabelPattern": "FIRE EXIT",
+  "labelMatchMm": 2500,
+  "note": "Two independent escape routes: the north stair directly, and the two south stairs through the lift lobby. A door from the suite to the WC core (north-west corner of the core) is drawn on the brochure but leads to a dead-end core and is not counted."
+ },
+ "checks": [
+  {
+   "check": "opening types",
+   "status": "pass",
+   "detail": "2 openings typed as entrance, entrance-and-exit, fire-exit"
+  },
+  {
+   "check": "entrances",
+   "status": "pass",
+   "detail": "1 found, 1 required: CQ5W-EX-O01"
+  },
+  {
+   "check": "egress doors",
+   "status": "pass",
+   "detail": "2 found, 2 required: CQ5W-EX-O01, CQ5W-EX-O02"
+  },
+  {
+   "check": "clear width",
+   "status": "pass",
+   "detail": "all at least 750 mm"
+  },
+  {
+   "check": "on boundary",
+   "status": "pass",
+   "detail": "all jambs within 150 mm of the demise boundary"
+  }
+ ],
+ "warnings": [
+  "CQ5W-EX-O02 width 1000 mm is assumed",
+  "CQ5W-EX-O02 position is assumed",
+  "No labelLayer set: exit labels in the base were not cross-checked"
+ ],
+ "doors": [
+  {
+   "id": "CQ5W-EX-O01",
+   "type": "entrance-and-exit",
+   "name": "Lift lobby entrance",
+   "widthMm": 1144,
+   "offBoundaryMm": 0,
+   "recessMm": 0,
+   "midpoint": [
+    15818.5,
+    4624.0
+   ],
+   "widthAssumed": false,
+   "positionAssumed": false,
+   "roleAssumed": false
+  },
+  {
+   "id": "CQ5W-EX-O02",
+   "type": "fire-exit",
+   "name": "North stair door",
+   "widthMm": 1000,
+   "offBoundaryMm": 0,
+   "recessMm": 0,
+   "midpoint": [
+    30471.7,
+    40903.0
+   ],
+   "widthAssumed": true,
+   "positionAssumed": true,
+   "roleAssumed": false
+  }
+ ],
+ "exitLabels": [],
+ "note": "Concept design gate. Not a fire strategy, travel distance or building regulations assessment."
+}
