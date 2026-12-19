@@ -54,7 +54,8 @@
   "exitLabelPattern": "FIRE EXIT",
   "labelMatchMm": 2500,
   "designOccupancy": null,
-  "gridMm": 200
+  "gridMm": 200,
+  "minPassageMm": 300
  },
  "occupancy": {
   "design": 110,
@@ -101,7 +102,7 @@
   {
    "check": "every point reaches an exit",
    "status": "pass",
-   "detail": "0 of 16392 grid points cut off"
+   "detail": "0 of 16388 grid points cut off"
   },
   {
    "check": "travel distance",
@@ -132,7 +133,7 @@
   "Clear width is the door leaf less 75 mm for the stop and the open leaf",
   "Door swing at (38633, 30304), leaf 900 mm, near the boundary is not one of this space's openings",
   "Door swing at (38718, 28302), leaf 942 mm, near the boundary is not one of this space's openings",
-  "Travel is measured on the empty floor around columns on a 200 mm grid; partitions and furniture will lengthen it. Directions are judged by the straight bearing to each exit.",
+  "Travel is measured on the empty floor around columns on a 200 mm grid, ignoring gaps under 300 mm; partitions and furniture will lengthen it. Directions are judged by the straight bearing to each exit.",
   "Exits are measured to the suite doors. Onward escape (galleries, stairs, protected routes) belongs to the base building and is not checked here."
  ],
  "doors": [
@@ -249,7 +250,7 @@
  ],
  "travel": {
   "gridMm": 200,
-  "cells": 16392,
+  "cells": 16388,
   "unreachableCells": 0,
   "singleDirectionShare": 0.036,
   "worstTravelM": 16.93,

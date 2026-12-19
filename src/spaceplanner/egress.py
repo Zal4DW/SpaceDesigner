@@ -55,6 +55,7 @@ DEFAULTS = {
     "labelMatchMm": 2500,
     "designOccupancy": None,
     "gridMm": 200,
+    "minPassageMm": 300,
 }
 
 
@@ -114,7 +115,7 @@ def _moves(step: float) -> list[tuple[int, int, float, list[tuple[int, int]]]]:
     return moves
 
 
-def _walkable_grid(shell: Shell, step: float):
+def _walkable_grid(shell: Shell, step: float, min_passage_mm: float = 300.0):
     minx, miny, maxx, maxy = shell.boundary.bounds
     xs = np.arange(minx + step / 2, maxx, step)
     ys = np.arange(miny + step / 2, maxy, step)
@@ -122,6 +123,11 @@ def _walkable_grid(shell: Shell, step: float):
     floor = shell.boundary
     if shell.columns:
         floor = floor.difference(shapely.union_all([c.footprint() for c in shell.columns]))
+    if min_passage_mm > 0:
+        # Drop slivers no one can stand in, such as the gap between a column and
+        # the glazing, so they are not counted as cut off from the exits.
+        half = min_passage_mm / 2
+        floor = floor.buffer(-half, join_style="mitre").buffer(half, join_style="mitre")
     shapely.prepare(floor)
     return xs, ys, shapely.contains_xy(floor, gx, gy)
 
@@ -160,9 +166,10 @@ def _door_seeds(cells, px, py, opening, step) -> dict[tuple[int, int], float]:
             if d <= step * 1.5}
 
 
-def travel_analysis(shell: Shell, egress_doors: list, profile: dict, step: float) -> dict:
+def travel_analysis(shell: Shell, egress_doors: list, profile: dict, step: float,
+                    min_passage_mm: float = 300.0) -> dict:
     """Walking and direct distances from every point of the empty floor to the exits."""
-    xs, ys, walk = _walkable_grid(shell, step)
+    xs, ys, walk = _walkable_grid(shell, step, min_passage_mm)
     cells = np.argwhere(walk)
     px, py = xs[cells[:, 1]], ys[cells[:, 0]]
     door_mids = [((o.a[0] + o.b[0]) / 2, (o.a[1] + o.b[1]) / 2) for o in egress_doors]
@@ -343,7 +350,8 @@ def check_entry_egress(shell: Shell, interpretation: dict, base_doc, *,
     travel = None
     egress_openings = [o for o in shell.openings if o.type in EGRESS_TYPES]
     if egress_openings:
-        travel = travel_analysis(shell, egress_openings, profile, rules["gridMm"])
+        travel = travel_analysis(shell, egress_openings, profile, rules["gridMm"],
+                                 rules["minPassageMm"])
         lim = travel["limits"]
         record("every point reaches an exit", travel["unreachableCells"] == 0,
                f"{travel['unreachableCells']} of {travel['cells']} grid points cut off")
@@ -361,7 +369,8 @@ def check_entry_egress(shell: Shell, interpretation: dict, base_doc, *,
                f"worst {travel['worstSingleDirectionDirectM']} m, limit "
                f"{lim['directOneDirectionM']} m (layout unknown)")
         notes.append(f"Travel is measured on the empty floor around columns on a "
-                     f"{rules['gridMm']} mm grid; partitions and furniture will lengthen it. "
+                     f"{rules['gridMm']} mm grid, ignoring gaps under {rules['minPassageMm']} mm; "
+                     "partitions and furniture will lengthen it. "
                      "Directions are judged by the straight bearing to each exit.")
     else:
         record("travel distance", False, "no egress doors to measure to")
