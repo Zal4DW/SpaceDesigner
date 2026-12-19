@@ -1,0 +1,243 @@
+{
+ "basis": "Interpretation of the frozen base revision. Classifications follow the method 1.2 viewer, which read them from the Trident letting plan. Review before reuse.",
+ "baseRevision": "R01",
+ "heightMm": 2700,
+ "edgeToleranceMm": 150,
+ "defaultEdgeType": "wall",
+ "edgeRuns": [
+  {
+   "type": "external-glazing",
+   "name": "Long diagonal window wall",
+   "points": [
+    [
+     3540.5,
+     28016.2
+    ],
+    [
+     22565.1,
+     8953.5
+    ]
+   ],
+   "evidence": "Letting plan, method 1.2 section 6"
+  },
+  {
+   "type": "external-glazing",
+   "name": "End bay window wall",
+   "points": [
+    [
+     32581.1,
+     4830.2
+    ],
+    [
+     40057.2,
+     4804.8
+    ]
+   ],
+   "evidence": "Letting plan, method 1.2 section 6"
+  },
+  {
+   "type": "atrium-glazing",
+   "name": "Curved atrium frontage",
+   "points": [
+    [
+     27513.8,
+     31847.4
+    ],
+    [
+     27928.7,
+     31508.7
+    ],
+    [
+     29075.9,
+     30763.6
+    ],
+    [
+     30320.5,
+     30183.7
+    ],
+    [
+     31632.9,
+     29794.2
+    ],
+    [
+     32991.8,
+     29595.2
+    ],
+    [
+     34359.1,
+     29591.0
+    ],
+    [
+     35718.0,
+     29781.5
+    ],
+    [
+     37034.6,
+     30166.7
+    ],
+    [
+     38279.2,
+     30734.0
+    ],
+    [
+     38346.9,
+     30738.2
+    ]
+   ],
+   "evidence": "Letting plan, faces the internal gallery"
+  }
+ ],
+ "openings": [
+  {
+   "id": "F3-EX-O01",
+   "type": "entrance",
+   "name": "Stair 4 entrance",
+   "points": [
+    [
+     30303.6,
+     12860.9
+    ],
+    [
+     31565.1,
+     12860.9
+    ]
+   ],
+   "evidence": "Letting plan door to Stair 4"
+  },
+  {
+   "id": "F3-EX-O02",
+   "type": "fire-exit",
+   "name": "North-west fire exit",
+   "points": [
+    [
+     7020.3,
+     32935.3
+    ],
+    [
+     8878.7,
+     32960.7
+    ]
+   ],
+   "evidence": "Letting plan FIRE EXIT label and door"
+  },
+  {
+   "id": "F3-EX-O03",
+   "type": "fire-exit",
+   "name": "Atrium fire exit, west",
+   "label": [
+    28857.2,
+    31961.7
+   ],
+   "widthMm": 1000,
+   "evidence": "A-CORE-LABELS position; door width assumed"
+  },
+  {
+   "id": "F3-EX-O04",
+   "type": "fire-exit",
+   "name": "Atrium fire exit, east",
+   "label": [
+    33725.6,
+    30621.1
+   ],
+   "widthMm": 1000,
+   "evidence": "A-CORE-LABELS position; door width assumed"
+  }
+ ],
+ "exitClearanceMm": 1500,
+ "columns": [
+  {
+   "id": "F3-EX-C01",
+   "centre": [
+    13454.9,
+    32349.7
+   ],
+   "shape": "octagonal",
+   "displayRadiusMm": 550,
+   "evidence": "Centre from method 1.2 Appendix A column list; radius checked against S-COLUMNS"
+  },
+  {
+   "id": "F3-EX-C02",
+   "centre": [
+    26959.3,
+    32349.7
+   ],
+   "shape": "octagonal",
+   "displayRadiusMm": 550,
+   "evidence": "Centre from method 1.2 Appendix A column list; radius checked against S-COLUMNS"
+  },
+  {
+   "id": "F3-EX-C03",
+   "centre": [
+    40456.6,
+    32349.7
+   ],
+   "shape": "octagonal",
+   "displayRadiusMm": 550,
+   "evidence": "Centre from method 1.2 Appendix A column list; radius checked against S-COLUMNS"
+  },
+  {
+   "id": "F3-EX-C04",
+   "centre": [
+    6702.8,
+    25639.9
+   ],
+   "shape": "round",
+   "displayRadiusMm": 400,
+   "evidence": "Centre from method 1.2 Appendix A column list; radius checked against S-COLUMNS"
+  },
+  {
+   "id": "F3-EX-C05",
+   "centre": [
+    13454.9,
+    18894.8
+   ],
+   "shape": "round",
+   "displayRadiusMm": 400,
+   "evidence": "Centre from method 1.2 Appendix A column list; radius checked against S-COLUMNS"
+  },
+  {
+   "id": "F3-EX-C06",
+   "centre": [
+    20207.1,
+    12135.6
+   ],
+   "shape": "round",
+   "displayRadiusMm": 400,
+   "evidence": "Centre from method 1.2 Appendix A column list; radius checked against S-COLUMNS"
+  },
+  {
+   "id": "F3-EX-C07",
+   "centre": [
+    26959.3,
+    18887.7
+   ],
+   "shape": "octagonal",
+   "displayRadiusMm": 550,
+   "evidence": "Centre from method 1.2 Appendix A column list; radius checked against S-COLUMNS"
+  },
+  {
+   "id": "F3-EX-C08",
+   "centre": [
+    40449.5,
+    18887.7
+   ],
+   "shape": "octagonal",
+   "displayRadiusMm": 550,
+   "evidence": "Centre from method 1.2 Appendix A column list; radius checked against S-COLUMNS"
+  },
+  {
+   "id": "F3-EX-C09",
+   "centre": [
+    40442.4,
+    5369.3
+   ],
+   "shape": "round",
+   "displayRadiusMm": 400,
+   "evidence": "Centre from method 1.2 Appendix A column list; radius checked against S-COLUMNS"
+  }
+ ],
+ "assumptions": [
+  "Wall thickness 140 mm, external sill 380 mm, head 170 mm and mullion spacing near 1.48 m are first-pass display values (method 1.2 section 6)",
+  "Columns whose footprint does not reach the demise boundary are excluded from the shell"
+ ]
+}

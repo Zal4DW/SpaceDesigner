@@ -1,0 +1,289 @@
+{
+ "option": "A",
+ "revision": "R01",
+ "summary": {
+  "passed": true,
+  "fail": 0,
+  "warn": 1,
+  "pass": 33
+ },
+ "schedule": [
+  {
+   "key": "work",
+   "activity": "Work area",
+   "areaM2": 164.0,
+   "areaSqFt": 1765,
+   "initialSqFt": 1600,
+   "generousSqFt": 1800,
+   "status": "pass",
+   "note": "within allowances"
+  },
+  {
+   "key": "meeting",
+   "activity": "Two 8-person meeting rooms combined",
+   "areaM2": 46.35,
+   "areaSqFt": 499,
+   "initialSqFt": 440,
+   "generousSqFt": 500,
+   "status": "pass",
+   "note": "within allowances"
+  },
+  {
+   "key": "boardroom",
+   "activity": "12-person boardroom",
+   "areaM2": 32.64,
+   "areaSqFt": 351,
+   "initialSqFt": 320,
+   "generousSqFt": 380,
+   "status": "pass",
+   "note": "within allowances"
+  },
+  {
+   "key": "collaboration",
+   "activity": "Collaboration",
+   "areaM2": 59.62,
+   "areaSqFt": 642,
+   "initialSqFt": 400,
+   "generousSqFt": 650,
+   "status": "pass",
+   "note": "within allowances"
+  },
+  {
+   "key": "quiet",
+   "activity": "Quiet work",
+   "areaM2": 26.33,
+   "areaSqFt": 283,
+   "initialSqFt": 260,
+   "generousSqFt": 400,
+   "status": "pass",
+   "note": "within allowances"
+  },
+  {
+   "key": "kitchen",
+   "activity": "Kitchen, dining and social space",
+   "areaM2": 56.16,
+   "areaSqFt": 605,
+   "initialSqFt": 600,
+   "generousSqFt": 900,
+   "status": "pass",
+   "note": "within allowances"
+  },
+  {
+   "key": "reception",
+   "activity": "Reception and visitors",
+   "areaM2": 17.1,
+   "areaSqFt": 184,
+   "initialSqFt": 180,
+   "generousSqFt": 300,
+   "status": "pass",
+   "note": "within allowances"
+  },
+  {
+   "key": "support",
+   "activity": "Storage, print, IT and support",
+   "areaM2": 23.45,
+   "areaSqFt": 252,
+   "initialSqFt": 220,
+   "generousSqFt": 320,
+   "status": "pass",
+   "note": "within allowances"
+  },
+  {
+   "key": "circulation",
+   "activity": "Circulation and partitions",
+   "areaM2": 230.54,
+   "areaSqFt": 2482,
+   "initialSqFt": 750,
+   "generousSqFt": 1000,
+   "status": "warn",
+   "note": "above generous allowance"
+  },
+  {
+   "key": "total",
+   "activity": "Suite (CAD boundary)",
+   "areaM2": 656.19,
+   "areaSqFt": 7063,
+   "initialSqFt": 4770,
+   "generousSqFt": 6250,
+   "status": "info",
+   "note": "circulation is the remainder of the boundary"
+  }
+ ],
+ "checks": [
+  {
+   "check": "rooms inside demise",
+   "status": "pass",
+   "detail": "12 rooms inside the base boundary"
+  },
+  {
+   "check": "rooms do not overlap",
+   "status": "pass",
+   "detail": "no overlaps"
+  },
+  {
+   "check": "enclosed rooms clear of columns",
+   "status": "pass",
+   "detail": "no column inside an enclosed room"
+  },
+  {
+   "check": "partitions clear of columns",
+   "status": "pass",
+   "detail": "no partition crosses a column footprint"
+  },
+  {
+   "check": "exit clearance kept",
+   "status": "pass",
+   "detail": "4 openings keep a 1500 mm clear zone"
+  },
+  {
+   "check": "furniture inside its room",
+   "status": "pass",
+   "detail": "145 items inside their rooms"
+  },
+  {
+   "check": "furniture clear of columns",
+   "status": "pass",
+   "detail": "no item on a column"
+  },
+  {
+   "check": "furniture does not overlap",
+   "status": "pass",
+   "detail": "no overlaps between kits"
+  },
+  {
+   "check": "door swings clear",
+   "status": "pass",
+   "detail": "6 door swings clear"
+  },
+  {
+   "check": "doors hosted by partitions",
+   "status": "pass",
+   "detail": "every door has a host partition"
+  },
+  {
+   "check": "all kits placed",
+   "status": "pass",
+   "detail": "39 kits placed"
+  },
+  {
+   "check": "work points",
+   "status": "pass",
+   "detail": "20 desks in the workspace for 20 required"
+  },
+  {
+   "check": "capacity Boardroom",
+   "status": "pass",
+   "detail": "12 seats for 12 required"
+  },
+  {
+   "check": "capacity Client room 1",
+   "status": "pass",
+   "detail": "8 seats for 8 required"
+  },
+  {
+   "check": "capacity Client room 2",
+   "status": "pass",
+   "detail": "8 seats for 8 required"
+  },
+  {
+   "check": "brief: 2 x 8-person meeting",
+   "status": "pass",
+   "detail": "2 provided"
+  },
+  {
+   "check": "brief: 1 x 12-person boardroom",
+   "status": "pass",
+   "detail": "1 provided"
+  },
+  {
+   "check": "schedule: Work area",
+   "status": "pass",
+   "detail": "1,765 sq ft (164.0 m2), within allowances (1,600 to 1,800)"
+  },
+  {
+   "check": "schedule: Two 8-person meeting rooms combined",
+   "status": "pass",
+   "detail": "499 sq ft (46.3 m2), within allowances (440 to 500)"
+  },
+  {
+   "check": "schedule: 12-person boardroom",
+   "status": "pass",
+   "detail": "351 sq ft (32.6 m2), within allowances (320 to 380)"
+  },
+  {
+   "check": "schedule: Collaboration",
+   "status": "pass",
+   "detail": "642 sq ft (59.6 m2), within allowances (400 to 650)"
+  },
+  {
+   "check": "schedule: Quiet work",
+   "status": "pass",
+   "detail": "283 sq ft (26.3 m2), within allowances (260 to 400)"
+  },
+  {
+   "check": "schedule: Kitchen, dining and social space",
+   "status": "pass",
+   "detail": "605 sq ft (56.2 m2), within allowances (600 to 900)"
+  },
+  {
+   "check": "schedule: Reception and visitors",
+   "status": "pass",
+   "detail": "184 sq ft (17.1 m2), within allowances (180 to 300)"
+  },
+  {
+   "check": "schedule: Storage, print, IT and support",
+   "status": "pass",
+   "detail": "252 sq ft (23.5 m2), within allowances (220 to 320)"
+  },
+  {
+   "check": "schedule: Circulation and partitions",
+   "status": "warn",
+   "detail": "2,482 sq ft (230.5 m2), above generous allowance (750 to 1,000)"
+  },
+  {
+   "check": "route from entrance",
+   "status": "pass",
+   "detail": "9 doors and exits reachable with 900 mm clear width (navigation aid only, not an accessibility or fire certification)"
+  },
+  {
+   "check": "option DXF audit",
+   "status": "pass",
+   "detail": "0 errors, 0 fixes"
+  },
+  {
+   "check": "hiding proposals restores the base",
+   "status": "pass",
+   "detail": "existing-layer entities match the frozen base exactly"
+  },
+  {
+   "check": "units and origin unchanged",
+   "status": "pass",
+   "detail": "$INSUNITS=4, $INSBASE=(0.0, 0.0, 0.0)"
+  },
+  {
+   "check": "existing layers locked",
+   "status": "pass",
+   "detail": "A-EXIST-PRIMARY, A-EXIST-FINE, S-COLUMNS, A-DEMISE-REF, A-CORE-LABELS"
+  },
+  {
+   "check": "no proposals on existing layers",
+   "status": "pass",
+   "detail": "0 tagged entities on existing layers"
+  },
+  {
+   "check": "object references resolve",
+   "status": "pass",
+   "detail": "186 register objects found in the DXF by XDATA ID after reopening"
+  },
+  {
+   "check": "object IDs unique",
+   "status": "pass",
+   "detail": "186 unique IDs"
+  },
+  {
+   "check": "option DXF hash",
+   "status": "info",
+   "detail": "ac58547ead40ca0a3d9e66b0570b715989b16f03bfc195bad54631870eaa8a88"
+  }
+ ]
+}

@@ -1,0 +1,439 @@
+{
+  "option": "A",
+  "revision": "R01",
+  "baseRevision": "R01",
+  "idPrefix": "F3-A",
+  "title": "Option A: client suite by the entrance, kitchen in the end bay",
+  "status": "proposed",
+  "issueStatus": "Provisional concept",
+  "author": "Claude, for Zal's review",
+  "intent": [
+    "Client rooms and boardroom cluster beside the Stair 4 entrance so visitors never cross the workspace",
+    "Twenty work points in five banks along the long window wall, perpendicular to the glass for daylight",
+    "Kitchen and dining in the glazed end bay, which has the garden view",
+    "Quiet rooms and support against the solid core wall, away from the entrance",
+    "Collaboration and breakout in the centre, next to the only free-standing column"
+  ],
+  "defaults": {
+    "partitionThicknessMm": 100,
+    "doorWidthMm": 1000,
+    "wallSnapMm": 30
+  },
+  "assumptions": [
+    "Partition thickness 100 mm and door leaf 1000 mm are design assumptions, to be confirmed",
+    "Furniture uses generic sizes (desk 1600 x 800 mm) until products are selected from the fit-out catalogues",
+    "Meeting rooms and boardroom use glazed partitions; quiet rooms and support use solid partitions",
+    "Open zones have no partitions; their boundaries show intended use only"
+  ],
+  "rooms": [
+    {
+      "ref": "work",
+      "name": "Workspace",
+      "function": "work",
+      "schedule": "work",
+      "enclosure": "open",
+      "band": {
+        "run": "Long diagonal window wall",
+        "along": [
+          2500,
+          23000
+        ],
+        "across": [
+          200,
+          8200
+        ]
+      },
+      "kits": [
+        {
+          "kit": "deskBank",
+          "count": 5,
+          "strategy": "rows",
+          "fromEdge": "window",
+          "marginMm": 1100
+        }
+      ]
+    },
+    {
+      "ref": "board",
+      "name": "Boardroom",
+      "function": "boardroom",
+      "schedule": "boardroom",
+      "enclosure": "enclosed",
+      "partition": "glazed",
+      "capacity": 12,
+      "rect": [
+        33700,
+        13000,
+        40362,
+        17900
+      ],
+      "door": {
+        "side": "W",
+        "at": 0.85
+      },
+      "kits": [
+        {
+          "kit": "credenza",
+          "strategy": "wall",
+          "wall": "E"
+        },
+        {
+          "kit": "meetingTable",
+          "seats": 12,
+          "strategy": "centre"
+        }
+      ]
+    },
+    {
+      "ref": "meet1",
+      "name": "Client room 1",
+      "function": "meeting",
+      "schedule": "meeting",
+      "enclosure": "enclosed",
+      "partition": "glazed",
+      "capacity": 8,
+      "rect": [
+        33700,
+        18100,
+        39600,
+        22000
+      ],
+      "door": {
+        "side": "W",
+        "at": 0.5
+      },
+      "kits": [
+        {
+          "kit": "credenza",
+          "strategy": "wall",
+          "wall": "E"
+        },
+        {
+          "kit": "meetingTable",
+          "seats": 8,
+          "strategy": "centre"
+        }
+      ]
+    },
+    {
+      "ref": "meet2",
+      "name": "Client room 2",
+      "function": "meeting",
+      "schedule": "meeting",
+      "enclosure": "enclosed",
+      "partition": "glazed",
+      "capacity": 8,
+      "rect": [
+        34600,
+        22200,
+        40362,
+        26250
+      ],
+      "door": {
+        "side": "W",
+        "at": 0.5
+      },
+      "kits": [
+        {
+          "kit": "credenza",
+          "strategy": "wall",
+          "wall": "E"
+        },
+        {
+          "kit": "meetingTable",
+          "seats": 8,
+          "strategy": "centre"
+        }
+      ]
+    },
+    {
+      "ref": "reception",
+      "name": "Reception",
+      "function": "reception",
+      "schedule": "reception",
+      "enclosure": "open",
+      "rect": [
+        28100,
+        13000,
+        32600,
+        16800
+      ],
+      "kits": [
+        {
+          "kit": "receptionDesk",
+          "strategy": "wall",
+          "wall": "W"
+        },
+        {
+          "kit": "loungeChair",
+          "count": 2,
+          "strategy": "grid"
+        }
+      ]
+    },
+    {
+      "ref": "kitchen",
+      "name": "Kitchen and dining",
+      "function": "kitchen",
+      "schedule": "kitchen",
+      "enclosure": "open",
+      "rect": [
+        32750,
+        5000,
+        39950,
+        12800
+      ],
+      "kits": [
+        {
+          "kit": "kitchenRun",
+          "strategy": "wall",
+          "wall": "E",
+          "lengthMm": 5400
+        },
+        {
+          "kit": "island",
+          "strategy": "centre"
+        },
+        {
+          "kit": "diningTable",
+          "count": 3,
+          "strategy": "grid"
+        }
+      ]
+    },
+    {
+      "ref": "collab",
+      "name": "Collaboration",
+      "function": "collaboration",
+      "schedule": "collaboration",
+      "enclosure": "open",
+      "rect": [
+        23000,
+        20500,
+        29000,
+        26500
+      ],
+      "kits": [
+        {
+          "kit": "sofaSet",
+          "strategy": "grid"
+        },
+        {
+          "kit": "highBench",
+          "strategy": "grid"
+        },
+        {
+          "kit": "whiteboard",
+          "count": 2,
+          "strategy": "grid"
+        }
+      ]
+    },
+    {
+      "ref": "breakout",
+      "name": "Breakout",
+      "function": "collaboration",
+      "schedule": "collaboration",
+      "enclosure": "open",
+      "polygon": [
+        [
+          16500,
+          29000
+        ],
+        [
+          22800,
+          29000
+        ],
+        [
+          22800,
+          21500
+        ]
+      ],
+      "kits": [
+        {
+          "kit": "loungeChair",
+          "count": 4,
+          "strategy": "grid"
+        }
+      ]
+    },
+    {
+      "ref": "quiet1",
+      "name": "Quiet room 1",
+      "function": "quiet",
+      "schedule": "quiet",
+      "enclosure": "enclosed",
+      "partition": "solid",
+      "rect": [
+        14300,
+        29200,
+        17800,
+        32961
+      ],
+      "door": {
+        "side": "S",
+        "at": 0.7
+      },
+      "kits": [
+        {
+          "kit": "quietDesk",
+          "count": 2,
+          "strategy": "wall",
+          "wall": "N"
+        },
+        {
+          "kit": "loungeChair",
+          "strategy": "grid"
+        }
+      ]
+    },
+    {
+      "ref": "quiet2",
+      "name": "Quiet room 2",
+      "function": "quiet",
+      "schedule": "quiet",
+      "enclosure": "enclosed",
+      "partition": "solid",
+      "rect": [
+        17800,
+        29200,
+        21300,
+        32961
+      ],
+      "door": {
+        "side": "S",
+        "at": 0.3
+      },
+      "kits": [
+        {
+          "kit": "quietDesk",
+          "count": 2,
+          "strategy": "wall",
+          "wall": "N"
+        },
+        {
+          "kit": "loungeChair",
+          "strategy": "grid"
+        }
+      ]
+    },
+    {
+      "ref": "store",
+      "name": "Store and IT",
+      "function": "support",
+      "schedule": "support",
+      "enclosure": "enclosed",
+      "partition": "solid",
+      "rect": [
+        21300,
+        29200,
+        26100,
+        32961
+      ],
+      "door": {
+        "side": "S",
+        "at": 0.5
+      },
+      "kits": [
+        {
+          "kit": "commsRack",
+          "strategy": "wall",
+          "wall": "E"
+        },
+        {
+          "kit": "shelving",
+          "count": 4,
+          "strategy": "wall",
+          "wall": "N"
+        }
+      ]
+    },
+    {
+      "ref": "print",
+      "name": "Print point",
+      "function": "support",
+      "schedule": "support",
+      "enclosure": "open",
+      "rect": [
+        28100,
+        16900,
+        30800,
+        18900
+      ],
+      "kits": [
+        {
+          "kit": "printer",
+          "strategy": "wall",
+          "wall": "W"
+        }
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "design-entry",
+      "name": "Arrival",
+      "detail": "Reception, with the client rooms to the right",
+      "at": [
+        31000,
+        13700
+      ],
+      "look": [
+        28500,
+        17500
+      ]
+    },
+    {
+      "id": "design-work",
+      "name": "Desks",
+      "detail": "Along the desk banks by the long windows",
+      "at": [
+        20500,
+        21500
+      ],
+      "look": [
+        9000,
+        26000
+      ]
+    },
+    {
+      "id": "design-board",
+      "name": "Boardroom",
+      "detail": "Inside the 12-seat boardroom",
+      "at": [
+        34500,
+        15450
+      ],
+      "look": [
+        40000,
+        15450
+      ]
+    },
+    {
+      "id": "design-kitchen",
+      "name": "Kitchen",
+      "detail": "Dining in the end bay, looking at the gardens",
+      "at": [
+        36000,
+        12300
+      ],
+      "look": [
+        36000,
+        5000
+      ]
+    },
+    {
+      "id": "design-collab",
+      "name": "Collaboration",
+      "detail": "The central collaboration space",
+      "at": [
+        30500,
+        23500
+      ],
+      "look": [
+        23000,
+        23500
+      ]
+    }
+  ]
+}

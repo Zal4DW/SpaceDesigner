@@ -1,0 +1,65 @@
+{
+ "file": "Tanfield_F3_BASE_R01.dxf",
+ "sha256": "e9828ce42f8ceee8722b1137a5eb943324c2f51b80497ee035537fa6ec96bc95",
+ "checks": [
+  {
+   "check": "audit",
+   "status": "pass",
+   "detail": "0 errors, 0 fixes"
+  },
+  {
+   "check": "units",
+   "status": "pass",
+   "detail": "$INSUNITS=4 (4 is millimetres)"
+  },
+  {
+   "check": "insertion point",
+   "status": "pass",
+   "detail": "$INSBASE=(0.0, 0.0, 0.0)"
+  },
+  {
+   "check": "existing layers populated",
+   "status": "pass",
+   "detail": "A-EXIST-PRIMARY, A-EXIST-FINE, S-COLUMNS, A-DEMISE-REF, A-CORE-LABELS"
+  },
+  {
+   "check": "boundary closed and simple",
+   "status": "pass",
+   "detail": "68 vertices, 0 non-adjacent crossings"
+  },
+  {
+   "check": "boundary area",
+   "status": "pass",
+   "detail": "656.19 m2 against recorded 656.19 m2 (tolerance 0.5 m2)"
+  }
+ ],
+ "passed": true,
+ "entities": {
+  "LINE": 4860,
+  "SPLINE": 236,
+  "CIRCLE": 4,
+  "LWPOLYLINE": 1,
+  "TEXT": 7
+ },
+ "layers": {
+  "S-COLUMNS": 1242,
+  "A-EXIST-PRIMARY": 1673,
+  "A-EXIST-FINE": 2185,
+  "A-DEMISE-REF": 1,
+  "A-CORE-LABELS": 7
+ },
+ "boundary": {
+  "vertices": 68,
+  "areaM2": 656.19,
+  "areaSqFt": 7063,
+  "extentMm": [
+   36821.5,
+   28155.9
+  ]
+ },
+ "entitiesWithXdata": 0,
+ "note": "A clean audit establishes file integrity only. Plan-to-DXF calibration is recorded in the project design basis.",
+ "revision": "R01",
+ "issueStatus": "Accepted for design exercise, assumed plan match",
+ "responsible": "Zal"
+}

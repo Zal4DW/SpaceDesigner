@@ -1,0 +1,4368 @@
+{
+ "baseRevision": "R01",
+ "baseSha256": "e9828ce42f8ceee8722b1137a5eb943324c2f51b80497ee035537fa6ec96bc95",
+ "option": "A",
+ "revision": "R01",
+ "units": "mm",
+ "objects": [
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-R001",
+   "class": "IfcSpace",
+   "layer": "A-ROOM",
+   "name": "Workspace",
+   "function": "work",
+   "schedule": "work",
+   "enclosure": "open",
+   "capacity": null,
+   "areaM2": 164.0,
+   "areaBasis": "zone boundary in the CAD base, not a measured NIA",
+   "polygonMm": [
+    [
+     11110.5,
+     32039.1
+    ],
+    [
+     25591.7,
+     17529.0
+    ],
+    [
+     19929.2,
+     11877.8
+    ],
+    [
+     5448.0,
+     26387.9
+    ]
+   ],
+   "evidence": "Design proposal"
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-R002",
+   "class": "IfcSpace",
+   "layer": "A-ROOM",
+   "name": "Boardroom",
+   "function": "boardroom",
+   "schedule": "boardroom",
+   "enclosure": "enclosed",
+   "capacity": 12,
+   "areaM2": 32.64,
+   "areaBasis": "zone boundary in the CAD base, not a measured NIA",
+   "polygonMm": [
+    [
+     33700.0,
+     13000.0
+    ],
+    [
+     33700.0,
+     17900.0
+    ],
+    [
+     40362.0,
+     17900.0
+    ],
+    [
+     40362.0,
+     13000.0
+    ]
+   ],
+   "evidence": "Design proposal"
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-R003",
+   "class": "IfcSpace",
+   "layer": "A-ROOM",
+   "name": "Client room 1",
+   "function": "meeting",
+   "schedule": "meeting",
+   "enclosure": "enclosed",
+   "capacity": 8,
+   "areaM2": 23.01,
+   "areaBasis": "zone boundary in the CAD base, not a measured NIA",
+   "polygonMm": [
+    [
+     33700.0,
+     18100.0
+    ],
+    [
+     33700.0,
+     22000.0
+    ],
+    [
+     39600.0,
+     22000.0
+    ],
+    [
+     39600.0,
+     18100.0
+    ]
+   ],
+   "evidence": "Design proposal"
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-R004",
+   "class": "IfcSpace",
+   "layer": "A-ROOM",
+   "name": "Client room 2",
+   "function": "meeting",
+   "schedule": "meeting",
+   "enclosure": "enclosed",
+   "capacity": 8,
+   "areaM2": 23.34,
+   "areaBasis": "zone boundary in the CAD base, not a measured NIA",
+   "polygonMm": [
+    [
+     34600.0,
+     22200.0
+    ],
+    [
+     34600.0,
+     26250.0
+    ],
+    [
+     40362.0,
+     26250.0
+    ],
+    [
+     40362.0,
+     22200.0
+    ]
+   ],
+   "evidence": "Design proposal"
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-R005",
+   "class": "IfcSpace",
+   "layer": "A-ROOM",
+   "name": "Reception",
+   "function": "reception",
+   "schedule": "reception",
+   "enclosure": "open",
+   "capacity": null,
+   "areaM2": 17.1,
+   "areaBasis": "zone boundary in the CAD base, not a measured NIA",
+   "polygonMm": [
+    [
+     28100.0,
+     13000.0
+    ],
+    [
+     28100.0,
+     16800.0
+    ],
+    [
+     32600.0,
+     16800.0
+    ],
+    [
+     32600.0,
+     13000.0
+    ]
+   ],
+   "evidence": "Design proposal"
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-R006",
+   "class": "IfcSpace",
+   "layer": "A-ROOM",
+   "name": "Kitchen and dining",
+   "function": "kitchen",
+   "schedule": "kitchen",
+   "enclosure": "open",
+   "capacity": null,
+   "areaM2": 56.16,
+   "areaBasis": "zone boundary in the CAD base, not a measured NIA",
+   "polygonMm": [
+    [
+     32750.0,
+     5000.0
+    ],
+    [
+     32750.0,
+     12800.0
+    ],
+    [
+     39950.0,
+     12800.0
+    ],
+    [
+     39950.0,
+     5000.0
+    ]
+   ],
+   "evidence": "Design proposal"
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-R007",
+   "class": "IfcSpace",
+   "layer": "A-ROOM",
+   "name": "Collaboration",
+   "function": "collaboration",
+   "schedule": "collaboration",
+   "enclosure": "open",
+   "capacity": null,
+   "areaM2": 36.0,
+   "areaBasis": "zone boundary in the CAD base, not a measured NIA",
+   "polygonMm": [
+    [
+     23000.0,
+     20500.0
+    ],
+    [
+     23000.0,
+     26500.0
+    ],
+    [
+     29000.0,
+     26500.0
+    ],
+    [
+     29000.0,
+     20500.0
+    ]
+   ],
+   "evidence": "Design proposal"
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-R008",
+   "class": "IfcSpace",
+   "layer": "A-ROOM",
+   "name": "Breakout",
+   "function": "collaboration",
+   "schedule": "collaboration",
+   "enclosure": "open",
+   "capacity": null,
+   "areaM2": 23.62,
+   "areaBasis": "zone boundary in the CAD base, not a measured NIA",
+   "polygonMm": [
+    [
+     22800.0,
+     29000.0
+    ],
+    [
+     22800.0,
+     21500.0
+    ],
+    [
+     16500.0,
+     29000.0
+    ]
+   ],
+   "evidence": "Design proposal"
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-R009",
+   "class": "IfcSpace",
+   "layer": "A-ROOM",
+   "name": "Quiet room 1",
+   "function": "quiet",
+   "schedule": "quiet",
+   "enclosure": "enclosed",
+   "capacity": null,
+   "areaM2": 13.16,
+   "areaBasis": "zone boundary in the CAD base, not a measured NIA",
+   "polygonMm": [
+    [
+     17800.0,
+     29200.0
+    ],
+    [
+     14300.0,
+     29200.0
+    ],
+    [
+     14300.0,
+     32960.7
+    ],
+    [
+     17800.0,
+     32960.7
+    ]
+   ],
+   "evidence": "Design proposal"
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-R010",
+   "class": "IfcSpace",
+   "layer": "A-ROOM",
+   "name": "Quiet room 2",
+   "function": "quiet",
+   "schedule": "quiet",
+   "enclosure": "enclosed",
+   "capacity": null,
+   "areaM2": 13.16,
+   "areaBasis": "zone boundary in the CAD base, not a measured NIA",
+   "polygonMm": [
+    [
+     21300.0,
+     29200.0
+    ],
+    [
+     17800.0,
+     29200.0
+    ],
+    [
+     17800.0,
+     32960.7
+    ],
+    [
+     21300.0,
+     32960.7
+    ]
+   ],
+   "evidence": "Design proposal"
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-R011",
+   "class": "IfcSpace",
+   "layer": "A-ROOM",
+   "name": "Store and IT",
+   "function": "support",
+   "schedule": "support",
+   "enclosure": "enclosed",
+   "capacity": null,
+   "areaM2": 18.05,
+   "areaBasis": "zone boundary in the CAD base, not a measured NIA",
+   "polygonMm": [
+    [
+     26100.0,
+     29200.0
+    ],
+    [
+     21300.0,
+     29200.0
+    ],
+    [
+     21300.0,
+     32960.7
+    ],
+    [
+     26100.0,
+     32960.7
+    ]
+   ],
+   "evidence": "Design proposal"
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-R012",
+   "class": "IfcSpace",
+   "layer": "A-ROOM",
+   "name": "Print point",
+   "function": "support",
+   "schedule": "support",
+   "enclosure": "open",
+   "capacity": null,
+   "areaM2": 5.4,
+   "areaBasis": "zone boundary in the CAD base, not a measured NIA",
+   "polygonMm": [
+    [
+     28100.0,
+     16900.0
+    ],
+    [
+     28100.0,
+     18900.0
+    ],
+    [
+     30800.0,
+     18900.0
+    ],
+    [
+     30800.0,
+     16900.0
+    ]
+   ],
+   "evidence": "Design proposal"
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-W001",
+   "class": "IfcWall",
+   "layer": "A-PARTITION",
+   "type": "solid",
+   "thicknessMm": 100,
+   "heightMm": 2700,
+   "startMm": [
+    17800.0,
+    29200.0
+   ],
+   "endMm": [
+    14300.0,
+    29200.0
+   ],
+   "boundsRooms": [
+    "F3-A-R009"
+   ],
+   "evidence": "Design assumption. Thickness to be confirmed."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-W002",
+   "class": "IfcWall",
+   "layer": "A-PARTITION",
+   "type": "solid",
+   "thicknessMm": 100,
+   "heightMm": 2700,
+   "startMm": [
+    14300.0,
+    29200.0
+   ],
+   "endMm": [
+    14300.0,
+    32960.7
+   ],
+   "boundsRooms": [
+    "F3-A-R009"
+   ],
+   "evidence": "Design assumption. Thickness to be confirmed."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-W003",
+   "class": "IfcWall",
+   "layer": "A-PARTITION",
+   "type": "solid",
+   "thicknessMm": 100,
+   "heightMm": 2700,
+   "startMm": [
+    21300.0,
+    29200.0
+   ],
+   "endMm": [
+    17800.0,
+    29200.0
+   ],
+   "boundsRooms": [
+    "F3-A-R010"
+   ],
+   "evidence": "Design assumption. Thickness to be confirmed."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-W004",
+   "class": "IfcWall",
+   "layer": "A-PARTITION",
+   "type": "solid",
+   "thicknessMm": 100,
+   "heightMm": 2700,
+   "startMm": [
+    17800.0,
+    32960.7
+   ],
+   "endMm": [
+    17800.0,
+    29200.0
+   ],
+   "boundsRooms": [
+    "F3-A-R009",
+    "F3-A-R010"
+   ],
+   "evidence": "Design assumption. Thickness to be confirmed."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-W005",
+   "class": "IfcWall",
+   "layer": "A-PARTITION",
+   "type": "solid",
+   "thicknessMm": 100,
+   "heightMm": 2700,
+   "startMm": [
+    26100.0,
+    29200.0
+   ],
+   "endMm": [
+    21300.0,
+    29200.0
+   ],
+   "boundsRooms": [
+    "F3-A-R011"
+   ],
+   "evidence": "Design assumption. Thickness to be confirmed."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-W006",
+   "class": "IfcWall",
+   "layer": "A-PARTITION",
+   "type": "solid",
+   "thicknessMm": 100,
+   "heightMm": 2700,
+   "startMm": [
+    21300.0,
+    32960.7
+   ],
+   "endMm": [
+    21300.0,
+    29200.0
+   ],
+   "boundsRooms": [
+    "F3-A-R010",
+    "F3-A-R011"
+   ],
+   "evidence": "Design assumption. Thickness to be confirmed."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-W007",
+   "class": "IfcWall",
+   "layer": "A-PARTITION",
+   "type": "solid",
+   "thicknessMm": 100,
+   "heightMm": 2700,
+   "startMm": [
+    26100.0,
+    32960.7
+   ],
+   "endMm": [
+    26100.0,
+    29200.0
+   ],
+   "boundsRooms": [
+    "F3-A-R011"
+   ],
+   "evidence": "Design assumption. Thickness to be confirmed."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-W008",
+   "class": "IfcWall",
+   "layer": "A-GLAZING",
+   "type": "glazed",
+   "thicknessMm": 100,
+   "heightMm": 2700,
+   "startMm": [
+    40362.0,
+    13000.0
+   ],
+   "endMm": [
+    33700.0,
+    13000.0
+   ],
+   "boundsRooms": [
+    "F3-A-R002"
+   ],
+   "evidence": "Design assumption. Thickness to be confirmed."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-W009",
+   "class": "IfcWall",
+   "layer": "A-GLAZING",
+   "type": "glazed",
+   "thicknessMm": 100,
+   "heightMm": 2700,
+   "startMm": [
+    33700.0,
+    13000.0
+   ],
+   "endMm": [
+    33700.0,
+    17900.0
+   ],
+   "boundsRooms": [
+    "F3-A-R002"
+   ],
+   "evidence": "Design assumption. Thickness to be confirmed."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-W010",
+   "class": "IfcWall",
+   "layer": "A-GLAZING",
+   "type": "glazed",
+   "thicknessMm": 100,
+   "heightMm": 2700,
+   "startMm": [
+    33700.0,
+    17900.0
+   ],
+   "endMm": [
+    40362.0,
+    17900.0
+   ],
+   "boundsRooms": [
+    "F3-A-R002"
+   ],
+   "evidence": "Design assumption. Thickness to be confirmed."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-W011",
+   "class": "IfcWall",
+   "layer": "A-GLAZING",
+   "type": "glazed",
+   "thicknessMm": 100,
+   "heightMm": 2700,
+   "startMm": [
+    33700.0,
+    18100.0
+   ],
+   "endMm": [
+    33700.0,
+    22000.0
+   ],
+   "boundsRooms": [
+    "F3-A-R003"
+   ],
+   "evidence": "Design assumption. Thickness to be confirmed."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-W012",
+   "class": "IfcWall",
+   "layer": "A-GLAZING",
+   "type": "glazed",
+   "thicknessMm": 100,
+   "heightMm": 2700,
+   "startMm": [
+    39600.0,
+    18100.0
+   ],
+   "endMm": [
+    33700.0,
+    18100.0
+   ],
+   "boundsRooms": [
+    "F3-A-R003"
+   ],
+   "evidence": "Design assumption. Thickness to be confirmed."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-W013",
+   "class": "IfcWall",
+   "layer": "A-GLAZING",
+   "type": "glazed",
+   "thicknessMm": 100,
+   "heightMm": 2700,
+   "startMm": [
+    33700.0,
+    22000.0
+   ],
+   "endMm": [
+    39600.0,
+    22000.0
+   ],
+   "boundsRooms": [
+    "F3-A-R003"
+   ],
+   "evidence": "Design assumption. Thickness to be confirmed."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-W014",
+   "class": "IfcWall",
+   "layer": "A-GLAZING",
+   "type": "glazed",
+   "thicknessMm": 100,
+   "heightMm": 2700,
+   "startMm": [
+    40362.0,
+    22200.0
+   ],
+   "endMm": [
+    34600.0,
+    22200.0
+   ],
+   "boundsRooms": [
+    "F3-A-R004"
+   ],
+   "evidence": "Design assumption. Thickness to be confirmed."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-W015",
+   "class": "IfcWall",
+   "layer": "A-GLAZING",
+   "type": "glazed",
+   "thicknessMm": 100,
+   "heightMm": 2700,
+   "startMm": [
+    34600.0,
+    22200.0
+   ],
+   "endMm": [
+    34600.0,
+    26250.0
+   ],
+   "boundsRooms": [
+    "F3-A-R004"
+   ],
+   "evidence": "Design assumption. Thickness to be confirmed."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-W016",
+   "class": "IfcWall",
+   "layer": "A-GLAZING",
+   "type": "glazed",
+   "thicknessMm": 100,
+   "heightMm": 2700,
+   "startMm": [
+    34600.0,
+    26250.0
+   ],
+   "endMm": [
+    40362.0,
+    26250.0
+   ],
+   "boundsRooms": [
+    "F3-A-R004"
+   ],
+   "evidence": "Design assumption. Thickness to be confirmed."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-W017",
+   "class": "IfcWall",
+   "layer": "A-GLAZING",
+   "type": "glazed",
+   "thicknessMm": 100,
+   "heightMm": 2700,
+   "startMm": [
+    39600.0,
+    22000.0
+   ],
+   "endMm": [
+    39600.0,
+    18100.0
+   ],
+   "boundsRooms": [
+    "F3-A-R003"
+   ],
+   "evidence": "Design assumption. Thickness to be confirmed."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-O001",
+   "class": "IfcOpeningElement",
+   "layer": "A-DOOR",
+   "hostWallId": "F3-A-W009",
+   "startMm": [
+    33700.0,
+    16665.0
+   ],
+   "endMm": [
+    33700.0,
+    17665.0
+   ]
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-D001",
+   "class": "IfcDoor",
+   "layer": "A-DOOR",
+   "openingId": "F3-A-O001",
+   "hostWallId": "F3-A-W009",
+   "roomId": "F3-A-R002",
+   "widthMm": 1000,
+   "swing": "into room",
+   "evidence": "Design assumption. Width to be confirmed."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-O002",
+   "class": "IfcOpeningElement",
+   "layer": "A-DOOR",
+   "hostWallId": "F3-A-W011",
+   "startMm": [
+    33700.0,
+    19550.0
+   ],
+   "endMm": [
+    33700.0,
+    20550.0
+   ]
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-D002",
+   "class": "IfcDoor",
+   "layer": "A-DOOR",
+   "openingId": "F3-A-O002",
+   "hostWallId": "F3-A-W011",
+   "roomId": "F3-A-R003",
+   "widthMm": 1000,
+   "swing": "into room",
+   "evidence": "Design assumption. Width to be confirmed."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-O003",
+   "class": "IfcOpeningElement",
+   "layer": "A-DOOR",
+   "hostWallId": "F3-A-W015",
+   "startMm": [
+    34600.0,
+    23725.0
+   ],
+   "endMm": [
+    34600.0,
+    24725.0
+   ]
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-D003",
+   "class": "IfcDoor",
+   "layer": "A-DOOR",
+   "openingId": "F3-A-O003",
+   "hostWallId": "F3-A-W015",
+   "roomId": "F3-A-R004",
+   "widthMm": 1000,
+   "swing": "into room",
+   "evidence": "Design assumption. Width to be confirmed."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-O004",
+   "class": "IfcOpeningElement",
+   "layer": "A-DOOR",
+   "hostWallId": "F3-A-W001",
+   "startMm": [
+    16250.0,
+    29200.0
+   ],
+   "endMm": [
+    17250.0,
+    29200.0
+   ]
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-D004",
+   "class": "IfcDoor",
+   "layer": "A-DOOR",
+   "openingId": "F3-A-O004",
+   "hostWallId": "F3-A-W001",
+   "roomId": "F3-A-R009",
+   "widthMm": 1000,
+   "swing": "into room",
+   "evidence": "Design assumption. Width to be confirmed."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-O005",
+   "class": "IfcOpeningElement",
+   "layer": "A-DOOR",
+   "hostWallId": "F3-A-W003",
+   "startMm": [
+    18350.0,
+    29200.0
+   ],
+   "endMm": [
+    19350.0,
+    29200.0
+   ]
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-D005",
+   "class": "IfcDoor",
+   "layer": "A-DOOR",
+   "openingId": "F3-A-O005",
+   "hostWallId": "F3-A-W003",
+   "roomId": "F3-A-R010",
+   "widthMm": 1000,
+   "swing": "into room",
+   "evidence": "Design assumption. Width to be confirmed."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-O006",
+   "class": "IfcOpeningElement",
+   "layer": "A-DOOR",
+   "hostWallId": "F3-A-W005",
+   "startMm": [
+    23200.0,
+    29200.0
+   ],
+   "endMm": [
+    24200.0,
+    29200.0
+   ]
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-D006",
+   "class": "IfcDoor",
+   "layer": "A-DOOR",
+   "openingId": "F3-A-O006",
+   "hostWallId": "F3-A-W005",
+   "roomId": "F3-A-R011",
+   "widthMm": 1000,
+   "swing": "into room",
+   "evidence": "Design assumption. Width to be confirmed."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F001",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "desk",
+   "productId": "GEN-DESK-1600x800",
+   "kitId": "F3-A-K001",
+   "roomId": "F3-A-R001",
+   "centreMm": [
+    8488.2,
+    26031.4
+   ],
+   "widthMm": 1600.0,
+   "depthMm": 800.0,
+   "heightMm": 730,
+   "elevationMm": 0.0,
+   "angleDeg": 224.943,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F002",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K001",
+   "roomId": "F3-A-R001",
+   "centreMm": [
+    9018.0,
+    25500.5
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 224.943,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F003",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "desk",
+   "productId": "GEN-DESK-1600x800",
+   "kitId": "F3-A-K001",
+   "roomId": "F3-A-R001",
+   "centreMm": [
+    7923.1,
+    26597.6
+   ],
+   "widthMm": 1600.0,
+   "depthMm": 800.0,
+   "heightMm": 730,
+   "elevationMm": 0.0,
+   "angleDeg": 44.943,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F004",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K001",
+   "roomId": "F3-A-R001",
+   "centreMm": [
+    7393.3,
+    27128.5
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 44.943,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F005",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "desk",
+   "productId": "GEN-DESK-1600x800",
+   "kitId": "F3-A-K001",
+   "roomId": "F3-A-R001",
+   "centreMm": [
+    9620.7,
+    27161.6
+   ],
+   "widthMm": 1600.0,
+   "depthMm": 800.0,
+   "heightMm": 730,
+   "elevationMm": 0.0,
+   "angleDeg": 224.943,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F006",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K001",
+   "roomId": "F3-A-R001",
+   "centreMm": [
+    10150.5,
+    26630.7
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 224.943,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F007",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "desk",
+   "productId": "GEN-DESK-1600x800",
+   "kitId": "F3-A-K001",
+   "roomId": "F3-A-R001",
+   "centreMm": [
+    9055.6,
+    27727.8
+   ],
+   "widthMm": 1600.0,
+   "depthMm": 800.0,
+   "heightMm": 730,
+   "elevationMm": 0.0,
+   "angleDeg": 44.943,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F008",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K001",
+   "roomId": "F3-A-R001",
+   "centreMm": [
+    8525.8,
+    28258.7
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 44.943,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F009",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "desk",
+   "productId": "GEN-DESK-1600x800",
+   "kitId": "F3-A-K002",
+   "roomId": "F3-A-R001",
+   "centreMm": [
+    10890.0,
+    23624.8
+   ],
+   "widthMm": 1600.0,
+   "depthMm": 800.0,
+   "heightMm": 730,
+   "elevationMm": 0.0,
+   "angleDeg": 224.943,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F010",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K002",
+   "roomId": "F3-A-R001",
+   "centreMm": [
+    11419.8,
+    23093.9
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 224.943,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F011",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "desk",
+   "productId": "GEN-DESK-1600x800",
+   "kitId": "F3-A-K002",
+   "roomId": "F3-A-R001",
+   "centreMm": [
+    10324.9,
+    24191.0
+   ],
+   "widthMm": 1600.0,
+   "depthMm": 800.0,
+   "heightMm": 730,
+   "elevationMm": 0.0,
+   "angleDeg": 44.943,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F012",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K002",
+   "roomId": "F3-A-R001",
+   "centreMm": [
+    9795.1,
+    24721.9
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 44.943,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F013",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "desk",
+   "productId": "GEN-DESK-1600x800",
+   "kitId": "F3-A-K002",
+   "roomId": "F3-A-R001",
+   "centreMm": [
+    12022.5,
+    24755.0
+   ],
+   "widthMm": 1600.0,
+   "depthMm": 800.0,
+   "heightMm": 730,
+   "elevationMm": 0.0,
+   "angleDeg": 224.943,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F014",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K002",
+   "roomId": "F3-A-R001",
+   "centreMm": [
+    12552.3,
+    24224.2
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 224.943,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F015",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "desk",
+   "productId": "GEN-DESK-1600x800",
+   "kitId": "F3-A-K002",
+   "roomId": "F3-A-R001",
+   "centreMm": [
+    11457.4,
+    25321.3
+   ],
+   "widthMm": 1600.0,
+   "depthMm": 800.0,
+   "heightMm": 730,
+   "elevationMm": 0.0,
+   "angleDeg": 44.943,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F016",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K002",
+   "roomId": "F3-A-R001",
+   "centreMm": [
+    10927.6,
+    25852.1
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 44.943,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F017",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "desk",
+   "productId": "GEN-DESK-1600x800",
+   "kitId": "F3-A-K003",
+   "roomId": "F3-A-R001",
+   "centreMm": [
+    13291.8,
+    21218.2
+   ],
+   "widthMm": 1600.0,
+   "depthMm": 800.0,
+   "heightMm": 730,
+   "elevationMm": 0.0,
+   "angleDeg": 224.943,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F018",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K003",
+   "roomId": "F3-A-R001",
+   "centreMm": [
+    13821.6,
+    20687.4
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 224.943,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F019",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "desk",
+   "productId": "GEN-DESK-1600x800",
+   "kitId": "F3-A-K003",
+   "roomId": "F3-A-R001",
+   "centreMm": [
+    12726.6,
+    21784.5
+   ],
+   "widthMm": 1600.0,
+   "depthMm": 800.0,
+   "heightMm": 730,
+   "elevationMm": 0.0,
+   "angleDeg": 44.943,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F020",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K003",
+   "roomId": "F3-A-R001",
+   "centreMm": [
+    12196.8,
+    22315.3
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 44.943,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F021",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "desk",
+   "productId": "GEN-DESK-1600x800",
+   "kitId": "F3-A-K003",
+   "roomId": "F3-A-R001",
+   "centreMm": [
+    14424.3,
+    22348.5
+   ],
+   "widthMm": 1600.0,
+   "depthMm": 800.0,
+   "heightMm": 730,
+   "elevationMm": 0.0,
+   "angleDeg": 224.943,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F022",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K003",
+   "roomId": "F3-A-R001",
+   "centreMm": [
+    14954.1,
+    21817.6
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 224.943,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F023",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "desk",
+   "productId": "GEN-DESK-1600x800",
+   "kitId": "F3-A-K003",
+   "roomId": "F3-A-R001",
+   "centreMm": [
+    13859.1,
+    22914.7
+   ],
+   "widthMm": 1600.0,
+   "depthMm": 800.0,
+   "heightMm": 730,
+   "elevationMm": 0.0,
+   "angleDeg": 44.943,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F024",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K003",
+   "roomId": "F3-A-R001",
+   "centreMm": [
+    13329.3,
+    23445.6
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 44.943,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F025",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "desk",
+   "productId": "GEN-DESK-1600x800",
+   "kitId": "F3-A-K004",
+   "roomId": "F3-A-R001",
+   "centreMm": [
+    15693.5,
+    18811.7
+   ],
+   "widthMm": 1600.0,
+   "depthMm": 800.0,
+   "heightMm": 730,
+   "elevationMm": 0.0,
+   "angleDeg": 224.943,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F026",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K004",
+   "roomId": "F3-A-R001",
+   "centreMm": [
+    16223.3,
+    18280.8
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 224.943,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F027",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "desk",
+   "productId": "GEN-DESK-1600x800",
+   "kitId": "F3-A-K004",
+   "roomId": "F3-A-R001",
+   "centreMm": [
+    15128.4,
+    19377.9
+   ],
+   "widthMm": 1600.0,
+   "depthMm": 800.0,
+   "heightMm": 730,
+   "elevationMm": 0.0,
+   "angleDeg": 44.943,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F028",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K004",
+   "roomId": "F3-A-R001",
+   "centreMm": [
+    14598.6,
+    19908.8
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 44.943,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F029",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "desk",
+   "productId": "GEN-DESK-1600x800",
+   "kitId": "F3-A-K004",
+   "roomId": "F3-A-R001",
+   "centreMm": [
+    16826.0,
+    19941.9
+   ],
+   "widthMm": 1600.0,
+   "depthMm": 800.0,
+   "heightMm": 730,
+   "elevationMm": 0.0,
+   "angleDeg": 224.943,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F030",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K004",
+   "roomId": "F3-A-R001",
+   "centreMm": [
+    17355.8,
+    19411.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 224.943,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F031",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "desk",
+   "productId": "GEN-DESK-1600x800",
+   "kitId": "F3-A-K004",
+   "roomId": "F3-A-R001",
+   "centreMm": [
+    16260.9,
+    20508.1
+   ],
+   "widthMm": 1600.0,
+   "depthMm": 800.0,
+   "heightMm": 730,
+   "elevationMm": 0.0,
+   "angleDeg": 44.943,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F032",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K004",
+   "roomId": "F3-A-R001",
+   "centreMm": [
+    15731.1,
+    21039.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 44.943,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F033",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "desk",
+   "productId": "GEN-DESK-1600x800",
+   "kitId": "F3-A-K005",
+   "roomId": "F3-A-R001",
+   "centreMm": [
+    18095.3,
+    16405.1
+   ],
+   "widthMm": 1600.0,
+   "depthMm": 800.0,
+   "heightMm": 730,
+   "elevationMm": 0.0,
+   "angleDeg": 224.943,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F034",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K005",
+   "roomId": "F3-A-R001",
+   "centreMm": [
+    18625.1,
+    15874.2
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 224.943,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F035",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "desk",
+   "productId": "GEN-DESK-1600x800",
+   "kitId": "F3-A-K005",
+   "roomId": "F3-A-R001",
+   "centreMm": [
+    17530.1,
+    16971.3
+   ],
+   "widthMm": 1600.0,
+   "depthMm": 800.0,
+   "heightMm": 730,
+   "elevationMm": 0.0,
+   "angleDeg": 44.943,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F036",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K005",
+   "roomId": "F3-A-R001",
+   "centreMm": [
+    17000.4,
+    17502.2
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 44.943,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F037",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "desk",
+   "productId": "GEN-DESK-1600x800",
+   "kitId": "F3-A-K005",
+   "roomId": "F3-A-R001",
+   "centreMm": [
+    19227.8,
+    17535.3
+   ],
+   "widthMm": 1600.0,
+   "depthMm": 800.0,
+   "heightMm": 730,
+   "elevationMm": 0.0,
+   "angleDeg": 224.943,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F038",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K005",
+   "roomId": "F3-A-R001",
+   "centreMm": [
+    19757.6,
+    17004.5
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 224.943,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F039",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "desk",
+   "productId": "GEN-DESK-1600x800",
+   "kitId": "F3-A-K005",
+   "roomId": "F3-A-R001",
+   "centreMm": [
+    18662.7,
+    18101.6
+   ],
+   "widthMm": 1600.0,
+   "depthMm": 800.0,
+   "heightMm": 730,
+   "elevationMm": 0.0,
+   "angleDeg": 44.943,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F040",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K005",
+   "roomId": "F3-A-R001",
+   "centreMm": [
+    18132.9,
+    18632.4
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 44.943,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F041",
+   "class": "IfcFurniture",
+   "layer": "I-JOINERY",
+   "type": "credenza",
+   "productId": "GEN-CREDENZA-1800",
+   "kitId": "F3-A-K006",
+   "roomId": "F3-A-R002",
+   "centreMm": [
+    40137.0,
+    15500.0
+   ],
+   "widthMm": 1800,
+   "depthMm": 450,
+   "heightMm": 750,
+   "elevationMm": 0.0,
+   "angleDeg": 90.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F042",
+   "class": "IfcFurniture",
+   "layer": "I-JOINERY",
+   "type": "screen",
+   "productId": "GEN-SCREEN-75IN",
+   "kitId": "F3-A-K006",
+   "roomId": "F3-A-R002",
+   "centreMm": [
+    40327.0,
+    15500.0
+   ],
+   "widthMm": 1700,
+   "depthMm": 60,
+   "heightMm": 980,
+   "elevationMm": 1000,
+   "angleDeg": 90.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F043",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "table",
+   "productId": "GEN-TABLE-4050x1300",
+   "kitId": "F3-A-K007",
+   "roomId": "F3-A-R002",
+   "centreMm": [
+    36900.0,
+    15000.0
+   ],
+   "widthMm": 4050,
+   "depthMm": 1300.0,
+   "heightMm": 740,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F044",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K007",
+   "roomId": "F3-A-R002",
+   "centreMm": [
+    35400.0,
+    15950.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F045",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K007",
+   "roomId": "F3-A-R002",
+   "centreMm": [
+    35400.0,
+    14050.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 180.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F046",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K007",
+   "roomId": "F3-A-R002",
+   "centreMm": [
+    36150.0,
+    15950.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F047",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K007",
+   "roomId": "F3-A-R002",
+   "centreMm": [
+    36150.0,
+    14050.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 180.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F048",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K007",
+   "roomId": "F3-A-R002",
+   "centreMm": [
+    36900.0,
+    15950.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F049",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K007",
+   "roomId": "F3-A-R002",
+   "centreMm": [
+    36900.0,
+    14050.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 180.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F050",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K007",
+   "roomId": "F3-A-R002",
+   "centreMm": [
+    37650.0,
+    15950.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F051",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K007",
+   "roomId": "F3-A-R002",
+   "centreMm": [
+    37650.0,
+    14050.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 180.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F052",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K007",
+   "roomId": "F3-A-R002",
+   "centreMm": [
+    38400.0,
+    15950.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F053",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K007",
+   "roomId": "F3-A-R002",
+   "centreMm": [
+    38400.0,
+    14050.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 180.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F054",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K007",
+   "roomId": "F3-A-R002",
+   "centreMm": [
+    34575.0,
+    15000.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 90.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F055",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K007",
+   "roomId": "F3-A-R002",
+   "centreMm": [
+    39225.0,
+    15000.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 270.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F056",
+   "class": "IfcFurniture",
+   "layer": "I-JOINERY",
+   "type": "credenza",
+   "productId": "GEN-CREDENZA-1800",
+   "kitId": "F3-A-K008",
+   "roomId": "F3-A-R003",
+   "centreMm": [
+    39375.0,
+    20100.0
+   ],
+   "widthMm": 1800,
+   "depthMm": 450,
+   "heightMm": 750,
+   "elevationMm": 0.0,
+   "angleDeg": 90.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F057",
+   "class": "IfcFurniture",
+   "layer": "I-JOINERY",
+   "type": "screen",
+   "productId": "GEN-SCREEN-75IN",
+   "kitId": "F3-A-K008",
+   "roomId": "F3-A-R003",
+   "centreMm": [
+    39565.0,
+    20100.0
+   ],
+   "widthMm": 1700,
+   "depthMm": 60,
+   "heightMm": 980,
+   "elevationMm": 1000,
+   "angleDeg": 90.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F058",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "table",
+   "productId": "GEN-TABLE-2550x1200",
+   "kitId": "F3-A-K009",
+   "roomId": "F3-A-R003",
+   "centreMm": [
+    36800.0,
+    20000.0
+   ],
+   "widthMm": 2550,
+   "depthMm": 1200.0,
+   "heightMm": 740,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F059",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K009",
+   "roomId": "F3-A-R003",
+   "centreMm": [
+    36050.0,
+    20900.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F060",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K009",
+   "roomId": "F3-A-R003",
+   "centreMm": [
+    36050.0,
+    19100.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 180.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F061",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K009",
+   "roomId": "F3-A-R003",
+   "centreMm": [
+    36800.0,
+    20900.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F062",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K009",
+   "roomId": "F3-A-R003",
+   "centreMm": [
+    36800.0,
+    19100.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 180.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F063",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K009",
+   "roomId": "F3-A-R003",
+   "centreMm": [
+    37550.0,
+    20900.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F064",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K009",
+   "roomId": "F3-A-R003",
+   "centreMm": [
+    37550.0,
+    19100.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 180.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F065",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K009",
+   "roomId": "F3-A-R003",
+   "centreMm": [
+    35225.0,
+    20000.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 90.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F066",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K009",
+   "roomId": "F3-A-R003",
+   "centreMm": [
+    38375.0,
+    20000.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 270.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F067",
+   "class": "IfcFurniture",
+   "layer": "I-JOINERY",
+   "type": "credenza",
+   "productId": "GEN-CREDENZA-1800",
+   "kitId": "F3-A-K010",
+   "roomId": "F3-A-R004",
+   "centreMm": [
+    40137.0,
+    24250.0
+   ],
+   "widthMm": 1800,
+   "depthMm": 450,
+   "heightMm": 750,
+   "elevationMm": 0.0,
+   "angleDeg": 90.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F068",
+   "class": "IfcFurniture",
+   "layer": "I-JOINERY",
+   "type": "screen",
+   "productId": "GEN-SCREEN-75IN",
+   "kitId": "F3-A-K010",
+   "roomId": "F3-A-R004",
+   "centreMm": [
+    40327.0,
+    24250.0
+   ],
+   "widthMm": 1700,
+   "depthMm": 60,
+   "heightMm": 980,
+   "elevationMm": 1000,
+   "angleDeg": 90.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F069",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "table",
+   "productId": "GEN-TABLE-2550x1200",
+   "kitId": "F3-A-K011",
+   "roomId": "F3-A-R004",
+   "centreMm": [
+    37700.0,
+    24200.0
+   ],
+   "widthMm": 2550,
+   "depthMm": 1200.0,
+   "heightMm": 740,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F070",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K011",
+   "roomId": "F3-A-R004",
+   "centreMm": [
+    36950.0,
+    25100.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F071",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K011",
+   "roomId": "F3-A-R004",
+   "centreMm": [
+    36950.0,
+    23300.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 180.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F072",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K011",
+   "roomId": "F3-A-R004",
+   "centreMm": [
+    37700.0,
+    25100.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F073",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K011",
+   "roomId": "F3-A-R004",
+   "centreMm": [
+    37700.0,
+    23300.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 180.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F074",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K011",
+   "roomId": "F3-A-R004",
+   "centreMm": [
+    38450.0,
+    25100.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F075",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K011",
+   "roomId": "F3-A-R004",
+   "centreMm": [
+    38450.0,
+    23300.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 180.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F076",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K011",
+   "roomId": "F3-A-R004",
+   "centreMm": [
+    36125.0,
+    24200.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 90.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F077",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K011",
+   "roomId": "F3-A-R004",
+   "centreMm": [
+    39275.0,
+    24200.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 270.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F078",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "reception-desk",
+   "productId": "GEN-RECEPTION-2000",
+   "kitId": "F3-A-K012",
+   "roomId": "F3-A-R005",
+   "centreMm": [
+    29200.0,
+    15400.0
+   ],
+   "widthMm": 2000,
+   "depthMm": 800,
+   "heightMm": 1050,
+   "elevationMm": 0.0,
+   "angleDeg": 270.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F079",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K012",
+   "roomId": "F3-A-R005",
+   "centreMm": [
+    28450.0,
+    15400.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 90.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F080",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "lounge-chair",
+   "productId": "GEN-LOUNGE-CHAIR",
+   "kitId": "F3-A-K013",
+   "roomId": "F3-A-R005",
+   "centreMm": [
+    28800.0,
+    13700.0
+   ],
+   "widthMm": 800,
+   "depthMm": 800,
+   "heightMm": 750,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F081",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "side-table",
+   "productId": "GEN-SIDE-TABLE",
+   "kitId": "F3-A-K013",
+   "roomId": "F3-A-R005",
+   "centreMm": [
+    29450.0,
+    13700.0
+   ],
+   "widthMm": 450,
+   "depthMm": 450,
+   "heightMm": 500,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F082",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "lounge-chair",
+   "productId": "GEN-LOUNGE-CHAIR",
+   "kitId": "F3-A-K014",
+   "roomId": "F3-A-R005",
+   "centreMm": [
+    31200.0,
+    15100.0
+   ],
+   "widthMm": 800,
+   "depthMm": 800,
+   "heightMm": 750,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F083",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "side-table",
+   "productId": "GEN-SIDE-TABLE",
+   "kitId": "F3-A-K014",
+   "roomId": "F3-A-R005",
+   "centreMm": [
+    31850.0,
+    15100.0
+   ],
+   "widthMm": 450,
+   "depthMm": 450,
+   "heightMm": 500,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F084",
+   "class": "IfcFurniture",
+   "layer": "I-JOINERY",
+   "type": "counter",
+   "productId": "GEN-KITCHEN-RUN-5400",
+   "kitId": "F3-A-K015",
+   "roomId": "F3-A-R006",
+   "centreMm": [
+    39625.0,
+    8900.0
+   ],
+   "widthMm": 5400,
+   "depthMm": 650,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 90.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F085",
+   "class": "IfcFurniture",
+   "layer": "I-JOINERY",
+   "type": "wall-cabinet",
+   "productId": "GEN-WALL-UNITS-5400",
+   "kitId": "F3-A-K015",
+   "roomId": "F3-A-R006",
+   "centreMm": [
+    39775.0,
+    8900.0
+   ],
+   "widthMm": 5400,
+   "depthMm": 350,
+   "heightMm": 700,
+   "elevationMm": 1450,
+   "angleDeg": 90.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F086",
+   "class": "IfcFurniture",
+   "layer": "I-JOINERY",
+   "type": "island",
+   "productId": "GEN-ISLAND-2400",
+   "kitId": "F3-A-K016",
+   "roomId": "F3-A-R006",
+   "centreMm": [
+    36350.0,
+    8900.0
+   ],
+   "widthMm": 2400,
+   "depthMm": 1000,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F087",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "table",
+   "productId": "GEN-DINING-1800x900",
+   "kitId": "F3-A-K017",
+   "roomId": "F3-A-R006",
+   "centreMm": [
+    33950.0,
+    6300.0
+   ],
+   "widthMm": 1800,
+   "depthMm": 900,
+   "heightMm": 740,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F088",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K017",
+   "roomId": "F3-A-R006",
+   "centreMm": [
+    33350.0,
+    7050.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F089",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K017",
+   "roomId": "F3-A-R006",
+   "centreMm": [
+    33350.0,
+    5550.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 180.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F090",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K017",
+   "roomId": "F3-A-R006",
+   "centreMm": [
+    33950.0,
+    7050.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F091",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K017",
+   "roomId": "F3-A-R006",
+   "centreMm": [
+    33950.0,
+    5550.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 180.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F092",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K017",
+   "roomId": "F3-A-R006",
+   "centreMm": [
+    34550.0,
+    7050.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F093",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K017",
+   "roomId": "F3-A-R006",
+   "centreMm": [
+    34550.0,
+    5550.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 180.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F094",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "table",
+   "productId": "GEN-DINING-1800x900",
+   "kitId": "F3-A-K018",
+   "roomId": "F3-A-R006",
+   "centreMm": [
+    36050.0,
+    6300.0
+   ],
+   "widthMm": 1800,
+   "depthMm": 900,
+   "heightMm": 740,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F095",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K018",
+   "roomId": "F3-A-R006",
+   "centreMm": [
+    35450.0,
+    7050.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F096",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K018",
+   "roomId": "F3-A-R006",
+   "centreMm": [
+    35450.0,
+    5550.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 180.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F097",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K018",
+   "roomId": "F3-A-R006",
+   "centreMm": [
+    36050.0,
+    7050.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F098",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K018",
+   "roomId": "F3-A-R006",
+   "centreMm": [
+    36050.0,
+    5550.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 180.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F099",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K018",
+   "roomId": "F3-A-R006",
+   "centreMm": [
+    36650.0,
+    7050.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F100",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K018",
+   "roomId": "F3-A-R006",
+   "centreMm": [
+    36650.0,
+    5550.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 180.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F101",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "table",
+   "productId": "GEN-DINING-1800x900",
+   "kitId": "F3-A-K019",
+   "roomId": "F3-A-R006",
+   "centreMm": [
+    33950.0,
+    11500.0
+   ],
+   "widthMm": 1800,
+   "depthMm": 900,
+   "heightMm": 740,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F102",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K019",
+   "roomId": "F3-A-R006",
+   "centreMm": [
+    33350.0,
+    12250.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F103",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K019",
+   "roomId": "F3-A-R006",
+   "centreMm": [
+    33350.0,
+    10750.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 180.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F104",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K019",
+   "roomId": "F3-A-R006",
+   "centreMm": [
+    33950.0,
+    12250.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F105",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K019",
+   "roomId": "F3-A-R006",
+   "centreMm": [
+    33950.0,
+    10750.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 180.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F106",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K019",
+   "roomId": "F3-A-R006",
+   "centreMm": [
+    34550.0,
+    12250.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F107",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K019",
+   "roomId": "F3-A-R006",
+   "centreMm": [
+    34550.0,
+    10750.0
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 180.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F108",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "sofa",
+   "productId": "GEN-SOFA-3",
+   "kitId": "F3-A-K020",
+   "roomId": "F3-A-R007",
+   "centreMm": [
+    24400.0,
+    23675.0
+   ],
+   "widthMm": 2000,
+   "depthMm": 850,
+   "heightMm": 780,
+   "elevationMm": 0.0,
+   "angleDeg": 180.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F109",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "sofa",
+   "productId": "GEN-SOFA-3",
+   "kitId": "F3-A-K020",
+   "roomId": "F3-A-R007",
+   "centreMm": [
+    24400.0,
+    21325.0
+   ],
+   "widthMm": 2000,
+   "depthMm": 850,
+   "heightMm": 780,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F110",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "coffee-table",
+   "productId": "GEN-COFFEE-1200",
+   "kitId": "F3-A-K020",
+   "roomId": "F3-A-R007",
+   "centreMm": [
+    24400.0,
+    22500.0
+   ],
+   "widthMm": 1200,
+   "depthMm": 600,
+   "heightMm": 400,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F111",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "high-table",
+   "productId": "GEN-HIGHBENCH-2400",
+   "kitId": "F3-A-K021",
+   "roomId": "F3-A-R007",
+   "centreMm": [
+    27000.0,
+    21800.0
+   ],
+   "widthMm": 2400,
+   "depthMm": 900,
+   "heightMm": 1050,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F112",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "stool",
+   "productId": "GEN-STOOL",
+   "kitId": "F3-A-K021",
+   "roomId": "F3-A-R007",
+   "centreMm": [
+    26200.0,
+    22550.0
+   ],
+   "widthMm": 400,
+   "depthMm": 400,
+   "heightMm": 750,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F113",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "stool",
+   "productId": "GEN-STOOL",
+   "kitId": "F3-A-K021",
+   "roomId": "F3-A-R007",
+   "centreMm": [
+    26200.0,
+    21050.0
+   ],
+   "widthMm": 400,
+   "depthMm": 400,
+   "heightMm": 750,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F114",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "stool",
+   "productId": "GEN-STOOL",
+   "kitId": "F3-A-K021",
+   "roomId": "F3-A-R007",
+   "centreMm": [
+    27000.0,
+    22550.0
+   ],
+   "widthMm": 400,
+   "depthMm": 400,
+   "heightMm": 750,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F115",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "stool",
+   "productId": "GEN-STOOL",
+   "kitId": "F3-A-K021",
+   "roomId": "F3-A-R007",
+   "centreMm": [
+    27000.0,
+    21050.0
+   ],
+   "widthMm": 400,
+   "depthMm": 400,
+   "heightMm": 750,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F116",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "stool",
+   "productId": "GEN-STOOL",
+   "kitId": "F3-A-K021",
+   "roomId": "F3-A-R007",
+   "centreMm": [
+    27800.0,
+    22550.0
+   ],
+   "widthMm": 400,
+   "depthMm": 400,
+   "heightMm": 750,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F117",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "stool",
+   "productId": "GEN-STOOL",
+   "kitId": "F3-A-K021",
+   "roomId": "F3-A-R007",
+   "centreMm": [
+    27800.0,
+    21050.0
+   ],
+   "widthMm": 400,
+   "depthMm": 400,
+   "heightMm": 750,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F118",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "whiteboard",
+   "productId": "GEN-WHITEBOARD-MOBILE",
+   "kitId": "F3-A-K022",
+   "roomId": "F3-A-R007",
+   "centreMm": [
+    26700.0,
+    24000.0
+   ],
+   "widthMm": 1800,
+   "depthMm": 600,
+   "heightMm": 1900,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F119",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "whiteboard",
+   "productId": "GEN-WHITEBOARD-MOBILE",
+   "kitId": "F3-A-K023",
+   "roomId": "F3-A-R007",
+   "centreMm": [
+    24000.0,
+    25300.0
+   ],
+   "widthMm": 1800,
+   "depthMm": 600,
+   "heightMm": 1900,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F120",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "lounge-chair",
+   "productId": "GEN-LOUNGE-CHAIR",
+   "kitId": "F3-A-K024",
+   "roomId": "F3-A-R008",
+   "centreMm": [
+    22100.0,
+    23900.0
+   ],
+   "widthMm": 800,
+   "depthMm": 800,
+   "heightMm": 750,
+   "elevationMm": 0.0,
+   "angleDeg": 90.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F121",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "side-table",
+   "productId": "GEN-SIDE-TABLE",
+   "kitId": "F3-A-K024",
+   "roomId": "F3-A-R008",
+   "centreMm": [
+    22100.0,
+    24550.0
+   ],
+   "widthMm": 450,
+   "depthMm": 450,
+   "heightMm": 500,
+   "elevationMm": 0.0,
+   "angleDeg": 90.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F122",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "lounge-chair",
+   "productId": "GEN-LOUNGE-CHAIR",
+   "kitId": "F3-A-K025",
+   "roomId": "F3-A-R008",
+   "centreMm": [
+    22100.0,
+    25500.0
+   ],
+   "widthMm": 800,
+   "depthMm": 800,
+   "heightMm": 750,
+   "elevationMm": 0.0,
+   "angleDeg": 90.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F123",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "side-table",
+   "productId": "GEN-SIDE-TABLE",
+   "kitId": "F3-A-K025",
+   "roomId": "F3-A-R008",
+   "centreMm": [
+    22100.0,
+    26150.0
+   ],
+   "widthMm": 450,
+   "depthMm": 450,
+   "heightMm": 500,
+   "elevationMm": 0.0,
+   "angleDeg": 90.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F124",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "lounge-chair",
+   "productId": "GEN-LOUNGE-CHAIR",
+   "kitId": "F3-A-K026",
+   "roomId": "F3-A-R008",
+   "centreMm": [
+    22100.0,
+    27100.0
+   ],
+   "widthMm": 800,
+   "depthMm": 800,
+   "heightMm": 750,
+   "elevationMm": 0.0,
+   "angleDeg": 90.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F125",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "side-table",
+   "productId": "GEN-SIDE-TABLE",
+   "kitId": "F3-A-K026",
+   "roomId": "F3-A-R008",
+   "centreMm": [
+    22100.0,
+    27750.0
+   ],
+   "widthMm": 450,
+   "depthMm": 450,
+   "heightMm": 500,
+   "elevationMm": 0.0,
+   "angleDeg": 90.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F126",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "lounge-chair",
+   "productId": "GEN-LOUNGE-CHAIR",
+   "kitId": "F3-A-K027",
+   "roomId": "F3-A-R008",
+   "centreMm": [
+    21000.0,
+    25200.0
+   ],
+   "widthMm": 800,
+   "depthMm": 800,
+   "heightMm": 750,
+   "elevationMm": 0.0,
+   "angleDeg": 90.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F127",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "side-table",
+   "productId": "GEN-SIDE-TABLE",
+   "kitId": "F3-A-K027",
+   "roomId": "F3-A-R008",
+   "centreMm": [
+    21000.0,
+    25850.0
+   ],
+   "widthMm": 450,
+   "depthMm": 450,
+   "heightMm": 500,
+   "elevationMm": 0.0,
+   "angleDeg": 90.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F128",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "desk",
+   "productId": "GEN-DESK-1400x700",
+   "kitId": "F3-A-K028",
+   "roomId": "F3-A-R009",
+   "centreMm": [
+    15100.0,
+    32610.7
+   ],
+   "widthMm": 1400,
+   "depthMm": 700,
+   "heightMm": 730,
+   "elevationMm": 0.0,
+   "angleDeg": 180.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F129",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K028",
+   "roomId": "F3-A-R009",
+   "centreMm": [
+    15100.0,
+    31910.7
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 180.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F130",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "desk",
+   "productId": "GEN-DESK-1400x700",
+   "kitId": "F3-A-K029",
+   "roomId": "F3-A-R009",
+   "centreMm": [
+    16600.0,
+    32610.7
+   ],
+   "widthMm": 1400,
+   "depthMm": 700,
+   "heightMm": 730,
+   "elevationMm": 0.0,
+   "angleDeg": 180.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F131",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K029",
+   "roomId": "F3-A-R009",
+   "centreMm": [
+    16600.0,
+    31910.7
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 180.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F132",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "lounge-chair",
+   "productId": "GEN-LOUNGE-CHAIR",
+   "kitId": "F3-A-K030",
+   "roomId": "F3-A-R009",
+   "centreMm": [
+    15000.0,
+    29900.0
+   ],
+   "widthMm": 800,
+   "depthMm": 800,
+   "heightMm": 750,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F133",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "side-table",
+   "productId": "GEN-SIDE-TABLE",
+   "kitId": "F3-A-K030",
+   "roomId": "F3-A-R009",
+   "centreMm": [
+    15650.0,
+    29900.0
+   ],
+   "widthMm": 450,
+   "depthMm": 450,
+   "heightMm": 500,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F134",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "desk",
+   "productId": "GEN-DESK-1400x700",
+   "kitId": "F3-A-K031",
+   "roomId": "F3-A-R010",
+   "centreMm": [
+    18600.0,
+    32610.7
+   ],
+   "widthMm": 1400,
+   "depthMm": 700,
+   "heightMm": 730,
+   "elevationMm": 0.0,
+   "angleDeg": 180.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F135",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K031",
+   "roomId": "F3-A-R010",
+   "centreMm": [
+    18600.0,
+    31910.7
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 180.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F136",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "desk",
+   "productId": "GEN-DESK-1400x700",
+   "kitId": "F3-A-K032",
+   "roomId": "F3-A-R010",
+   "centreMm": [
+    20100.0,
+    32610.7
+   ],
+   "widthMm": 1400,
+   "depthMm": 700,
+   "heightMm": 730,
+   "elevationMm": 0.0,
+   "angleDeg": 180.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F137",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "chair",
+   "productId": "GEN-CHAIR-TASK",
+   "kitId": "F3-A-K032",
+   "roomId": "F3-A-R010",
+   "centreMm": [
+    20100.0,
+    31910.7
+   ],
+   "widthMm": 600,
+   "depthMm": 600,
+   "heightMm": 900,
+   "elevationMm": 0.0,
+   "angleDeg": 180.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F138",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "lounge-chair",
+   "productId": "GEN-LOUNGE-CHAIR",
+   "kitId": "F3-A-K033",
+   "roomId": "F3-A-R010",
+   "centreMm": [
+    20100.0,
+    29900.0
+   ],
+   "widthMm": 800,
+   "depthMm": 800,
+   "heightMm": 750,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F139",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "side-table",
+   "productId": "GEN-SIDE-TABLE",
+   "kitId": "F3-A-K033",
+   "roomId": "F3-A-R010",
+   "centreMm": [
+    20750.0,
+    29900.0
+   ],
+   "widthMm": 450,
+   "depthMm": 450,
+   "heightMm": 500,
+   "elevationMm": 0.0,
+   "angleDeg": 0.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F140",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "comms-rack",
+   "productId": "GEN-RACK-42U",
+   "kitId": "F3-A-K034",
+   "roomId": "F3-A-R011",
+   "centreMm": [
+    25600.0,
+    31060.7
+   ],
+   "widthMm": 600,
+   "depthMm": 1000,
+   "heightMm": 2000,
+   "elevationMm": 0.0,
+   "angleDeg": 90.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F141",
+   "class": "IfcFurniture",
+   "layer": "I-JOINERY",
+   "type": "shelving",
+   "productId": "GEN-SHELVING-1000",
+   "kitId": "F3-A-K035",
+   "roomId": "F3-A-R011",
+   "centreMm": [
+    21800.0,
+    32735.7
+   ],
+   "widthMm": 1000,
+   "depthMm": 450,
+   "heightMm": 2000,
+   "elevationMm": 0.0,
+   "angleDeg": 180.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F142",
+   "class": "IfcFurniture",
+   "layer": "I-JOINERY",
+   "type": "shelving",
+   "productId": "GEN-SHELVING-1000",
+   "kitId": "F3-A-K036",
+   "roomId": "F3-A-R011",
+   "centreMm": [
+    22800.0,
+    32735.7
+   ],
+   "widthMm": 1000,
+   "depthMm": 450,
+   "heightMm": 2000,
+   "elevationMm": 0.0,
+   "angleDeg": 180.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F143",
+   "class": "IfcFurniture",
+   "layer": "I-JOINERY",
+   "type": "shelving",
+   "productId": "GEN-SHELVING-1000",
+   "kitId": "F3-A-K037",
+   "roomId": "F3-A-R011",
+   "centreMm": [
+    23800.0,
+    32735.7
+   ],
+   "widthMm": 1000,
+   "depthMm": 450,
+   "heightMm": 2000,
+   "elevationMm": 0.0,
+   "angleDeg": 180.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F144",
+   "class": "IfcFurniture",
+   "layer": "I-JOINERY",
+   "type": "shelving",
+   "productId": "GEN-SHELVING-1000",
+   "kitId": "F3-A-K038",
+   "roomId": "F3-A-R011",
+   "centreMm": [
+    24800.0,
+    32735.7
+   ],
+   "widthMm": 1000,
+   "depthMm": 450,
+   "heightMm": 2000,
+   "elevationMm": 0.0,
+   "angleDeg": 180.0,
+   "evidence": "Generic size. Product to be selected."
+  },
+  {
+   "baseRevision": "R01",
+   "option": "A",
+   "revision": "R01",
+   "status": "proposed",
+   "id": "F3-A-F145",
+   "class": "IfcFurniture",
+   "layer": "I-FURNITURE",
+   "type": "printer",
+   "productId": "GEN-MFD",
+   "kitId": "F3-A-K039",
+   "roomId": "F3-A-R012",
+   "centreMm": [
+    28450.0,
+    17900.0
+   ],
+   "widthMm": 1200,
+   "depthMm": 700,
+   "heightMm": 1100,
+   "elevationMm": 0.0,
+   "angleDeg": 270.0,
+   "evidence": "Generic size. Product to be selected."
+  }
+ ]
+}

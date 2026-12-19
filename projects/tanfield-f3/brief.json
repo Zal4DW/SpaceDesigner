@@ -1,0 +1,16 @@
+{
+  "client": "Modern technology business, Edinburgh area",
+  "employees": 20,
+  "workPoints": 20,
+  "rooms": [
+    {"function": "meeting", "count": 2, "capacity": 8, "note": "client rooms"},
+    {"function": "boardroom", "count": 1, "capacity": 12}
+  ],
+  "feel": "Spacious, with room for informal work",
+  "handover": "Client to undertake the interior fit-out",
+  "facts": ["20 employees", "two 8-person client rooms", "one 12-person boardroom",
+            "shared and quiet areas", "collaboration space", "staff kitchen and dining"],
+  "preferences": ["parking", "views"],
+  "assumptions": ["All 28 meeting seats are not assumed to be occupied at the same time as all 20 work points",
+                  "Peak attendance equals headcount until the client confirms a hybrid pattern"]
+}
