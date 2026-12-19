@@ -744,7 +744,7 @@
  "openings": [
   {
    "id": "CQ5W-EX-O01",
-   "type": "entrance",
+   "type": "entrance-and-exit",
    "name": "Lift lobby entrance",
    "a": [
     -8.6305,
@@ -754,7 +754,7 @@
     -7.6275,
     19.1917
    ],
-   "evidence": "Brochure plan: lobby passage to the lifts and south-west stair"
+   "evidence": "Brochure plan page 5: the demise's passage between the two south stairs ends at the lift lobby; double doors drawn at its head. The lobby serves the lifts and both south stairs, so this is also an escape route. Jambs at the demise boundary, 1.14 m apart."
   },
   {
    "id": "CQ5W-EX-O02",
@@ -768,7 +768,7 @@
     6.0924,
     -17.6143
    ],
-   "evidence": "Brochure plan: door to the north stair; width assumed"
+   "evidence": "Brochure plan page 5: north stair enclosure on the demise boundary; door position read by eye at the gap in the enclosure, 1.0 m width assumed."
   }
  ],
  "assumptions": [

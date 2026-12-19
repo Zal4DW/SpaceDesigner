@@ -69,7 +69,7 @@
  "openings": [
   {
    "id": "CQ5W-EX-O01",
-   "type": "entrance",
+   "type": "entrance-and-exit",
    "name": "Lift lobby entrance",
    "points": [
     [
@@ -81,7 +81,7 @@
      4349
     ]
    ],
-   "evidence": "Brochure plan: lobby passage to the lifts and south-west stair"
+   "evidence": "Brochure plan page 5: the demise's passage between the two south stairs ends at the lift lobby; double doors drawn at its head. The lobby serves the lifts and both south stairs, so this is also an escape route. Jambs at the demise boundary, 1.14 m apart."
   },
   {
    "id": "CQ5W-EX-O02",
@@ -92,7 +92,9 @@
     40900
    ],
    "widthMm": 1000,
-   "evidence": "Brochure plan: door to the north stair; width assumed"
+   "evidence": "Brochure plan page 5: north stair enclosure on the demise boundary; door position read by eye at the gap in the enclosure, 1.0 m width assumed.",
+   "widthAssumed": true,
+   "positionAssumed": true
   }
  ],
  "exitClearanceMm": 1500,
@@ -283,5 +285,12 @@
   "Columns 450 mm square as drawn; facade mullion spacing and sill heights are display values",
   "The outgoing tenant's partitions and furniture are excluded: Cat A shell assumed",
   "Columns whose footprint does not reach the demise boundary are excluded from the shell"
- ]
+ ],
+ "egress": {
+  "minEntrances": 1,
+  "minEgress": 2,
+  "minClearWidthMm": 750,
+  "labelLayer": null,
+  "note": "Two independent escape routes: the north stair directly, and the two south stairs through the lift lobby. A door from the suite to the WC core (north-west corner of the core) is drawn on the brochure but leads to a dead-end core and is not counted."
+ }
 }

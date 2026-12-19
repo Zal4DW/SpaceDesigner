@@ -88,7 +88,7 @@ def propose_views(shell: Shell, limit: int = 6) -> list[dict]:
     def far_from_others(p, gap=4000.0):
         return all(math.dist(p, q) >= gap for q in taken)
 
-    entrance = next((o for o in shell.openings if o.type == "entrance"), None)
+    entrance = next((o for o in shell.openings if o.type in ("entrance", "entrance-and-exit")), None)
     if entrance:
         mid = ((entrance.a[0] + entrance.b[0]) / 2, (entrance.a[1] + entrance.b[1]) / 2)
         nx, ny = shell.inward_normal(entrance.a, entrance.b)
