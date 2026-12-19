@@ -42,7 +42,12 @@ def design_json(design: Design, t: Transform, *, base_revision: str, base_hash: 
         if d.host_wall_id:
             gaps.setdefault(d.host_wall_id, []).append([_xz(t, d.a), _xz(t, d.b)])
     views = []
-    for v in spec.get("views", []):
+    listed = spec.get("views", [])
+    if listed == "auto":
+        from .views import propose_views
+
+        listed = propose_views(design)
+    for v in listed:
         at, look = _xz(t, v["at"]), _xz(t, v["look"])
         views.append({"id": v["id"], "name": v["name"], "detail": v["detail"],
                       "at": at, "look": look, "pitch": v.get("pitch", 0)})

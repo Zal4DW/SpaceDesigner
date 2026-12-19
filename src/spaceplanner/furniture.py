@@ -317,7 +317,13 @@ class Packer:
 
     def _wall_candidates(self, kit: Kit, spec: dict):
         """Back of the kit against the named room side, centred first then sliding."""
-        target = {"N": (0, 1), "E": (1, 0), "S": (0, -1), "W": (-1, 0)}.get(spec.get("wall", ""))
+        side = {"N": (0, 1), "E": (1, 0), "S": (0, -1), "W": (-1, 0)}.get(spec.get("wall", ""))
+        # Sides are in the room's frame, so "N" on a room set at an angle means its
+        # own far side. For a `rect` room the frame is the plan axes.
+        target = None
+        if side:
+            (ux0, uy0), (vx0, vy0) = self.frame.u, self.frame.v
+            target = (side[0] * ux0 + side[1] * vx0, side[0] * uy0 + side[1] * vy0)
         ring = list(self.room.exterior.coords)
         edges = []
         for a, b in itertools.pairwise(ring):

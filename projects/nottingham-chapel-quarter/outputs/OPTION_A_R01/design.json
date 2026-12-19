@@ -1,0 +1,2418 @@
+{
+ "option": "A",
+ "revision": "R01",
+ "title": "Option A: social end by the lifts, client rooms off the inner column line",
+ "status": "proposed",
+ "issueStatus": "Provisional concept",
+ "baseRevision": "R01",
+ "baseSha256": "2ffcdda5656649ff82f3c4556099b1fd611be44e4545aa46b718e259d4fad7f8",
+ "units": "m",
+ "rooms": [
+  {
+   "id": "CQ5W-A-R001",
+   "name": "Kitchen and dining",
+   "function": "kitchen",
+   "enclosure": "open",
+   "areaM2": 62.3,
+   "polygon": [
+    [
+     -3.9367,
+     8.205
+    ],
+    [
+     -8.1009,
+     15.2689
+    ],
+    [
+     -14.648,
+     11.4094
+    ],
+    [
+     -10.4838,
+     4.3455
+    ]
+   ],
+   "label": [
+    -9.2924,
+    9.8072
+   ]
+  },
+  {
+   "id": "CQ5W-A-R002",
+   "name": "Workspace",
+   "function": "work",
+   "enclosure": "open",
+   "areaM2": 152.8,
+   "polygon": [
+    [
+     -0.2764,
+     -12.9699
+    ],
+    [
+     6.2706,
+     -9.1104
+    ],
+    [
+     -3.9367,
+     8.205
+    ],
+    [
+     -10.4838,
+     4.3455
+    ],
+    [
+     -1.0114,
+     -11.723
+    ]
+   ],
+   "label": [
+    -2.1066,
+    -2.3824
+   ]
+  },
+  {
+   "id": "CQ5W-A-R003",
+   "name": "Collaboration",
+   "function": "collaboration",
+   "enclosure": "open",
+   "areaM2": 43.5,
+   "polygon": [
+    [
+     8.8271,
+     -15.613
+    ],
+    [
+     5.323,
+     -9.669
+    ],
+    [
+     -0.1041,
+     -12.8683
+    ],
+    [
+     3.3999,
+     -18.8123
+    ]
+   ],
+   "label": [
+    4.3615,
+    -14.2407
+   ]
+  },
+  {
+   "id": "CQ5W-A-R004",
+   "name": "Reception",
+   "function": "reception",
+   "enclosure": "open",
+   "areaM2": 24.0,
+   "polygon": [
+    [
+     -0.1899,
+     13.664
+    ],
+    [
+     -2.9322,
+     18.3159
+    ],
+    [
+     -6.7657,
+     16.056
+    ],
+    [
+     -4.0234,
+     11.4042
+    ]
+   ],
+   "label": [
+    -3.4778,
+    14.86
+   ]
+  },
+  {
+   "id": "CQ5W-A-R005",
+   "name": "Print point",
+   "function": "support",
+   "enclosure": "open",
+   "areaM2": 7.7,
+   "polygon": [
+    [
+     -0.237,
+     9.8055
+    ],
+    [
+     -1.8366,
+     12.5191
+    ],
+    [
+     -3.9472,
+     11.275
+    ],
+    [
+     -2.3475,
+     8.5614
+    ]
+   ],
+   "label": [
+    -2.0921,
+    10.5402
+   ]
+  },
+  {
+   "id": "CQ5W-A-R006",
+   "name": "Store and IT",
+   "function": "support",
+   "enclosure": "enclosed",
+   "areaM2": 13.6,
+   "polygon": [
+    [
+     -1.1288,
+     6.4939
+    ],
+    [
+     0.801,
+     3.2203
+    ],
+    [
+     6.622,
+     6.6518
+    ],
+    [
+     0.0002,
+     6.6518
+    ],
+    [
+     0.0013,
+     7.16
+    ]
+   ],
+   "label": [
+    1.7068,
+    4.8571
+   ]
+  },
+  {
+   "id": "CQ5W-A-R007",
+   "name": "Boardroom",
+   "function": "boardroom",
+   "enclosure": "enclosed",
+   "areaM2": 32.2,
+   "polygon": [
+    [
+     8.5275,
+     1.0423
+    ],
+    [
+     5.5821,
+     6.0388
+    ],
+    [
+     0.801,
+     3.2203
+    ],
+    [
+     3.7464,
+     -1.7761
+    ]
+   ],
+   "label": [
+    4.6642,
+    2.1313
+   ]
+  },
+  {
+   "id": "CQ5W-A-R008",
+   "name": "Client room 1",
+   "function": "meeting",
+   "enclosure": "enclosed",
+   "areaM2": 21.1,
+   "polygon": [
+    [
+     10.4572,
+     -2.2312
+    ],
+    [
+     8.5275,
+     1.0423
+    ],
+    [
+     3.7464,
+     -1.7761
+    ],
+    [
+     5.6762,
+     -5.0497
+    ]
+   ],
+   "label": [
+    7.1018,
+    -2.0037
+   ]
+  },
+  {
+   "id": "CQ5W-A-R009",
+   "name": "Client room 2",
+   "function": "meeting",
+   "enclosure": "enclosed",
+   "areaM2": 21.1,
+   "polygon": [
+    [
+     12.387,
+     -5.5048
+    ],
+    [
+     10.4572,
+     -2.2312
+    ],
+    [
+     5.6762,
+     -5.0497
+    ],
+    [
+     7.6059,
+     -8.3232
+    ]
+   ],
+   "label": [
+    9.0316,
+    -5.2772
+   ]
+  },
+  {
+   "id": "CQ5W-A-R010",
+   "name": "Quiet zone",
+   "function": "quiet",
+   "enclosure": "open",
+   "areaM2": 28.3,
+   "polygon": [
+    [
+     6.3722,
+     -9.2826
+    ],
+    [
+     8.2766,
+     -12.5131
+    ],
+    [
+     14.7729,
+     -8.6835
+    ],
+    [
+     12.8709,
+     -5.4517
+    ]
+   ],
+   "label": [
+    10.5726,
+    -8.9831
+   ]
+  }
+ ],
+ "partitions": [
+  {
+   "id": "CQ5W-A-W001",
+   "type": "solid",
+   "a": [
+    0.0009,
+    6.9823
+   ],
+   "b": [
+    -1.1288,
+    6.4939
+   ],
+   "thicknessM": 0.1,
+   "doorGaps": []
+  },
+  {
+   "id": "CQ5W-A-W002",
+   "type": "solid",
+   "a": [
+    -1.1288,
+    6.4939
+   ],
+   "b": [
+    0.801,
+    3.2203
+   ],
+   "thicknessM": 0.1,
+   "doorGaps": [
+    [
+     [
+      -0.1029,
+      4.7537
+     ],
+     [
+      -0.6108,
+      5.6152
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "CQ5W-A-W003",
+   "type": "glazed",
+   "a": [
+    0.801,
+    3.2203
+   ],
+   "b": [
+    6.1131,
+    6.6518
+   ],
+   "thicknessM": 0.1,
+   "doorGaps": []
+  },
+  {
+   "id": "CQ5W-A-W004",
+   "type": "glazed",
+   "a": [
+    5.5821,
+    6.0388
+   ],
+   "b": [
+    0.801,
+    3.2203
+   ],
+   "thicknessM": 0.1,
+   "doorGaps": []
+  },
+  {
+   "id": "CQ5W-A-W005",
+   "type": "glazed",
+   "a": [
+    0.801,
+    3.2203
+   ],
+   "b": [
+    3.7464,
+    -1.7761
+   ],
+   "thicknessM": 0.1,
+   "doorGaps": [
+    [
+     [
+      2.5276,
+      0.2914
+     ],
+     [
+      2.0198,
+      1.1528
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "CQ5W-A-W006",
+   "type": "glazed",
+   "a": [
+    3.7464,
+    -1.7761
+   ],
+   "b": [
+    8.5275,
+    1.0423
+   ],
+   "thicknessM": 0.1,
+   "doorGaps": []
+  },
+  {
+   "id": "CQ5W-A-W007",
+   "type": "glazed",
+   "a": [
+    3.7464,
+    -1.7761
+   ],
+   "b": [
+    5.6762,
+    -5.0497
+   ],
+   "thicknessM": 0.1,
+   "doorGaps": [
+    [
+     [
+      4.9652,
+      -3.8436
+     ],
+     [
+      4.4574,
+      -2.9822
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "CQ5W-A-W008",
+   "type": "glazed",
+   "a": [
+    8.5275,
+    1.0423
+   ],
+   "b": [
+    5.5821,
+    6.0388
+   ],
+   "thicknessM": 0.1,
+   "doorGaps": []
+  },
+  {
+   "id": "CQ5W-A-W009",
+   "type": "glazed",
+   "a": [
+    5.6762,
+    -5.0497
+   ],
+   "b": [
+    10.4572,
+    -2.2312
+   ],
+   "thicknessM": 0.1,
+   "doorGaps": []
+  },
+  {
+   "id": "CQ5W-A-W010",
+   "type": "glazed",
+   "a": [
+    5.6762,
+    -5.0497
+   ],
+   "b": [
+    7.6059,
+    -8.3232
+   ],
+   "thicknessM": 0.1,
+   "doorGaps": [
+    [
+     [
+      6.8949,
+      -7.1172
+     ],
+     [
+      6.3871,
+      -6.2557
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "CQ5W-A-W011",
+   "type": "glazed",
+   "a": [
+    7.6059,
+    -8.3232
+   ],
+   "b": [
+    12.387,
+    -5.5048
+   ],
+   "thicknessM": 0.1,
+   "doorGaps": []
+  },
+  {
+   "id": "CQ5W-A-W012",
+   "type": "glazed",
+   "a": [
+    10.4572,
+    -2.2312
+   ],
+   "b": [
+    8.5275,
+    1.0423
+   ],
+   "thicknessM": 0.1,
+   "doorGaps": []
+  },
+  {
+   "id": "CQ5W-A-W013",
+   "type": "glazed",
+   "a": [
+    12.387,
+    -5.5048
+   ],
+   "b": [
+    10.4572,
+    -2.2312
+   ],
+   "thicknessM": 0.1,
+   "doorGaps": []
+  }
+ ],
+ "doors": [
+  {
+   "id": "CQ5W-A-D001",
+   "roomId": "CQ5W-A-R006",
+   "a": [
+    -0.1029,
+    4.7537
+   ],
+   "b": [
+    -0.6108,
+    5.6152
+   ],
+   "hinge": [
+    -0.1029,
+    4.7537
+   ],
+   "openAngle": -0.53266,
+   "widthM": 1.0
+  },
+  {
+   "id": "CQ5W-A-D002",
+   "roomId": "CQ5W-A-R007",
+   "a": [
+    2.5276,
+    0.2914
+   ],
+   "b": [
+    2.0198,
+    1.1528
+   ],
+   "hinge": [
+    2.5276,
+    0.2914
+   ],
+   "openAngle": -0.53266,
+   "widthM": 1.0
+  },
+  {
+   "id": "CQ5W-A-D003",
+   "roomId": "CQ5W-A-R008",
+   "a": [
+    4.9652,
+    -3.8436
+   ],
+   "b": [
+    4.4574,
+    -2.9822
+   ],
+   "hinge": [
+    4.9652,
+    -3.8436
+   ],
+   "openAngle": -0.53266,
+   "widthM": 1.0
+  },
+  {
+   "id": "CQ5W-A-D004",
+   "roomId": "CQ5W-A-R009",
+   "a": [
+    6.8949,
+    -7.1172
+   ],
+   "b": [
+    6.3871,
+    -6.2557
+   ],
+   "hinge": [
+    6.8949,
+    -7.1172
+   ],
+   "openAngle": -0.53266,
+   "widthM": 1.0
+  }
+ ],
+ "furniture": [
+  {
+   "id": "CQ5W-A-F001",
+   "type": "counter",
+   "centre": [
+    -11.2094,
+    13.0592
+   ],
+   "w": 5.4,
+   "d": 0.65,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 5.75052
+  },
+  {
+   "id": "CQ5W-A-F002",
+   "type": "wall-cabinet",
+   "centre": [
+    -11.2856,
+    13.1884
+   ],
+   "w": 5.4,
+   "d": 0.35,
+   "h": 0.7,
+   "y": 1.45,
+   "rotation": 5.75052
+  },
+  {
+   "id": "CQ5W-A-F003",
+   "type": "island",
+   "centre": [
+    -9.2924,
+    9.8072
+   ],
+   "w": 2.4,
+   "d": 1.0,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 4.17973
+  },
+  {
+   "id": "CQ5W-A-F004",
+   "type": "table",
+   "centre": [
+    -11.3798,
+    8.2284
+   ],
+   "w": 1.8,
+   "d": 0.9,
+   "h": 0.74,
+   "y": 0.0,
+   "rotation": 5.75052
+  },
+  {
+   "id": "CQ5W-A-F005",
+   "type": "chair",
+   "centre": [
+    -11.5158,
+    7.2776
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 5.75052
+  },
+  {
+   "id": "CQ5W-A-F006",
+   "type": "chair",
+   "centre": [
+    -12.2775,
+    8.5698
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 2.60893
+  },
+  {
+   "id": "CQ5W-A-F007",
+   "type": "chair",
+   "centre": [
+    -10.9989,
+    7.5823
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 5.75052
+  },
+  {
+   "id": "CQ5W-A-F008",
+   "type": "chair",
+   "centre": [
+    -11.7607,
+    8.8745
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 2.60893
+  },
+  {
+   "id": "CQ5W-A-F009",
+   "type": "chair",
+   "centre": [
+    -10.4821,
+    7.887
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 5.75052
+  },
+  {
+   "id": "CQ5W-A-F010",
+   "type": "chair",
+   "centre": [
+    -11.2438,
+    9.1792
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 2.60893
+  },
+  {
+   "id": "CQ5W-A-F011",
+   "type": "table",
+   "centre": [
+    -5.8029,
+    8.6139
+   ],
+   "w": 1.8,
+   "d": 0.9,
+   "h": 0.74,
+   "y": 0.0,
+   "rotation": 5.75052
+  },
+  {
+   "id": "CQ5W-A-F012",
+   "type": "chair",
+   "centre": [
+    -5.9389,
+    7.6631
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 5.75052
+  },
+  {
+   "id": "CQ5W-A-F013",
+   "type": "chair",
+   "centre": [
+    -6.7007,
+    8.9553
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 2.60893
+  },
+  {
+   "id": "CQ5W-A-F014",
+   "type": "chair",
+   "centre": [
+    -5.4221,
+    7.9678
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 5.75052
+  },
+  {
+   "id": "CQ5W-A-F015",
+   "type": "chair",
+   "centre": [
+    -6.1838,
+    9.26
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 2.60893
+  },
+  {
+   "id": "CQ5W-A-F016",
+   "type": "chair",
+   "centre": [
+    -4.9052,
+    8.2725
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 5.75052
+  },
+  {
+   "id": "CQ5W-A-F017",
+   "type": "chair",
+   "centre": [
+    -5.6669,
+    9.5647
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 2.60893
+  },
+  {
+   "id": "CQ5W-A-F018",
+   "type": "table",
+   "centre": [
+    -7.0217,
+    10.6814
+   ],
+   "w": 1.8,
+   "d": 0.9,
+   "h": 0.74,
+   "y": 0.0,
+   "rotation": 5.75052
+  },
+  {
+   "id": "CQ5W-A-F019",
+   "type": "chair",
+   "centre": [
+    -7.1577,
+    9.7306
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 5.75052
+  },
+  {
+   "id": "CQ5W-A-F020",
+   "type": "chair",
+   "centre": [
+    -7.9195,
+    11.0228
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 2.60893
+  },
+  {
+   "id": "CQ5W-A-F021",
+   "type": "chair",
+   "centre": [
+    -6.6409,
+    10.0353
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 5.75052
+  },
+  {
+   "id": "CQ5W-A-F022",
+   "type": "chair",
+   "centre": [
+    -7.4026,
+    11.3275
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 2.60893
+  },
+  {
+   "id": "CQ5W-A-F023",
+   "type": "chair",
+   "centre": [
+    -6.124,
+    10.34
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 5.75052
+  },
+  {
+   "id": "CQ5W-A-F024",
+   "type": "chair",
+   "centre": [
+    -6.8857,
+    11.6322
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 2.60893
+  },
+  {
+   "id": "CQ5W-A-F025",
+   "type": "desk",
+   "centre": [
+    0.1415,
+    -9.9375
+   ],
+   "w": 1.6,
+   "d": 0.8,
+   "h": 0.73,
+   "y": 0.0,
+   "rotation": 2.60893
+  },
+  {
+   "id": "CQ5W-A-F026",
+   "type": "chair",
+   "centre": [
+    -0.2393,
+    -9.2914
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 2.60893
+  },
+  {
+   "id": "CQ5W-A-F027",
+   "type": "desk",
+   "centre": [
+    0.5478,
+    -10.6266
+   ],
+   "w": 1.6,
+   "d": 0.8,
+   "h": 0.73,
+   "y": 0.0,
+   "rotation": 5.75052
+  },
+  {
+   "id": "CQ5W-A-F028",
+   "type": "chair",
+   "centre": [
+    0.9287,
+    -11.2727
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 5.75052
+  },
+  {
+   "id": "CQ5W-A-F029",
+   "type": "desk",
+   "centre": [
+    1.5199,
+    -9.125
+   ],
+   "w": 1.6,
+   "d": 0.8,
+   "h": 0.73,
+   "y": 0.0,
+   "rotation": 2.60893
+  },
+  {
+   "id": "CQ5W-A-F030",
+   "type": "chair",
+   "centre": [
+    1.139,
+    -8.4789
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 2.60893
+  },
+  {
+   "id": "CQ5W-A-F031",
+   "type": "desk",
+   "centre": [
+    1.9261,
+    -9.8141
+   ],
+   "w": 1.6,
+   "d": 0.8,
+   "h": 0.73,
+   "y": 0.0,
+   "rotation": 5.75052
+  },
+  {
+   "id": "CQ5W-A-F032",
+   "type": "chair",
+   "centre": [
+    2.307,
+    -10.4602
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 5.75052
+  },
+  {
+   "id": "CQ5W-A-F033",
+   "type": "desk",
+   "centre": [
+    -1.5851,
+    -7.0085
+   ],
+   "w": 1.6,
+   "d": 0.8,
+   "h": 0.73,
+   "y": 0.0,
+   "rotation": 2.60893
+  },
+  {
+   "id": "CQ5W-A-F034",
+   "type": "chair",
+   "centre": [
+    -1.9659,
+    -6.3624
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 2.60893
+  },
+  {
+   "id": "CQ5W-A-F035",
+   "type": "desk",
+   "centre": [
+    -1.1788,
+    -7.6977
+   ],
+   "w": 1.6,
+   "d": 0.8,
+   "h": 0.73,
+   "y": 0.0,
+   "rotation": 5.75052
+  },
+  {
+   "id": "CQ5W-A-F036",
+   "type": "chair",
+   "centre": [
+    -0.7979,
+    -8.3438
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 5.75052
+  },
+  {
+   "id": "CQ5W-A-F037",
+   "type": "desk",
+   "centre": [
+    -0.2067,
+    -6.196
+   ],
+   "w": 1.6,
+   "d": 0.8,
+   "h": 0.73,
+   "y": 0.0,
+   "rotation": 2.60893
+  },
+  {
+   "id": "CQ5W-A-F038",
+   "type": "chair",
+   "centre": [
+    -0.5876,
+    -5.5499
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 2.60893
+  },
+  {
+   "id": "CQ5W-A-F039",
+   "type": "desk",
+   "centre": [
+    0.1995,
+    -6.8852
+   ],
+   "w": 1.6,
+   "d": 0.8,
+   "h": 0.73,
+   "y": 0.0,
+   "rotation": 5.75052
+  },
+  {
+   "id": "CQ5W-A-F040",
+   "type": "chair",
+   "centre": [
+    0.5804,
+    -7.5313
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 5.75052
+  },
+  {
+   "id": "CQ5W-A-F041",
+   "type": "desk",
+   "centre": [
+    -3.3117,
+    -4.0796
+   ],
+   "w": 1.6,
+   "d": 0.8,
+   "h": 0.73,
+   "y": 0.0,
+   "rotation": 2.60893
+  },
+  {
+   "id": "CQ5W-A-F042",
+   "type": "chair",
+   "centre": [
+    -3.6926,
+    -3.4335
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 2.60893
+  },
+  {
+   "id": "CQ5W-A-F043",
+   "type": "desk",
+   "centre": [
+    -2.9054,
+    -4.7687
+   ],
+   "w": 1.6,
+   "d": 0.8,
+   "h": 0.73,
+   "y": 0.0,
+   "rotation": 5.75052
+  },
+  {
+   "id": "CQ5W-A-F044",
+   "type": "chair",
+   "centre": [
+    -2.5246,
+    -5.4148
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 5.75052
+  },
+  {
+   "id": "CQ5W-A-F045",
+   "type": "desk",
+   "centre": [
+    -1.9334,
+    -3.267
+   ],
+   "w": 1.6,
+   "d": 0.8,
+   "h": 0.73,
+   "y": 0.0,
+   "rotation": 2.60893
+  },
+  {
+   "id": "CQ5W-A-F046",
+   "type": "chair",
+   "centre": [
+    -2.3142,
+    -2.6209
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 2.60893
+  },
+  {
+   "id": "CQ5W-A-F047",
+   "type": "desk",
+   "centre": [
+    -1.5271,
+    -3.9562
+   ],
+   "w": 1.6,
+   "d": 0.8,
+   "h": 0.73,
+   "y": 0.0,
+   "rotation": 5.75052
+  },
+  {
+   "id": "CQ5W-A-F048",
+   "type": "chair",
+   "centre": [
+    -1.1462,
+    -4.6023
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 5.75052
+  },
+  {
+   "id": "CQ5W-A-F049",
+   "type": "desk",
+   "centre": [
+    -5.0383,
+    -1.1506
+   ],
+   "w": 1.6,
+   "d": 0.8,
+   "h": 0.73,
+   "y": 0.0,
+   "rotation": 2.60893
+  },
+  {
+   "id": "CQ5W-A-F050",
+   "type": "chair",
+   "centre": [
+    -5.4192,
+    -0.5045
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 2.60893
+  },
+  {
+   "id": "CQ5W-A-F051",
+   "type": "desk",
+   "centre": [
+    -4.6321,
+    -1.8398
+   ],
+   "w": 1.6,
+   "d": 0.8,
+   "h": 0.73,
+   "y": 0.0,
+   "rotation": 5.75052
+  },
+  {
+   "id": "CQ5W-A-F052",
+   "type": "chair",
+   "centre": [
+    -4.2512,
+    -2.4859
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 5.75052
+  },
+  {
+   "id": "CQ5W-A-F053",
+   "type": "desk",
+   "centre": [
+    -3.66,
+    -0.3381
+   ],
+   "w": 1.6,
+   "d": 0.8,
+   "h": 0.73,
+   "y": 0.0,
+   "rotation": 2.60893
+  },
+  {
+   "id": "CQ5W-A-F054",
+   "type": "chair",
+   "centre": [
+    -4.0409,
+    0.308
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 2.60893
+  },
+  {
+   "id": "CQ5W-A-F055",
+   "type": "desk",
+   "centre": [
+    -3.2537,
+    -1.0272
+   ],
+   "w": 1.6,
+   "d": 0.8,
+   "h": 0.73,
+   "y": 0.0,
+   "rotation": 5.75052
+  },
+  {
+   "id": "CQ5W-A-F056",
+   "type": "chair",
+   "centre": [
+    -2.8728,
+    -1.6733
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 5.75052
+  },
+  {
+   "id": "CQ5W-A-F057",
+   "type": "desk",
+   "centre": [
+    -6.7649,
+    1.7784
+   ],
+   "w": 1.6,
+   "d": 0.8,
+   "h": 0.73,
+   "y": 0.0,
+   "rotation": 2.60893
+  },
+  {
+   "id": "CQ5W-A-F058",
+   "type": "chair",
+   "centre": [
+    -7.1458,
+    2.4244
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 2.60893
+  },
+  {
+   "id": "CQ5W-A-F059",
+   "type": "desk",
+   "centre": [
+    -6.3587,
+    1.0892
+   ],
+   "w": 1.6,
+   "d": 0.8,
+   "h": 0.73,
+   "y": 0.0,
+   "rotation": 5.75052
+  },
+  {
+   "id": "CQ5W-A-F060",
+   "type": "chair",
+   "centre": [
+    -5.9778,
+    0.4431
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 5.75052
+  },
+  {
+   "id": "CQ5W-A-F061",
+   "type": "desk",
+   "centre": [
+    -5.3866,
+    2.5909
+   ],
+   "w": 1.6,
+   "d": 0.8,
+   "h": 0.73,
+   "y": 0.0,
+   "rotation": 2.60893
+  },
+  {
+   "id": "CQ5W-A-F062",
+   "type": "chair",
+   "centre": [
+    -5.7675,
+    3.237
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 2.60893
+  },
+  {
+   "id": "CQ5W-A-F063",
+   "type": "desk",
+   "centre": [
+    -4.9803,
+    1.9017
+   ],
+   "w": 1.6,
+   "d": 0.8,
+   "h": 0.73,
+   "y": 0.0,
+   "rotation": 5.75052
+  },
+  {
+   "id": "CQ5W-A-F064",
+   "type": "chair",
+   "centre": [
+    -4.5995,
+    1.2556
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 5.75052
+  },
+  {
+   "id": "CQ5W-A-F065",
+   "type": "sofa",
+   "centre": [
+    4.8146,
+    -14.9602
+   ],
+   "w": 2.0,
+   "d": 0.85,
+   "h": 0.78,
+   "y": 0.0,
+   "rotation": 1.03813
+  },
+  {
+   "id": "CQ5W-A-F066",
+   "type": "sofa",
+   "centre": [
+    2.7902,
+    -16.1536
+   ],
+   "w": 2.0,
+   "d": 0.85,
+   "h": 0.78,
+   "y": 0.0,
+   "rotation": 4.17973
+  },
+  {
+   "id": "CQ5W-A-F067",
+   "type": "coffee-table",
+   "centre": [
+    3.8024,
+    -15.5569
+   ],
+   "w": 1.2,
+   "d": 0.6,
+   "h": 0.4,
+   "y": 0.0,
+   "rotation": 4.17973
+  },
+  {
+   "id": "CQ5W-A-F068",
+   "type": "high-table",
+   "centre": [
+    2.1375,
+    -13.5202
+   ],
+   "w": 2.4,
+   "d": 0.9,
+   "h": 1.05,
+   "y": 0.0,
+   "rotation": 4.17973
+  },
+  {
+   "id": "CQ5W-A-F069",
+   "type": "stool",
+   "centre": [
+    3.1898,
+    -13.8285
+   ],
+   "w": 0.4,
+   "d": 0.4,
+   "h": 0.75,
+   "y": 0.0,
+   "rotation": 4.17973
+  },
+  {
+   "id": "CQ5W-A-F070",
+   "type": "stool",
+   "centre": [
+    1.8977,
+    -14.5903
+   ],
+   "w": 0.4,
+   "d": 0.4,
+   "h": 0.75,
+   "y": 0.0,
+   "rotation": 4.17973
+  },
+  {
+   "id": "CQ5W-A-F071",
+   "type": "stool",
+   "centre": [
+    2.7836,
+    -13.1394
+   ],
+   "w": 0.4,
+   "d": 0.4,
+   "h": 0.75,
+   "y": 0.0,
+   "rotation": 4.17973
+  },
+  {
+   "id": "CQ5W-A-F072",
+   "type": "stool",
+   "centre": [
+    1.4914,
+    -13.9011
+   ],
+   "w": 0.4,
+   "d": 0.4,
+   "h": 0.75,
+   "y": 0.0,
+   "rotation": 4.17973
+  },
+  {
+   "id": "CQ5W-A-F073",
+   "type": "stool",
+   "centre": [
+    2.3773,
+    -12.4502
+   ],
+   "w": 0.4,
+   "d": 0.4,
+   "h": 0.75,
+   "y": 0.0,
+   "rotation": 4.17973
+  },
+  {
+   "id": "CQ5W-A-F074",
+   "type": "stool",
+   "centre": [
+    1.0851,
+    -13.2119
+   ],
+   "w": 0.4,
+   "d": 0.4,
+   "h": 0.75,
+   "y": 0.0,
+   "rotation": 4.17973
+  },
+  {
+   "id": "CQ5W-A-F075",
+   "type": "whiteboard",
+   "centre": [
+    4.185,
+    -12.6615
+   ],
+   "w": 1.8,
+   "d": 0.6,
+   "h": 1.9,
+   "y": 0.0,
+   "rotation": 4.17973
+  },
+  {
+   "id": "CQ5W-A-F076",
+   "type": "whiteboard",
+   "centre": [
+    6.4176,
+    -14.4796
+   ],
+   "w": 1.8,
+   "d": 0.6,
+   "h": 1.9,
+   "y": 0.0,
+   "rotation": 4.17973
+  },
+  {
+   "id": "CQ5W-A-F077",
+   "type": "reception-desk",
+   "centre": [
+    -2.5086,
+    15.4313
+   ],
+   "w": 2.0,
+   "d": 0.8,
+   "h": 1.05,
+   "y": 0.0,
+   "rotation": 1.03813
+  },
+  {
+   "id": "CQ5W-A-F078",
+   "type": "chair",
+   "centre": [
+    -1.8625,
+    15.8122
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 4.17973
+  },
+  {
+   "id": "CQ5W-A-F079",
+   "type": "lounge-chair",
+   "centre": [
+    -3.7758,
+    12.3627
+   ],
+   "w": 0.8,
+   "d": 0.8,
+   "h": 0.75,
+   "y": 0.0,
+   "rotation": 4.17973
+  },
+  {
+   "id": "CQ5W-A-F080",
+   "type": "side-table",
+   "centre": [
+    -4.1059,
+    12.9226
+   ],
+   "w": 0.45,
+   "d": 0.45,
+   "h": 0.5,
+   "y": 0.0,
+   "rotation": 4.17973
+  },
+  {
+   "id": "CQ5W-A-F081",
+   "type": "lounge-chair",
+   "centre": [
+    -4.5884,
+    13.741
+   ],
+   "w": 0.8,
+   "d": 0.8,
+   "h": 0.75,
+   "y": 0.0,
+   "rotation": 4.17973
+  },
+  {
+   "id": "CQ5W-A-F082",
+   "type": "side-table",
+   "centre": [
+    -4.9185,
+    14.301
+   ],
+   "w": 0.45,
+   "d": 0.45,
+   "h": 0.5,
+   "y": 0.0,
+   "rotation": 4.17973
+  },
+  {
+   "id": "CQ5W-A-F083",
+   "type": "printer",
+   "centre": [
+    -1.351,
+    11.0061
+   ],
+   "w": 1.2,
+   "d": 0.7,
+   "h": 1.1,
+   "y": 0.0,
+   "rotation": 1.03813
+  },
+  {
+   "id": "CQ5W-A-F084",
+   "type": "comms-rack",
+   "centre": [
+    3.3037,
+    5.2761
+   ],
+   "w": 0.6,
+   "d": 1.0,
+   "h": 2.0,
+   "y": 0.0,
+   "rotation": 2.60893
+  },
+  {
+   "id": "CQ5W-A-F085",
+   "type": "shelving",
+   "centre": [
+    4.522,
+    6.4268
+   ],
+   "w": 1.0,
+   "d": 0.45,
+   "h": 2.0,
+   "y": 0.0,
+   "rotation": 0.0
+  },
+  {
+   "id": "CQ5W-A-F086",
+   "type": "shelving",
+   "centre": [
+    1.822,
+    6.4268
+   ],
+   "w": 1.0,
+   "d": 0.45,
+   "h": 2.0,
+   "y": 0.0,
+   "rotation": 0.0
+  },
+  {
+   "id": "CQ5W-A-F087",
+   "type": "shelving",
+   "centre": [
+    -0.5736,
+    6.56
+   ],
+   "w": 1.0,
+   "d": 0.45,
+   "h": 2.0,
+   "y": 0.0,
+   "rotation": 5.75052
+  },
+  {
+   "id": "CQ5W-A-F088",
+   "type": "table",
+   "centre": [
+    4.6858,
+    2.144
+   ],
+   "w": 4.05,
+   "d": 1.3,
+   "h": 0.74,
+   "y": 0.0,
+   "rotation": 4.17973
+  },
+  {
+   "id": "CQ5W-A-F089",
+   "type": "chair",
+   "centre": [
+    6.2659,
+    1.3343
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 4.17973
+  },
+  {
+   "id": "CQ5W-A-F090",
+   "type": "chair",
+   "centre": [
+    4.6291,
+    0.3694
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 1.03813
+  },
+  {
+   "id": "CQ5W-A-F091",
+   "type": "chair",
+   "centre": [
+    5.885,
+    1.9804
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 4.17973
+  },
+  {
+   "id": "CQ5W-A-F092",
+   "type": "chair",
+   "centre": [
+    4.2483,
+    1.0155
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 1.03813
+  },
+  {
+   "id": "CQ5W-A-F093",
+   "type": "chair",
+   "centre": [
+    5.5042,
+    2.6265
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 4.17973
+  },
+  {
+   "id": "CQ5W-A-F094",
+   "type": "chair",
+   "centre": [
+    3.8674,
+    1.6616
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 1.03813
+  },
+  {
+   "id": "CQ5W-A-F095",
+   "type": "chair",
+   "centre": [
+    5.1233,
+    3.2725
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 4.17973
+  },
+  {
+   "id": "CQ5W-A-F096",
+   "type": "chair",
+   "centre": [
+    3.4865,
+    2.3077
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 1.03813
+  },
+  {
+   "id": "CQ5W-A-F097",
+   "type": "chair",
+   "centre": [
+    4.7424,
+    3.9186
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 4.17973
+  },
+  {
+   "id": "CQ5W-A-F098",
+   "type": "chair",
+   "centre": [
+    3.1057,
+    2.9538
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 1.03813
+  },
+  {
+   "id": "CQ5W-A-F099",
+   "type": "chair",
+   "centre": [
+    5.8665,
+    0.1411
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 5.75052
+  },
+  {
+   "id": "CQ5W-A-F100",
+   "type": "chair",
+   "centre": [
+    3.5051,
+    4.1469
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 2.60893
+  },
+  {
+   "id": "CQ5W-A-F101",
+   "type": "credenza",
+   "centre": [
+    6.861,
+    3.4263
+   ],
+   "w": 1.8,
+   "d": 0.45,
+   "h": 0.75,
+   "y": 0.0,
+   "rotation": 1.03813
+  },
+  {
+   "id": "CQ5W-A-F102",
+   "type": "screen",
+   "centre": [
+    7.0246,
+    3.5228
+   ],
+   "w": 1.7,
+   "d": 0.06,
+   "h": 0.98,
+   "y": 1.0,
+   "rotation": 1.03813
+  },
+  {
+   "id": "CQ5W-A-F103",
+   "type": "table",
+   "centre": [
+    7.3818,
+    -1.8386
+   ],
+   "w": 2.55,
+   "d": 1.2,
+   "h": 0.74,
+   "y": 0.0,
+   "rotation": 5.75052
+  },
+  {
+   "id": "CQ5W-A-F104",
+   "type": "chair",
+   "centre": [
+    7.1927,
+    -2.9948
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 5.75052
+  },
+  {
+   "id": "CQ5W-A-F105",
+   "type": "chair",
+   "centre": [
+    6.2787,
+    -1.4442
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 2.60893
+  },
+  {
+   "id": "CQ5W-A-F106",
+   "type": "chair",
+   "centre": [
+    7.8388,
+    -2.6139
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 5.75052
+  },
+  {
+   "id": "CQ5W-A-F107",
+   "type": "chair",
+   "centre": [
+    6.9247,
+    -1.0633
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 2.60893
+  },
+  {
+   "id": "CQ5W-A-F108",
+   "type": "chair",
+   "centre": [
+    8.4849,
+    -2.2331
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 5.75052
+  },
+  {
+   "id": "CQ5W-A-F109",
+   "type": "chair",
+   "centre": [
+    7.5708,
+    -0.6825
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 2.60893
+  },
+  {
+   "id": "CQ5W-A-F110",
+   "type": "chair",
+   "centre": [
+    6.025,
+    -2.6385
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 1.03813
+  },
+  {
+   "id": "CQ5W-A-F111",
+   "type": "chair",
+   "centre": [
+    8.7386,
+    -1.0388
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 4.17973
+  },
+  {
+   "id": "CQ5W-A-F112",
+   "type": "table",
+   "centre": [
+    9.3115,
+    -5.1122
+   ],
+   "w": 2.55,
+   "d": 1.2,
+   "h": 0.74,
+   "y": 0.0,
+   "rotation": 5.75052
+  },
+  {
+   "id": "CQ5W-A-F113",
+   "type": "chair",
+   "centre": [
+    9.1225,
+    -6.2684
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 5.75052
+  },
+  {
+   "id": "CQ5W-A-F114",
+   "type": "chair",
+   "centre": [
+    8.2084,
+    -4.7177
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 2.60893
+  },
+  {
+   "id": "CQ5W-A-F115",
+   "type": "chair",
+   "centre": [
+    9.7686,
+    -5.8875
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 5.75052
+  },
+  {
+   "id": "CQ5W-A-F116",
+   "type": "chair",
+   "centre": [
+    8.8545,
+    -4.3369
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 2.60893
+  },
+  {
+   "id": "CQ5W-A-F117",
+   "type": "chair",
+   "centre": [
+    10.4147,
+    -5.5066
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 5.75052
+  },
+  {
+   "id": "CQ5W-A-F118",
+   "type": "chair",
+   "centre": [
+    9.5006,
+    -3.956
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 2.60893
+  },
+  {
+   "id": "CQ5W-A-F119",
+   "type": "chair",
+   "centre": [
+    7.9547,
+    -5.912
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 1.03813
+  },
+  {
+   "id": "CQ5W-A-F120",
+   "type": "chair",
+   "centre": [
+    10.6683,
+    -4.3123
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 4.17973
+  },
+  {
+   "id": "CQ5W-A-F121",
+   "type": "desk",
+   "centre": [
+    14.0655,
+    -8.1716
+   ],
+   "w": 1.4,
+   "d": 0.7,
+   "h": 0.73,
+   "y": 0.0,
+   "rotation": 1.03886
+  },
+  {
+   "id": "CQ5W-A-F122",
+   "type": "chair",
+   "centre": [
+    13.4622,
+    -8.5266
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 1.03886
+  },
+  {
+   "id": "CQ5W-A-F123",
+   "type": "desk",
+   "centre": [
+    8.788,
+    -11.8053
+   ],
+   "w": 1.4,
+   "d": 0.7,
+   "h": 0.73,
+   "y": 0.0,
+   "rotation": 2.60893
+  },
+  {
+   "id": "CQ5W-A-F124",
+   "type": "chair",
+   "centre": [
+    8.4325,
+    -11.2023
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 2.60893
+  },
+  {
+   "id": "CQ5W-A-F125",
+   "type": "desk",
+   "centre": [
+    10.0802,
+    -11.0436
+   ],
+   "w": 1.4,
+   "d": 0.7,
+   "h": 0.73,
+   "y": 0.0,
+   "rotation": 2.60893
+  },
+  {
+   "id": "CQ5W-A-F126",
+   "type": "chair",
+   "centre": [
+    9.7247,
+    -10.4406
+   ],
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.9,
+   "y": 0.0,
+   "rotation": 2.60893
+  },
+  {
+   "id": "CQ5W-A-F127",
+   "type": "lounge-chair",
+   "centre": [
+    8.9684,
+    -9.5515
+   ],
+   "w": 0.8,
+   "d": 0.8,
+   "h": 0.75,
+   "y": 0.0,
+   "rotation": 4.17973
+  },
+  {
+   "id": "CQ5W-A-F128",
+   "type": "side-table",
+   "centre": [
+    8.6383,
+    -8.9915
+   ],
+   "w": 0.45,
+   "d": 0.45,
+   "h": 0.5,
+   "y": 0.0,
+   "rotation": 4.17973
+  },
+  {
+   "id": "CQ5W-A-F129",
+   "type": "lounge-chair",
+   "centre": [
+    9.916,
+    -8.9929
+   ],
+   "w": 0.8,
+   "d": 0.8,
+   "h": 0.75,
+   "y": 0.0,
+   "rotation": 4.17973
+  },
+  {
+   "id": "CQ5W-A-F130",
+   "type": "side-table",
+   "centre": [
+    9.5859,
+    -8.4329
+   ],
+   "w": 0.45,
+   "d": 0.45,
+   "h": 0.5,
+   "y": 0.0,
+   "rotation": 4.17973
+  }
+ ],
+ "views": [
+  {
+   "id": "design-entry",
+   "name": "Arrival",
+   "detail": "From the lift lobby entrance into the suite",
+   "at": [
+    -6.2058,
+    15.4094
+   ],
+   "look": [
+    -2.1066,
+    -2.3824
+   ],
+   "pitch": 0
+  },
+  {
+   "id": "design-work",
+   "name": "Along the desks",
+   "detail": "Down the length of the desk banks",
+   "at": [
+    -6.3937,
+    4.89
+   ],
+   "look": [
+    2.1805,
+    -9.6549
+   ],
+   "pitch": 0
+  },
+  {
+   "id": "design-kitchen",
+   "name": "Kitchen",
+   "detail": "Kitchen and dining, end to end",
+   "at": [
+    -11.0413,
+    12.474
+   ],
+   "look": [
+    -7.5434,
+    6.8403
+   ],
+   "pitch": 0
+  },
+  {
+   "id": "design-collab",
+   "name": "Collaboration",
+   "detail": "Across the collaboration space",
+   "at": [
+    2.8898,
+    -11.7441
+   ],
+   "look": [
+    5.8331,
+    -16.7372
+   ],
+   "pitch": 0
+  },
+  {
+   "id": "design-reception",
+   "name": "Reception",
+   "detail": "Reception, from the arrival side",
+   "at": [
+    -4.6295,
+    16.8138
+   ],
+   "look": [
+    -2.326,
+    12.9062
+   ],
+   "pitch": 0
+  },
+  {
+   "id": "design-board",
+   "name": "Boardroom",
+   "detail": "Standing just inside the door",
+   "at": [
+    3.049,
+    1.1791
+   ],
+   "look": [
+    5.1232,
+    4.085
+   ],
+   "pitch": 0
+  },
+  {
+   "id": "design-meet1",
+   "name": "Client room 1",
+   "detail": "Standing just inside the door",
+   "at": [
+    5.4866,
+    -2.9559
+   ],
+   "look": [
+    8.7795,
+    -2.1175
+   ],
+   "pitch": 0
+  }
+ ],
+ "checks": {
+  "passed": true,
+  "fail": 0,
+  "warn": 1,
+  "pass": 33
+ },
+ "assumptions": [
+  "Partition thickness 100 mm and door leaf 1000 mm are design assumptions, to be confirmed",
+  "Furniture uses generic sizes (desk 1600 x 800 mm) until products are selected from the fit-out catalogues",
+  "Client rooms and boardroom use glazed partitions; the store uses solid partitions; the quiet zone is open, as an enclosed room there would take in the facade column",
+  "Open zones have no partitions; their boundaries show intended use only",
+  "Every zone is a band measured from the north-west window wall, so the layout follows the building's 59.5 degree grid rather than the page",
+  "The room row stops 150 mm short of the party-line columns, leaving a strip behind it for services or storage"
+ ]
+}

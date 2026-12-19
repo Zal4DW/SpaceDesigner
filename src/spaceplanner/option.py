@@ -168,18 +168,27 @@ def _partitions(rooms: list[Room], shell: Shell, prefix: str, thickness: float,
 
 def _door(room: Room, spec: dict, width: float, partitions: list[Partition],
           prefix: str, number: int) -> Door:
+    # Sides are read in the room's own frame, so a room drawn at an angle (a band
+    # along a facade, or a polygon) gets its door on its own edge. For a `rect`
+    # room the frame is the plan axes and N, E, S and W are plan directions.
     side = SIDES[spec["side"]]
-    minx, miny, maxx, maxy = room.polygon.bounds
+    frame = room.frame
+    local = [frame.to_local(x, y) for x, y in room.polygon.exterior.coords]
+    minx, maxx = min(p[0] for p in local), max(p[0] for p in local)
+    miny, maxy = min(p[1] for p in local), max(p[1] for p in local)
     at = spec.get("at", 0.5)
     if side[0]:
         x = maxx if side[0] > 0 else minx
-        centre = (x, miny + (maxy - miny) * at)
-        a, b = (x, centre[1] - width / 2), (x, centre[1] + width / 2)
+        centre_l = (x, miny + (maxy - miny) * at)
+        a_l, b_l = (x, centre_l[1] - width / 2), (x, centre_l[1] + width / 2)
     else:
         y = maxy if side[1] > 0 else miny
-        centre = (minx + (maxx - minx) * at, y)
-        a, b = (centre[0] - width / 2, y), (centre[0] + width / 2, y)
-    inward = (-side[0], -side[1])
+        centre_l = (minx + (maxx - minx) * at, y)
+        a_l, b_l = (centre_l[0] - width / 2, y), (centre_l[0] + width / 2, y)
+    centre, a, b = frame.to_world(*centre_l), frame.to_world(*a_l), frame.to_world(*b_l)
+    ux, uy = frame.u
+    vx, vy = frame.v
+    inward = (-(side[0] * ux + side[1] * vx), -(side[0] * uy + side[1] * vy))
     swing = Polygon([a, b, (b[0] + inward[0] * width, b[1] + inward[1] * width),
                      (a[0] + inward[0] * width, a[1] + inward[1] * width)])
     host = next((p.id for p in partitions if p.line.distance(Point(centre)) < 1), None)

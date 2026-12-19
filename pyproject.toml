@@ -10,6 +10,11 @@ dependencies = [
   "numpy>=2.0",
 ]
 
+[project.optional-dependencies]
+extract = [
+  "pymupdf>=1.24",
+]
+
 [project.scripts]
 spaceplanner = "spaceplanner.cli:main"
 

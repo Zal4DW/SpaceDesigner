@@ -1,0 +1,287 @@
+{
+ "basis": "Interpretation of the frozen base revision R01, read from the JLL brochure plan (page 5) and its photographs. Review before reuse.",
+ "baseRevision": "R01",
+ "heightMm": 2700,
+ "edgeToleranceMm": 200,
+ "defaultEdgeType": "wall",
+ "edgeRuns": [
+  {
+   "type": "external-glazing",
+   "name": "North-west window wall",
+   "points": [
+    [
+     9147,
+     11873
+    ],
+    [
+     27339,
+     42732
+    ]
+   ],
+   "evidence": "Brochure plan: continuous glazed facade with mullion marks; page 5 photograph shows full-height windows"
+  },
+  {
+   "type": "external-glazing",
+   "name": "North-east window wall",
+   "points": [
+    [
+     36149,
+     27855
+    ],
+    [
+     38748,
+     32271
+    ]
+   ],
+   "evidence": "Brochure plan: the demise meets the north-east facade line here"
+  },
+  {
+   "type": "wall",
+   "name": "Core wall",
+   "points": [
+    [
+     23948,
+     16889
+    ],
+    [
+     31369,
+     16889
+    ]
+   ],
+   "evidence": "Brochure plan: WC and service core"
+  },
+  {
+   "type": "wall",
+   "name": "Party line to 5th Floor East",
+   "points": [
+    [
+     31369,
+     16889
+    ],
+    [
+     36528,
+     27618
+    ]
+   ],
+   "evidence": "Brochure plan: boundary between the West and East demises"
+  }
+ ],
+ "openings": [
+  {
+   "id": "CQ5W-EX-O01",
+   "type": "entrance",
+   "name": "Lift lobby entrance",
+   "points": [
+    [
+     15317,
+     4899
+    ],
+    [
+     16320,
+     4349
+    ]
+   ],
+   "evidence": "Brochure plan: lobby passage to the lifts and south-west stair"
+  },
+  {
+   "id": "CQ5W-EX-O02",
+   "type": "fire-exit",
+   "name": "North stair door",
+   "label": [
+    30470,
+    40900
+   ],
+   "widthMm": 1000,
+   "evidence": "Brochure plan: door to the north stair; width assumed"
+  }
+ ],
+ "exitClearanceMm": 1500,
+ "columns": [
+  {
+   "id": "CQ5W-EX-C01",
+   "centre": [
+    24789.2,
+    37849.4
+   ],
+   "shape": "square",
+   "displayRadiusMm": 226,
+   "evidence": "SQ-01: isolated 453 mm square on the brochure plan, facade line of the 6.0 m by 8.4 m grid"
+  },
+  {
+   "id": "CQ5W-EX-C02",
+   "centre": [
+    21869.2,
+    32868.7
+   ],
+   "shape": "square",
+   "displayRadiusMm": 222,
+   "evidence": "SQ-03: isolated 445 mm square on the brochure plan, facade line of the 6.0 m by 8.4 m grid"
+  },
+  {
+   "id": "CQ5W-EX-C03",
+   "centre": [
+    18701.1,
+    27476.1
+   ],
+   "shape": "square",
+   "displayRadiusMm": 222,
+   "evidence": "SQ-06: isolated 445 mm square on the brochure plan, facade line of the 6.0 m by 8.4 m grid"
+  },
+  {
+   "id": "CQ5W-EX-C04",
+   "centre": [
+    15656.9,
+    22284.2
+   ],
+   "shape": "square",
+   "displayRadiusMm": 228,
+   "evidence": "SQ-09: isolated 457 mm square on the brochure plan, facade line of the 6.0 m by 8.4 m grid"
+  },
+  {
+   "id": "CQ5W-EX-C05",
+   "centre": [
+    12605.2,
+    17104.7
+   ],
+   "shape": "square",
+   "displayRadiusMm": 226,
+   "evidence": "SQ-12: isolated 453 mm square on the brochure plan, facade line of the 6.0 m by 8.4 m grid"
+  },
+  {
+   "id": "CQ5W-EX-C06",
+   "centre": [
+    9555.0,
+    11914.3
+   ],
+   "shape": "square",
+   "displayRadiusMm": 211,
+   "evidence": "SQ-15: isolated 422 mm square on the brochure plan, facade line of the 6.0 m by 8.4 m grid"
+  },
+  {
+   "id": "CQ5W-EX-C07",
+   "centre": [
+    32069.2,
+    33569.0
+   ],
+   "shape": "square",
+   "displayRadiusMm": 253,
+   "evidence": "SQ-02: isolated 506 mm square on the brochure plan, middle line of the 6.0 m by 8.4 m grid"
+  },
+  {
+   "id": "CQ5W-EX-C08",
+   "centre": [
+    29149.2,
+    28588.3
+   ],
+   "shape": "square",
+   "displayRadiusMm": 222,
+   "evidence": "SQ-05: isolated 445 mm square on the brochure plan, middle line of the 6.0 m by 8.4 m grid"
+  },
+  {
+   "id": "CQ5W-EX-C09",
+   "centre": [
+    25981.0,
+    23195.5
+   ],
+   "shape": "square",
+   "displayRadiusMm": 246,
+   "evidence": "SQ-08: isolated 491 mm square on the brochure plan, middle line of the 6.0 m by 8.4 m grid"
+  },
+  {
+   "id": "CQ5W-EX-C10",
+   "centre": [
+    22926.1,
+    18002.4
+   ],
+   "shape": "square",
+   "displayRadiusMm": 222,
+   "evidence": "SQ-11: isolated 445 mm square on the brochure plan, middle line of the 6.0 m by 8.4 m grid"
+  },
+  {
+   "id": "CQ5W-EX-C11",
+   "centre": [
+    19885.3,
+    12824.3
+   ],
+   "shape": "square",
+   "displayRadiusMm": 253,
+   "evidence": "SQ-14: isolated 506 mm square on the brochure plan, middle line of the 6.0 m by 8.4 m grid"
+  },
+  {
+   "id": "CQ5W-EX-C12",
+   "centre": [
+    37518.3,
+    30366.0
+   ],
+   "shape": "square",
+   "displayRadiusMm": 221,
+   "evidence": "SQ-04: isolated 442 mm square on the brochure plan, inner line of the 6.0 m by 8.4 m grid"
+  },
+  {
+   "id": "CQ5W-EX-C13",
+   "centre": [
+    34597.0,
+    25379.0
+   ],
+   "shape": "square",
+   "displayRadiusMm": 226,
+   "evidence": "SQ-07: isolated 453 mm square on the brochure plan, inner line of the 6.0 m by 8.4 m grid"
+  },
+  {
+   "id": "CQ5W-EX-C14",
+   "centre": [
+    31430.3,
+    19992.4
+   ],
+   "shape": "square",
+   "displayRadiusMm": 228,
+   "evidence": "SQ-10: isolated 457 mm square on the brochure plan, inner line of the 6.0 m by 8.4 m grid"
+  },
+  {
+   "id": "CQ5W-EX-C15",
+   "centre": [
+    15232.9,
+    8571.7
+   ],
+   "shape": "square",
+   "displayRadiusMm": 202,
+   "evidence": "SQ-16: isolated 404 mm square on the brochure plan, south wall of the 6.0 m by 8.4 m grid"
+  },
+  {
+   "id": "CQ5W-EX-C16",
+   "centre": [
+    18099.0,
+    6875.6
+   ],
+   "shape": "square",
+   "displayRadiusMm": 196,
+   "evidence": "SQ-17: isolated 393 mm square on the brochure plan, south wall of the 6.0 m by 8.4 m grid"
+  },
+  {
+   "id": "CQ5W-EX-C17",
+   "centre": [
+    22278.2,
+    4432.1
+   ],
+   "shape": "square",
+   "displayRadiusMm": 204,
+   "evidence": "SQ-18: isolated 407 mm square on the brochure plan, south wall of the 6.0 m by 8.4 m grid"
+  },
+  {
+   "id": "CQ5W-EX-C18",
+   "centre": [
+    31327.7,
+    16582.3
+   ],
+   "shape": "square",
+   "displayRadiusMm": 228,
+   "evidence": "SQ-13: square at the core corner, off the grid; kept for review"
+  }
+ ],
+ "assumptions": [
+  "Clear height 2.7 m assumed (not stated in the brochure)",
+  "Columns 450 mm square as drawn; facade mullion spacing and sill heights are display values",
+  "The outgoing tenant's partitions and furniture are excluded: Cat A shell assumed",
+  "Columns whose footprint does not reach the demise boundary are excluded from the shell"
+ ]
+}

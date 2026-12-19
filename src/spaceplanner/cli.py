@@ -159,13 +159,42 @@ def build(project_dir: Path, *, plan: bool = True) -> int:
     return status
 
 
+def extract_command(project_dir: Path) -> int:
+    from .extract import ExtractionError, extract
+
+    project = json.loads((project_dir / "project.json").read_text(encoding="utf-8"))
+    if "extraction" not in project:
+        print("project.json has no extraction block", file=sys.stderr)
+        return 2
+    try:
+        report = extract(project_dir, project["extraction"])
+    except ExtractionError as error:
+        print(f"Extraction error: {error}", file=sys.stderr)
+        return 2
+    scale = report["scale"]
+    print(f"Scale {scale['mmPerPt']} mm per point ({scale['nominal']})")
+    for c in scale["calibration"]:
+        print(f"  {c['label']}: {c['mmPerPt']} mm/pt, residual {c['linearResidualPct']}%, "
+              f"{c['areaAtCommonScaleM2']} m2 against {c['areaM2']} m2")
+    b = report["boundary"]
+    print(f"Boundary {b['vertices']} vertices, {b['areaM2']} m2, extent {b['extentMm']} mm")
+    print(f"{report['linework']['keptLines']} lines kept, "
+          f"{len(report['columnCandidates'])} column candidates")
+    print(f"Wrote {report['output']} sha256 {report['outputSha256']}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="spaceplanner", description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest="command", required=True)
     b = sub.add_parser("build", help="run every stage for a project folder")
     b.add_argument("project", type=Path)
     b.add_argument("--no-plan", action="store_true", help="skip the A3 plan preview")
+    e = sub.add_parser("extract", help="recover the base DXF from the project's vector PDF plan")
+    e.add_argument("project", type=Path)
     args = parser.parse_args(argv)
+    if args.command == "extract":
+        return extract_command(args.project)
     try:
         return build(args.project, plan=not args.no_plan)
     except BaseDrawingError as error:

@@ -30,11 +30,17 @@ def geometry_checks(design: Design) -> list[dict]:
     shell = design.shell
     out = []
     boundary = shell.boundary.buffer(20)
+    # A room may be drawn past an existing wall on purpose ("toWall": true), for
+    # example to meet a wall that is not square to the room grid. It is then
+    # clipped to the demise, and only unintended clipping fails.
     outside = [r.id for r in design.rooms
-               if not boundary.contains(r.polygon) or r.spec.get("_clippedM2", 0) > 0.1]
+               if not boundary.contains(r.polygon) or
+               (r.spec.get("_clippedM2", 0) > 0.1 and not r.spec.get("toWall"))]
+    to_wall = [r.id for r in design.rooms if r.spec.get("toWall")]
     out.append(_result("rooms inside demise", "fail" if outside else "pass",
                        "outside or clipped by more than 0.1 m2: " + ", ".join(outside)
-                       if outside else f"{len(design.rooms)} rooms inside the base boundary"))
+                       if outside else f"{len(design.rooms)} rooms inside the base boundary"
+                       + (f" ({len(to_wall)} drawn to an existing wall)" if to_wall else "")))
 
     overlaps = []
     for i, a in enumerate(design.rooms):
