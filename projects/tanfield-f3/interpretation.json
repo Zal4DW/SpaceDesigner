@@ -90,8 +90,8 @@
  "openings": [
   {
    "id": "F3-EX-O01",
-   "type": "entrance",
-   "name": "Stair 4 entrance",
+   "type": "fire-exit",
+   "name": "Stair 4 fire exit",
    "points": [
     [
      30303.6,
@@ -102,7 +102,7 @@
      12860.9
     ]
    ],
-   "evidence": "Letting plan door to Stair 4"
+   "evidence": "Letting plan door to Stair 4; FIRE EXIT label on A-CORE-LABELS"
   },
   {
    "id": "F3-EX-O02",
@@ -129,18 +129,23 @@
     31961.7
    ],
    "widthMm": 1000,
-   "evidence": "A-CORE-LABELS position; door width assumed"
+   "evidence": "A-CORE-LABELS position; door width assumed",
+   "widthAssumed": true,
+   "positionAssumed": true
   },
   {
    "id": "F3-EX-O04",
-   "type": "fire-exit",
-   "name": "Atrium fire exit, east",
+   "type": "entrance-and-exit",
+   "name": "Main entrance from the atrium gallery",
    "label": [
     33725.6,
     30621.1
    ],
    "widthMm": 1000,
-   "evidence": "A-CORE-LABELS position; door width assumed"
+   "evidence": "A-CORE-LABELS FIRE EXIT label and door swing at the centre of the curved atrium frontage. Main entrance role assumed (19 Dec 2026): the central atrium door, nearest the WC core, rather than Stair 4",
+   "widthAssumed": true,
+   "positionAssumed": true,
+   "roleAssumed": true
   }
  ],
  "exitClearanceMm": 1500,
@@ -239,5 +244,14 @@
  "assumptions": [
   "Wall thickness 140 mm, external sill 380 mm, head 170 mm and mullion spacing near 1.48 m are first-pass display values (method 1.2 section 6)",
   "Columns whose footprint does not reach the demise boundary are excluded from the shell"
- ]
+ ],
+ "egress": {
+  "minEntrances": 1,
+  "minEgress": 2,
+  "minClearWidthMm": 750,
+  "onBoundaryToleranceMm": 150,
+  "labelLayer": "A-CORE-LABELS",
+  "exitLabelPattern": "FIRE EXIT",
+  "labelMatchMm": 2500
+ }
 }

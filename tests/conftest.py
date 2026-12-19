@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import shutil
 from pathlib import Path
 
 import ezdxf
@@ -13,7 +14,7 @@ TANFIELD = ROOT / "projects" / "tanfield-f3"
 
 
 def make_base_dxf(path: Path) -> None:
-    """A 24 x 14 m rectangular floor with one glazed side and two round columns."""
+    """A 24 x 14 m floor: one glazed side, two round columns and a FIRE EXIT label."""
     doc = ezdxf.new("R2018", setup=True)
     doc.header["$INSUNITS"] = 4
     for name in ["A-EXIST-PRIMARY", "S-COLUMNS", "A-DEMISE-REF"]:
@@ -25,6 +26,8 @@ def make_base_dxf(path: Path) -> None:
     msp.add_lwpolyline(corners, close=True, dxfattribs={"layer": "A-DEMISE-REF"})
     msp.add_circle((8000, 7000), 300, dxfattribs={"layer": "S-COLUMNS"})
     msp.add_circle((16000, 7000), 300, dxfattribs={"layer": "S-COLUMNS"})
+    msp.add_text("FIRE EXIT", dxfattribs={"layer": "A-EXIST-PRIMARY", "height": 250,
+                                         "insert": (600, 6400)})
     doc.saveas(path)
 
 
@@ -51,8 +54,11 @@ def write_project(folder: Path) -> Path:
         "heightMm": 2700, "detectColumns": True,
         "edgeRuns": [{"type": "external-glazing", "name": "South glazing",
                       "points": [[0, 0], [24000, 0]]}],
-        "openings": [{"id": "EX-1", "type": "entrance", "name": "Entrance",
-                      "points": [[11000, 14000], [10000, 14000]], "evidence": "test"}],
+        "openings": [{"id": "EX-1", "type": "entrance-and-exit", "name": "Entrance",
+                      "points": [[11000, 14000], [10000, 14000]], "evidence": "test"},
+                     {"id": "EX-2", "type": "fire-exit", "name": "West fire exit",
+                      "points": [[0, 6000], [0, 7000]], "evidence": "test"}],
+        "egress": {"labelLayer": "A-EXIST-PRIMARY"},
     }
     brief = {"employees": 8, "workPoints": 8,
              "rooms": [{"function": "meeting", "count": 1, "capacity": 6}]}
@@ -69,3 +75,18 @@ def write_project(folder: Path) -> Path:
 @pytest.fixture
 def synthetic(tmp_path: Path) -> Path:
     return write_project(tmp_path / "synthetic")
+
+
+@pytest.fixture(scope="session")
+def tanfield_build(tmp_path_factory):
+    folder = tmp_path_factory.mktemp("tanfield")
+    for name in ["project.json", "brief.json", "areas.csv", "interpretation.json"]:
+        shutil.copy(TANFIELD / name, folder / name)
+    shutil.copytree(TANFIELD / "source", folder / "source")
+    project = json.loads((folder / "project.json").read_text())
+    project.pop("viewerData")
+    (folder / "project.json").write_text(json.dumps(project))
+    from spaceplanner.cli import build
+
+    assert build(folder) == 0
+    return folder

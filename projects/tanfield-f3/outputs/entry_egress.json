@@ -1,0 +1,154 @@
+{
+ "gate": "entry and egress",
+ "passed": true,
+ "rules": {
+  "minEntrances": 1,
+  "minEgress": 2,
+  "minClearWidthMm": 750,
+  "onBoundaryToleranceMm": 150,
+  "labelLayer": "A-CORE-LABELS",
+  "exitLabelPattern": "FIRE EXIT",
+  "labelMatchMm": 2500
+ },
+ "checks": [
+  {
+   "check": "opening types",
+   "status": "pass",
+   "detail": "4 openings typed as entrance, entrance-and-exit, fire-exit"
+  },
+  {
+   "check": "entrances",
+   "status": "pass",
+   "detail": "1 found, 1 required: F3-EX-O04"
+  },
+  {
+   "check": "egress doors",
+   "status": "pass",
+   "detail": "4 found, 2 required: F3-EX-O01, F3-EX-O02, F3-EX-O03, F3-EX-O04"
+  },
+  {
+   "check": "clear width",
+   "status": "pass",
+   "detail": "all at least 750 mm"
+  },
+  {
+   "check": "on boundary",
+   "status": "pass",
+   "detail": "all jambs within 150 mm of the demise boundary"
+  },
+  {
+   "check": "exit labels matched",
+   "status": "pass",
+   "detail": "all 4 'FIRE EXIT' labels on A-CORE-LABELS matched"
+  }
+ ],
+ "warnings": [
+  "F3-EX-O02 spans a recess 645 mm deep in the demise line (often the door leaves drawn into the boundary)",
+  "F3-EX-O03 width 1000 mm is assumed",
+  "F3-EX-O03 position is assumed",
+  "F3-EX-O04 width 1000 mm is assumed",
+  "F3-EX-O04 position is assumed",
+  "F3-EX-O04 role as entrance-and-exit is assumed"
+ ],
+ "doors": [
+  {
+   "id": "F3-EX-O01",
+   "type": "fire-exit",
+   "name": "Stair 4 fire exit",
+   "widthMm": 1262,
+   "offBoundaryMm": 0,
+   "recessMm": 0,
+   "midpoint": [
+    30934.3,
+    12860.9
+   ],
+   "widthAssumed": false,
+   "positionAssumed": false,
+   "roleAssumed": false
+  },
+  {
+   "id": "F3-EX-O02",
+   "type": "fire-exit",
+   "name": "North-west fire exit",
+   "widthMm": 1859,
+   "offBoundaryMm": 0,
+   "recessMm": 645,
+   "midpoint": [
+    7949.5,
+    32948.0
+   ],
+   "widthAssumed": false,
+   "positionAssumed": false,
+   "roleAssumed": false
+  },
+  {
+   "id": "F3-EX-O03",
+   "type": "fire-exit",
+   "name": "Atrium fire exit, west",
+   "widthMm": 1000,
+   "offBoundaryMm": 0,
+   "recessMm": 0,
+   "midpoint": [
+    28374.8,
+    31219.0
+   ],
+   "widthAssumed": true,
+   "positionAssumed": true,
+   "roleAssumed": false
+  },
+  {
+   "id": "F3-EX-O04",
+   "type": "entrance-and-exit",
+   "name": "Main entrance from the atrium gallery",
+   "widthMm": 1000,
+   "offBoundaryMm": 0,
+   "recessMm": 0,
+   "midpoint": [
+    33725.6,
+    29591.0
+   ],
+   "widthAssumed": true,
+   "positionAssumed": true,
+   "roleAssumed": true
+  }
+ ],
+ "exitLabels": [
+  {
+   "text": "FIRE EXIT",
+   "at": [
+    7902.2,
+    33443.3
+   ],
+   "door": "F3-EX-O02",
+   "distanceMm": 498
+  },
+  {
+   "text": "FIRE EXIT",
+   "at": [
+    28857.2,
+    31961.7
+   ],
+   "door": "F3-EX-O03",
+   "distanceMm": 886
+  },
+  {
+   "text": "FIRE EXIT",
+   "at": [
+    33725.6,
+    30621.1
+   ],
+   "door": "F3-EX-O04",
+   "distanceMm": 1030
+  },
+  {
+   "text": "FIRE EXIT",
+   "at": [
+    30903.3,
+    12417.8
+   ],
+   "door": "F3-EX-O01",
+   "distanceMm": 444
+  }
+ ],
+ "note": "Concept design gate. Not a fire strategy, travel distance or building regulations assessment."
+}

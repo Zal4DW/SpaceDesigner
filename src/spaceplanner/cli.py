@@ -3,9 +3,10 @@
     python -m spaceplanner build projects/tanfield-f3
 
 Stages, in method section 10 order: reconcile the area schedule, freeze and
-check the base, derive the empty shell from it, then write the shell check
-plot and the viewer data. A failed base check stops the run, because nothing
-should be built on an unchecked base.
+check the base, derive the empty shell from it, pass the entry and egress
+gate, then write the shell check plot and the viewer data. A failed base
+check or a failed gate stops the run, because nothing should be built on an
+unchecked base or a shell with no checked way in and out.
 """
 
 from __future__ import annotations
@@ -21,6 +22,7 @@ import ezdxf
 from .base import BaseDrawingError, boundary_polygon, check_base, freeze
 from .brief import load_brief, load_schedule
 from .coords import Transform, m2_to_sqft, mm_per_point
+from .egress import check_entry_egress, write_marked_dxf
 from .plan import plot_shell
 from .shell import derive_shell
 from .viewer_data import shell_json
@@ -81,6 +83,21 @@ def build(project_dir: Path, *, plan: bool = True) -> int:
     interpretation = json.loads((project_dir / project["interpretation"]).read_text("utf-8"))
     shell = derive_shell(base_doc, interpretation, boundary_layer=base_cfg["boundaryLayer"],
                          column_layer=base_cfg["columnLayer"])
+
+    # Entry and egress gate: flow and fire planning depend on it, so a shell
+    # without checked entrances and exits is not written.
+    gate = check_entry_egress(shell, interpretation, base_doc)
+    _write_json(out / "entry_egress.json", gate)
+    write_marked_dxf(frozen.path, shell, out / "entry_egress.dxf")
+    print(f"Entry and egress gate: {'passed' if gate['passed'] else 'FAILED'}")
+    for c in gate["checks"]:
+        if c["status"] != "pass":
+            print(f"  {c['check']}: {c['detail']}")
+    for w in gate["warnings"]:
+        print(f"  warning: {w}")
+    if not gate["passed"]:
+        return 2
+
     shell_data = shell_json(shell, transform, base_revision=frozen.revision,
                             base_hash=frozen.sha256)
     _write_json(out / "shell.json", shell_data)
