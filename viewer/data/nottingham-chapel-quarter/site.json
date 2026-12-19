@@ -61,14 +61,14 @@
   {
    "id": "along-2",
    "name": "North-east windows",
-   "detail": "Along the north-east window wall",
+   "detail": "Towards the north-east window wall",
    "at": [
-    9.41,
-    -6.67
+    9.19,
+    -9.06
    ],
    "look": [
-    9.41,
-    -10.67
+    11.19,
+    -5.59
    ]
   },
   {

@@ -56,6 +56,8 @@ class _Scene:
             depth += min(d, 16000) / 1000
             if abs(k - rays // 2) <= 1 and d < 1500:
                 close += 1
+            if abs(k - rays // 2) <= 1 and d < 4500:
+                close += 0.5
             if self.glazing is not None:
                 g = ray.intersection(self.glazing)
                 if not g.is_empty and Point(at).distance(g) <= d + 50:
@@ -110,7 +112,18 @@ def propose_views(shell: Shell, limit: int = 6) -> list[dict]:
         along = math.degrees(math.atan2(line.coords[-1][1] - line.coords[0][1],
                                         line.coords[-1][0] - line.coords[0][0]))
         best = None
-        for end, heading in ((0.12, along), (0.88, along + 180)):
+        if line.length < 10000:
+            # A short run of windows reads best seen square on from a few metres back.
+            mid = line.interpolate(0.5, normalized=True)
+            for inset in (4000, 5000, 6000, 7000):
+                p = (mid.x + nx * inset, mid.y + ny * inset)
+                if not scene.standable(p) or not far_from_others(p):
+                    continue
+                facing = math.degrees(math.atan2(-ny, -nx))
+                yaw, s = scene.best_heading(p, (facing - 30, facing + 30))
+                if best is None or s > best[0]:
+                    best = (s, p, yaw)
+        for end, heading in ((0.12, along), (0.88, along + 180)) if best is None else ():
             base = line.interpolate(end, normalized=True)
             for inset in (1800, 2400, 3000, 3600):
                 p = (base.x + nx * inset, base.y + ny * inset)
@@ -124,7 +137,8 @@ def propose_views(shell: Shell, limit: int = 6) -> list[dict]:
             _, p, yaw = best
             short = name.removesuffix(" window wall").removesuffix(" windows")
             views.append(_view(f"along-{len(views)}", f"{short} windows",
-                               f"Along the {name.lower()}", p, yaw))
+                               f"{'Towards' if line.length < 10000 else 'Along'} the {name.lower()}",
+                               p, yaw))
             taken.append(p)
 
     # The windows from deep in the floor, and the longest view across it.
