@@ -1,0 +1,241 @@
+import {finishes} from './finishes.js?startup=1';
+import * as THREE from './three.module.js';
+import {SoftwareRenderer} from './software-renderer.js?panorama=1';
+const $=id=>document.getElementById(id);
+let canvas=$('view');
+let renderer;
+const boot=window.tanfieldBoot;
+await boot.step('Starting WebGL');
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});}catch(e){
+ await boot.step('WebGL unavailable, starting software view');
+ const c=canvas.cloneNode();canvas.replaceWith(c);canvas=c;renderer=new SoftwareRenderer(canvas);document.getElementById('position').textContent='Software view · 1.65 m';}
+boot.graphics(renderer.isSoftware ? 'Software view' : 'WebGL');
+canvas.addEventListener('webglcontextlost',()=>boot.fail('WebGL graphics context lost'));
+await boot.step('Building the office shell');
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.12;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.shadowMap.autoUpdate=false;
+const scene=new THREE.Scene();scene.background=new THREE.Color('#cfdae0');
+scene.fog=new THREE.FogExp2(0xc6d4dc,0.0055);
+const camera=new THREE.PerspectiveCamera(66,1,.04,450);
+const hemi=new THREE.HemisphereLight(0xe8f4ff,0xbbb4a8,2.0);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xfff4e2,2.05);sun.position.set(-35,65,50);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-45;sun.shadow.camera.right=45;sun.shadow.camera.top=45;sun.shadow.camera.bottom=-45;sun.shadow.camera.near=1;sun.shadow.camera.far=160;sun.shadow.bias=-.0003;sun.shadow.normalBias=.025;scene.add(sun);
+const fill=new THREE.DirectionalLight(0xffffff,.55);fill.position.set(20,12,-30);scene.add(fill);
+
+const sourceScale=200*25.4/72/1000;
+const point=(x,y)=>new THREE.Vector2((x-500)*sourceScale,(y-440)*sourceScale);
+const P=(x,y)=>point(x,y);
+const arr=pts=>pts.map(q=>point(...q));
+const floorPts=arr([[638.34,287.72],[620.4,282.38],[619.74,282.2],[602.1,273.98],[585.84,263.42],[579.96,258.62],[562.92,242.84],[388.14,242.84],[315.84,242.84],[289.5,243.2],[256.14,276.5],[266.76,286.7],[240.18,312.92],[299.52,372.8],[477.06,550.34],[509.82,583.1],[536.1,556.46],[546.54,566.84],[585.6,527.72],[637.38,527.72],[637.32,604.46],[652.02,604.16],[651.78,641.54],[757.74,641.90],[762.06,628.16],[762.06,336.38],[735.36,336.38],[735.36,277.46],[733.5,274.34],[732.54,274.4],[714.9,282.44],[696.24,287.90],[677.82,290.54],[676.98,290.6],[659.1,290.6],[657.6,290.54],[639.18,288.14]]);
+const exterior=new THREE.Group(), shell=new THREE.Group(), ceilingGroup=new THREE.Group(), overviewGroup=new THREE.Group(), atrium=new THREE.Group();scene.add(exterior,shell,ceilingGroup,overviewGroup,atrium);
+const mat=(colour,roughness=.86,extra={})=>new THREE.MeshStandardMaterial({color:colour,roughness,...extra});
+const offwhite=mat(0xf0f0ed), wallMat=mat(0xe6e6e3), trim=mat(0xc5c9ca), mullion=mat(0x8c969c,.55), columnMat=mat(0xe8e9e7), roofMat=mat(0xdfe0df), metal=mat(0xb8bec1,.6), glassMat=mat(0xb7ccd8,.1,{transparent:true,opacity:.14,depthWrite:false,side:THREE.DoubleSide,metalness:.05});
+const whiteLight=new THREE.MeshBasicMaterial({color:0xf7fbff});
+const geoBox=new THREE.BoxGeometry(1,1,1);
+function box(parent,x,y,z,w,h,d,m,angle=0,shadow=true){let mesh=new THREE.Mesh(geoBox,m);mesh.position.set(x,y,z);mesh.scale.set(w,h,d);mesh.rotation.y=angle;mesh.castShadow=shadow;mesh.receiveShadow=true;parent.add(mesh);return mesh}
+function segment(parent,a,b,y,height,depth,m,shadow=true){const dx=b.x-a.x,dz=b.y-a.y;return box(parent,(a.x+b.x)/2,y,(a.y+b.y)/2,Math.hypot(dx,dz),height,depth,m,-Math.atan2(dz,dx),shadow)}
+function canvasTexture(size,paint){const c=document.createElement('canvas');c.width=c.height=size;paint(c.getContext('2d'),size);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());return t}
+let seed=72;function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
+const floorTex=canvasTexture(256,(c,s)=>{c.fillStyle='#d9dcdb';c.fillRect(0,0,s,s);for(let i=0;i<6500;i++){let a=0.025+rnd()*.08;c.fillStyle=rnd()<.5?'rgba(100,109,111,'+a+')':'rgba(255,255,255,'+a+')';c.fillRect(rnd()*s,rnd()*s,1+rnd()*2,1+rnd()*2)}c.strokeStyle='#bfc5c5';c.lineWidth=1.1;c.strokeRect(.6,.6,s-1.2,s-1.2)});
+floorTex.repeat.set(1/.6,1/.6);
+const floorMat=mat(0xffffff,.98,{map:floorTex});
+function floorShape(points,y,material,parent){const shape=new THREE.Shape();points.forEach((p,i)=>i?shape.lineTo(p.x,-p.y):shape.moveTo(p.x,-p.y));shape.closePath();let g=new THREE.ShapeGeometry(shape);const mesh=new THREE.Mesh(g,material);mesh.rotation.x=-Math.PI/2;mesh.position.y=y;mesh.receiveShadow=true;mesh.userData.planPolygon=points.map(q=>[q.x,-q.y,0]);parent.add(mesh);return mesh}
+const deck=floorShape(floorPts,0,floorMat,shell);
+floorShape(floorPts,-.02,mat(0xb2b9bc,.9,{side:THREE.DoubleSide}),shell);
+const soffit=floorShape(floorPts,2.7,mat(0xe9eae8,.88,{side:THREE.DoubleSide}),ceilingGroup);
+const outlinePts=floorPts.map(p=>new THREE.Vector3(p.x,0.016,p.y));outlinePts.push(outlinePts[0]);const outline=new THREE.Line(new THREE.BufferGeometry().setFromPoints(outlinePts),new THREE.LineBasicMaterial({color:0x9ca6a9}));shell.add(outline);
+function wall(a,b){segment(shell,a,b,1.35,2.7,.14,wallMat);segment(shell,a,b,.055,.11,.17,trim)}
+function glazing(a,b,{internal=false}={}){const len=a.distanceTo(b);if(len<.12)return;const sill=internal?.06:.38,head=.17,gh=2.7-sill-head;
+  segment(shell,a,b,sill/2,sill,.16,wallMat);segment(shell,a,b,2.7-head/2,head,.16,offwhite);segment(shell,a,b,sill+gh/2,gh,.045,glassMat,false);
+  const n=Math.max(1,Math.round(len/1.48));for(let i=0;i<=n;i++){const t=i/n,p=a.clone().lerp(b,t);box(shell,p.x,sill+gh/2,p.y,.052,gh,.086,mullion,-Math.atan2(b.y-a.y,b.x-a.x),false)}
+  if(!internal)segment(shell,a,b,sill+.035,.07,.17,trim,false)
+}
+// Fixed shell walls and actual glazed portions, inferred from the letting plan.
+const polyWall=ps=>{let q=arr(ps);for(let i=1;i<q.length;i++)wall(q[i-1],q[i])};
+polyWall([[240.18,312.92],[266.76,286.7],[256.14,276.5],[289.5,243.2]]);
+// Glazing along the main exterior edge and short outer facade.
+glazing(P(240.18,312.92),P(509.82,583.1));
+glazing(P(651.78,641.54),P(757.74,641.90));
+polyWall([[509.82,583.1],[536.1,556.46],[546.54,566.84],[585.6,527.72],[619.5,527.72]]);
+// Entrance door to Stair 4 from the shell.
+function door(a,b){const len=a.distanceTo(b);segment(shell,a,b,2.53,.34,.14,wallMat);segment(shell,a,b,1.05,2.1,.065,mat(0xe3e5e4,.78));const side=a.clone().lerp(b,.88);box(shell,side.x,1.02,side.y,.075,.045,.16,metal)}
+door(P(619.5,527.72),P(637.38,527.72));
+polyWall([[637.38,527.72],[637.32,604.46],[652.02,604.16],[651.78,641.54]]);
+polyWall([[757.74,641.9],[762.06,628.16],[762.06,336.38],[735.36,336.38],[735.36,277.46],[733.5,274.34]]);
+// Internal atrium frontage follows the documented curved edge; non-exterior views.
+const curved=arr([[579.96,258.62],[585.84,263.42],[602.1,273.98],[619.74,282.2],[638.34,287.72],[657.6,290.54],[676.98,290.6],[696.24,287.9],[714.9,282.44],[732.54,274.4],[733.5,274.34]]);
+for(let i=1;i<curved.length;i++)glazing(curved[i-1],curved[i],{internal:true});
+polyWall([[315.84,242.84],[562.92,242.84],[579.96,258.62]]);
+door(P(289.5,243.2),P(315.84,242.84));
+// Existing round and octagonal structural columns (centres extracted from PDF).
+const columns=[];
+function column(x,y,r,round=true){let p=P(x,y);const c=new THREE.Mesh(new THREE.CylinderGeometry(r,r,2.7,round?24:8),columnMat);c.position.set(p.x,1.35,p.y);c.rotation.y=Math.PI/8;c.castShadow=true;c.receiveShadow=true;shell.add(c);columns.push({x:p.x,z:p.y,r});let base=new THREE.Mesh(new THREE.CylinderGeometry(r+.022,r+.022,.06,round?24:8),trim);base.position.set(p.x,.03,p.y);shell.add(base)}
+[[285,346.6],[380.7,442.2],[476.4,538],[763.2,633.9]].forEach(q=>column(...q,.40,true));
+[[380.7,251.5],[572.1,251.5],[572.1,442.3],[763.3,442.3]].forEach(q=>column(...q,.55,false));
+// Suspended ceiling grid and simple linear lights, visually restrained.
+function inside(x,z){let ok=false;for(let i=0,j=floorPts.length-1;i<floorPts.length;j=i++){let a=floorPts[i],b=floorPts[j];if((a.y>z)!=(b.y>z)&&x<(b.x-a.x)*(z-a.y)/(b.y-a.y)+a.x)ok=!ok}return ok}
+const ceilGridMat=new THREE.LineBasicMaterial({color:0xd5d9d8,transparent:true,opacity:.72});
+let gridSegments=[];let pitchGrid=1.2;
+for(let x=-19;x<20;x+=pitchGrid){let start=null;for(let z=-15;z<=15;z+=.12){let ok=inside(x,z);if(ok&&start===null)start=z;if(!ok&&start!==null){gridSegments.push(x,2.694,start,x,2.694,z-.12);start=null}}}
+for(let z=-15;z<15;z+=pitchGrid){let start=null;for(let x=-19;x<=20;x+=.12){let ok=inside(x,z);if(ok&&start===null)start=x;if(!ok&&start!==null){gridSegments.push(start,2.693,z,x-.12,2.693,z);start=null}}}
+const gridGeo=new THREE.BufferGeometry();gridGeo.setAttribute('position',new THREE.Float32BufferAttribute(gridSegments,3));ceilingGroup.add(new THREE.LineSegments(gridGeo,ceilGridMat));
+for(let x=-16;x<19;x+=4.8)for(let z=-13;z<14;z+=3.6)if(inside(x-.7,z)&&inside(x+.7,z))box(ceilingGroup,x,2.688,z,1.2,.018,.18,whiteLight,0,false);
+
+// Atrium context: the curved interior frontage looks to a shared gallery, not the city.
+let ap=arr([[562,213],[730,213],[745,263],[730,270],[712,277],[696,282],[677,285],[658,285],[639,282],[620,277],[600,268],[581,255]]);
+floorShape(ap,-.015,mat(0xe0e2df),atrium);
+const atriumWall=arr([[562,213],[595,200],[667,195],[730,214],[745,263]]);
+for(let i=1;i<atriumWall.length;i++)segment(atrium,atriumWall[i-1],atriumWall[i],2.7,5.4,.22,offwhite);
+let railing=arr([[583,239],[599,227],[621,220],[645,216],[670,216],[693,220],[713,229],[730,242]]);
+for(let i=1;i<railing.length;i++){segment(atrium,railing[i-1],railing[i],.53,1.03,.05,glassMat,false);segment(atrium,railing[i-1],railing[i],1.08,.045,.055,metal,false)}
+box(atrium,11,4.5,-17,15,.2,10,mat(0xd9dede,.85));
+await boot.step('Preparing the window views');
+import('./panorama.js').then(({loadPanorama})=>loadPanorama(exterior,renderer))
+ .then(()=>{boot.log('Exterior panorama ready');$('panoStatus').textContent='360° panorama loaded';})
+ .catch(()=>{boot.log('Exterior image unavailable');$('panoStatus').textContent='Exterior image unavailable. Reload to try again.';});
+const edgeA=P(240.18,312.92),edgeB=P(509.82,583.1);
+const direction=edgeB.clone().sub(edgeA).normalize(), outward=new THREE.Vector2(-direction.y,direction.x);
+// Lower outer terrace and thin parapet beside the main facade.
+const terraceA=edgeA.clone().addScaledVector(outward,.55),terraceB=edgeB.clone().addScaledVector(outward,.55);
+segment(exterior,terraceA,terraceB,-.19,.24,1.35,mat(0xb6b6b0),false);
+segment(exterior,terraceA.clone().addScaledVector(outward,.7),terraceB.clone().addScaledVector(outward,.7),.12,.32,.13,mat(0xc8c9c4),false);
+let bottomA=P(651.78,641.54),bottomB=P(757.74,641.9);
+segment(exterior,bottomA.clone().add(new THREE.Vector2(0,.55)),bottomB.clone().add(new THREE.Vector2(0,.55)),-.19,.24,1.4,mat(0xb6b6b0),false);
+// Overview base makes plan legible.
+floorShape(floorPts,-.12,mat(0xaeb8bc,.9,{side:THREE.DoubleSide}),overviewGroup);
+overviewGroup.visible=false;
+
+// Navigation state
+let mode='walk', ceilingOn=true, exteriorOn=true, yaw=0,pitch=0;
+let walkPos=P(611,476);let orbitYaw=-.65,orbitPitch=.95,orbitRadius=48;
+const target3=new THREE.Vector3(2,0,-.5);
+let joystick={x:0,y:0,id:null},keys=new Set(),lookPointer=null,pointerPos=new Map(),oldPinch=0,showMini=true,activeSpot='';
+const spots={
+ entry:{p:P(614,507),look:P(471,392),name:'Entrance',detail:'First impression from the stair door'},
+ centre:{p:P(534,427),look:P(315,371),name:'Open floor',detail:'Across the empty floor to the long windows'},
+ line:{p:P(285,287),look:P(497,521),name:'Window walk',detail:'Along the glazed wall and round columns'},
+ window:{p:P(427,441),look:P(397.47,470.52),pitch:.025,name:'Treetops',detail:'Trees and sandstone tenements through the long windows',outside:true},
+ bay:{p:P(683,603),look:P(704.76,641.72),pitch:-.03,name:'End bay',detail:'The approach and gardens through the short window wall',outside:true},
+ curve:{p:P(538,303),look:P(651,291),name:'The curve',detail:'Along the inside face of the curved glass'},
+ atrium:{p:P(649,327),look:P(645,232),pitch:.03,name:'Atrium',detail:'Across the shared gallery towards the rooflight'}
+};
+const stops=Object.keys(spots)
+let lastSpot='entry'
+const picker=$('bookmarks')
+for(const [i,id] of stops.entries()){
+ const s=spots[id]
+ for(const target of ['spotBar','spotList']){
+  const b=document.createElement('button')
+  b.dataset.spot=id
+  b.title=s.detail
+  if(target==='spotBar')b.textContent=s.name
+  else b.innerHTML='<span class="stopNumber">'+(i+1)+'</span><span><strong>'+s.name+'</strong><small>'+s.detail+'</small></span>'
+  $(target).append(b)
+ }
+}
+function reflectSpot(){
+ const id=mode==='walk'?activeSpot:''
+ const n=stops.indexOf(id)
+ $('counter').textContent=id?'View '+(n+1)+' of '+stops.length:'Viewpoints'
+ $('currentSpot').textContent=id?spots[id].name:mode==='walk'?'Free walk':'Overview'
+ $('chooseSpot').setAttribute('aria-label','Choose viewpoint, '+$('currentSpot').textContent+', '+$('counter').textContent)
+ document.querySelectorAll('[data-spot]').forEach(b=>{
+  const selected=b.dataset.spot===id
+  b.classList.toggle('active',selected)
+  b.setAttribute('aria-current',String(selected))
+ })
+}
+function freeWalk(){if(activeSpot){activeSpot='';reflectSpot();$('viewName').classList.remove('show')}}
+function stepSpot(delta){setSpot(stops[(stops.indexOf(lastSpot)+delta+stops.length)%stops.length])}
+$('previousSpot').onclick=()=>stepSpot(-1)
+$('nextSpot').onclick=()=>stepSpot(1)
+$('chooseSpot').onclick=()=>{picker.showModal();const current=picker.querySelector('.active');if(current){current.focus({preventScroll:true});current.scrollIntoView({block:'nearest'})}else picker.scrollTop=0}
+$('closeSpots').onclick=()=>picker.close()
+picker.onclick=e=>{if(e.target===picker){const r=picker.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)picker.close()}}
+function canWalk(x,z){if(!inside(x,z))return false;for(const c of columns)if(Math.hypot(x-c.x,z-c.z)<c.r+.16)return false;return true}
+function updateCamera(){if(mode==='walk'){camera.position.set(walkPos.x,1.65,walkPos.y);let d=new THREE.Vector3(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch));camera.lookAt(camera.position.clone().add(d));camera.fov=66;}else{const distance=orbitRadius*Math.max(1,1.03/camera.aspect);camera.position.set(target3.x+distance*Math.sin(orbitYaw)*Math.cos(orbitPitch),target3.y+distance*Math.sin(orbitPitch),target3.z+distance*Math.cos(orbitYaw)*Math.cos(orbitPitch));camera.lookAt(target3);camera.fov=50;}camera.updateProjectionMatrix()}
+function announce(t){const el=$('viewName');el.textContent=t;el.classList.add('show');clearTimeout(announce.tm);announce.tm=setTimeout(()=>el.classList.remove('show'),2300)}
+function setMode(m){mode=m;reflectSpot();if(m==='overview')$('viewName').classList.remove('show');$('walk').classList.toggle('selected',m==='walk');$('overview').classList.toggle('selected',m==='overview');$('touchMove').style.display=m==='walk'?'flex':'none';$('hint').innerHTML=m==='walk'?'<span>Drag to look</span><span class="desktop-hint"> · WASD to move</span><span class="mobile-hint"> · Joystick to walk</span>':'<span>Drag to orbit · Pinch to zoom</span>';
+ ceilingGroup.visible=m==='walk'&&ceilingOn;exterior.visible=m==='walk'&&exteriorOn;atrium.visible=m==='walk';overviewGroup.visible=m==='overview';scene.background.set(m==='overview'?0xd8dee0:0xc9d7df);scene.fog=m==='overview'?null:new THREE.FogExp2(0xc6d4dc,0.0055);renderer.shadowMap.needsUpdate=true;
+ $('ceiling').setAttribute('aria-pressed',String(ceilingGroup.visible));$('outside').setAttribute('aria-pressed',String(exterior.visible));updateCamera();drawMap();}
+function setSpot(id){
+ const s=spots[id]
+ if(!s||!canWalk(s.p.x,s.p.y))return
+ if(picker.open)picker.close()
+ if(s.outside)exteriorOn=true
+ walkPos.copy(s.p)
+ yaw=Math.atan2(s.look.x-s.p.x,s.p.y-s.look.y)
+ pitch=s.pitch||0
+ activeSpot=lastSpot=id
+ setMode('walk')
+ announce(s.name)
+}
+$('walk').onclick=()=>setMode('walk');$('overview').onclick=()=>setMode('overview');$('ceiling').onclick=()=>{if(mode==='overview'){ceilingGroup.visible=!ceilingGroup.visible;$('ceiling').setAttribute('aria-pressed',String(ceilingGroup.visible));}else{ceilingOn=!ceilingOn;ceilingGroup.visible=ceilingOn;$('ceiling').setAttribute('aria-pressed',String(ceilingOn));}renderer.shadowMap.needsUpdate=true};
+$('outside').onclick=()=>{if(mode==='overview'){setMode('walk');return}exteriorOn=!exteriorOn;exterior.visible=exteriorOn;$('outside').setAttribute('aria-pressed',String(exteriorOn));renderer.shadowMap.needsUpdate=true};
+$('reset').onclick=()=>{if(mode==='overview'){orbitYaw=-.65;orbitPitch=.95;orbitRadius=48;updateCamera()}else setSpot('entry')};
+document.querySelectorAll('[data-spot]').forEach(b=>b.onclick=()=>setSpot(b.dataset.spot));$('info').onclick=()=>$('about').showModal();$('closeInfo').onclick=$('closeInfo2').onclick=()=>$('about').close();
+$('mapToggle').onclick=()=>{showMini=!showMini;$('mini').classList.toggle('hide',!showMini);$('mapToggle').setAttribute('aria-expanded',String(showMini));if(showMini)drawMap()};
+const joy=$('touchMove'),stick=$('stick');function joyupdate(e){const r=joy.querySelector('.joystick-ring').getBoundingClientRect(),dx=e.clientX-r.x-r.width/2,dy=e.clientY-r.y-r.height/2;let d=Math.hypot(dx,dy),max=r.width*.32;let k=d>max?max/d:1;joystick.x=dx*k/max;joystick.y=dy*k/max;stick.style.transform=`translate(${dx*k}px,${dy*k}px)`}
+joy.addEventListener('pointerdown',e=>{if(mode!=='walk')return;e.preventDefault();joystick.id=e.pointerId;joy.setPointerCapture(e.pointerId);joyupdate(e)});joy.addEventListener('pointermove',e=>{if(joystick.id===e.pointerId)joyupdate(e)});
+function joyend(e){if(e.pointerId===joystick.id){joystick={x:0,y:0,id:null};stick.style.transform='translate(0,0)'}}joy.addEventListener('pointerup',joyend);joy.addEventListener('pointercancel',joyend);
+canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);pointerPos.set(e.pointerId,[e.clientX,e.clientY]);if(pointerPos.size===2){let a=[...pointerPos.values()];oldPinch=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);}else lookPointer=e.pointerId;});
+canvas.addEventListener('pointermove',e=>{if(!pointerPos.has(e.pointerId))return;let prev=pointerPos.get(e.pointerId);let dx=e.clientX-prev[0],dy=e.clientY-prev[1];pointerPos.set(e.pointerId,[e.clientX,e.clientY]);
+ if(pointerPos.size===2){let a=[...pointerPos.values()],dist=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(mode==='overview'&&oldPinch)orbitRadius=THREE.MathUtils.clamp(orbitRadius*oldPinch/dist,17,100);oldPinch=dist;}else if(mode==='walk'){if(dx||dy)freeWalk();yaw-=dx*.0045;pitch=THREE.MathUtils.clamp(pitch+dy*.0045,-1.25,1.25);}else{orbitYaw-=dx*.006;orbitPitch=THREE.MathUtils.clamp(orbitPitch+dy*.005,.19,1.5)}updateCamera();drawMap();});
+function pend(e){pointerPos.delete(e.pointerId);if(pointerPos.size===0){lookPointer=null;oldPinch=0}}canvas.addEventListener('pointerup',pend);canvas.addEventListener('pointercancel',pend);
+canvas.addEventListener('wheel',e=>{e.preventDefault();if(mode==='overview'){orbitRadius=THREE.MathUtils.clamp(orbitRadius*(1+e.deltaY*.001),17,100);updateCamera()}},{passive:false});
+window.addEventListener('keydown',e=>{if(picker.open||$('about').open||e.ctrlKey||e.metaKey||e.altKey)return;if(stops[e.key-1]){setSpot(stops[e.key-1]);return}if(['w','a','s','d','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Shift'].includes(e.key)){keys.add(e.key.toLowerCase());e.preventDefault()}});window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));window.addEventListener('blur',()=>{keys.clear();joystick={x:0,y:0,id:null};stick.style.transform='translate(0,0)'});
+const map=$('map'),ctx=map.getContext('2d');let mp={s:1,x:0,y:0,pad:10};
+function drawMap(){if(!showMini)return;const w=map.clientWidth,h=map.clientHeight;if(!w||!h)return;const dpr=Math.min(devicePixelRatio,2);if(map.width!==Math.round(w*dpr)||map.height!==Math.round(h*dpr)){map.width=Math.round(w*dpr);map.height=Math.round(h*dpr)}ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);let minX=Math.min(...floorPts.map(p=>p.x)),maxX=Math.max(...floorPts.map(p=>p.x)),minZ=Math.min(...floorPts.map(p=>p.y)),maxZ=Math.max(...floorPts.map(p=>p.y));let sc=Math.min((w-15)/(maxX-minX),(h-15)/(maxZ-minZ));mp={s:sc,x:(w-sc*(minX+maxX))/2,y:(h-sc*(minZ+maxZ))/2};const xy=p=>[mp.x+p.x*sc,mp.y+p.y*sc];ctx.beginPath();floorPts.forEach((p,i)=>{let q=xy(p);i?ctx.lineTo(...q):ctx.moveTo(...q)});ctx.closePath();ctx.fillStyle='#e4e9e7';ctx.fill();ctx.strokeStyle='#6f838c';ctx.lineWidth=1.3;ctx.stroke();ctx.strokeStyle='#31897f';ctx.lineWidth=2.4;[[edgeA,edgeB],[bottomA,bottomB]].forEach(([a,b])=>{ctx.beginPath();ctx.moveTo(...xy(a));ctx.lineTo(...xy(b));ctx.stroke()});ctx.fillStyle='#87979d';for(const c of columns){ctx.beginPath();ctx.arc(mp.x+c.x*sc,mp.y+c.z*sc,Math.max(1.5,c.r*sc),0,Math.PI*2);ctx.fill()}
+for(const id of stops){
+ if(mode==='walk'&&id===activeSpot)continue
+ ctx.beginPath();ctx.arc(...xy(spots[id].p),w<150?3.1:4.2,0,Math.PI*2)
+ ctx.fillStyle='#275961';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.3;ctx.stroke()
+}
+if(mode==='overview')return
+let x=mp.x+walkPos.x*sc,y=mp.y+walkPos.y*sc;ctx.save();ctx.translate(x,y);ctx.rotate(yaw);ctx.beginPath();ctx.moveTo(0,-9);ctx.lineTo(-5,5);ctx.lineTo(0,3);ctx.lineTo(5,5);ctx.closePath();ctx.fillStyle='#15695f';ctx.strokeStyle='white';ctx.lineWidth=1.1;ctx.fill();ctx.stroke();ctx.restore();}
+map.addEventListener('pointerdown',e=>{let r=map.getBoundingClientRect(),x=(e.clientX-r.left-mp.x)/mp.s,z=(e.clientY-r.top-mp.y)/mp.s;let best=map.clientWidth<150?8:10,near=''
+for(const id of stops){const d=Math.hypot(spots[id].p.x-x,spots[id].p.y-z)*mp.s;if(d<best){near=id;best=d}}
+if(near){setSpot(near);return}
+if(canWalk(x,z)){freeWalk();if(mode!=='walk')setMode('walk');walkPos.set(x,z);updateCamera();drawMap();announce('Position updated')}})
+function resize(){renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);camera.aspect=canvas.clientWidth/canvas.clientHeight;updateCamera();drawMap()}
+
+let last=performance.now(),lastMap=0;function animate(now){if(boot.failed)return;requestAnimationFrame(animate);const dt=Math.min(.05,(now-last)/1000);last=now;if(mode==='walk'){
+ let f=-joystick.y+(keys.has('w')||keys.has('arrowup')?1:0)-(keys.has('s')||keys.has('arrowdown')?1:0),s=joystick.x+(keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0);const mag=Math.hypot(f,s);if(mag>.035){freeWalk();const speed=(keys.has('shift')?4.2:2.5)*dt/Math.max(1,mag);const dx=(Math.sin(yaw)*f+Math.cos(yaw)*s)*speed,dz=(-Math.cos(yaw)*f+Math.sin(yaw)*s)*speed;if(canWalk(walkPos.x+dx,walkPos.y))walkPos.x+=dx;if(canWalk(walkPos.x,walkPos.y+dz))walkPos.y+=dz;updateCamera();if(now-lastMap>45){drawMap();lastMap=now}}}
+ renderer.render(scene,camera);
+}
+const applyFinish=await finishes({boot,shell,ceilingGroup,atrium,renderer,deck,soffit,columns,floorPts,curved,P,offwhite,wallMat,trim,columnMat,mullion,glassMat,whiteLight,inside,hemi,sun,fill})
+function selectFinish(value){
+ const real=value==='existing'
+ applyFinish(real)
+ for(let b of document.querySelectorAll('[data-finish]')){
+  const selected=b.dataset.finish===value
+  b.classList.toggle('selected',selected)
+  b.setAttribute('aria-pressed',String(selected))
+ }
+ try{localStorage.setItem('tanfield-finish',value)}catch{}
+}
+for(let b of document.querySelectorAll('[data-finish]'))b.onclick=()=>selectFinish(b.dataset.finish)
+let preferred='existing'
+try{if(localStorage.getItem('tanfield-finish')==='white')preferred='white'}catch{}
+selectFinish(preferred)
+await boot.step('Preparing the entrance view');
+window.addEventListener('resize',resize);
+new ResizeObserver(resize).observe(canvas);
+const initialView=new URLSearchParams(location.search).get('view');
+resize();setSpot(stops.includes(initialView)?initialView:'entry');
+if (!canvas.width || !canvas.height) throw new Error('The model canvas has no size');
+renderer.shadowMap.needsUpdate=true;
+await boot.step('Drawing the first frame');
+renderer.render(scene,camera);
+if (!boot.failed) {
+ await boot.step('Waiting for the next frame');
+ requestAnimationFrame(now=>{
+   if(boot.failed)return;
+   boot.finish();
+   last=now;
+   requestAnimationFrame(animate);
+ });
+}

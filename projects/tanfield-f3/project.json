@@ -1,0 +1,67 @@
+{
+  "project": "Tanfield",
+  "floor": 1,
+  "suite": "F3",
+  "extent": "whole",
+  "purpose": "concept design and visualisation",
+  "method": "source/method-1.2.md",
+  "brief": "brief.json",
+  "areaSchedule": "areas.csv",
+  "source": {
+    "job": "P2023-0757",
+    "sheet": "Option 1",
+    "pageIndex": 0,
+    "nominalScale": 200,
+    "sheetSize": "A3",
+    "surveyVerified": false
+  },
+  "designBasis": {
+    "scope": "Tanfield F3 design exercise only",
+    "assumeSurveyMatchesPlan": true,
+    "surveyVerificationRequired": false,
+    "planToDxfCheckRequired": true,
+    "agreedOn": "2026-12-18"
+  },
+  "baseDrawing": {
+    "source": "source/Tanfield F3 - Existing outline plan.dxf",
+    "sourceSha256": "e9828ce42f8ceee8722b1137a5eb943324c2f51b80497ee035537fa6ec96bc95",
+    "revision": "R01",
+    "frozenName": "Tanfield_F3_BASE_R01.dxf",
+    "status": "Accepted for design exercise, assumed plan match",
+    "responsible": "Zal",
+    "existingLayers": [
+      "A-EXIST-PRIMARY",
+      "A-EXIST-FINE",
+      "S-COLUMNS",
+      "A-DEMISE-REF",
+      "A-CORE-LABELS"
+    ],
+    "boundaryLayer": "A-DEMISE-REF",
+    "columnLayer": "S-COLUMNS",
+    "expectedAreaM2": 656.19,
+    "areaToleranceM2": 0.5
+  },
+  "geometry": {
+    "units": "m",
+    "verticalAxis": "Y",
+    "cropOriginPt": [
+      190,
+      710
+    ],
+    "pdfOriginPt": [
+      500,
+      440
+    ],
+    "heightM": 2.7,
+    "heightEvidence": "brochure p5",
+    "floorVoidMm": 150,
+    "renderFaceAreaM2": 660.3
+  },
+  "interpretation": "interpretation.json",
+  "outputs": "outputs",
+  "viewerData": "../../viewer/data",
+  "presentation": {
+    "title": "TANFIELD  /  SUITE F3",
+    "sourceNote": "Base: Trident letting plan P2023-0757, assumed to match site, no survey."
+  }
+}

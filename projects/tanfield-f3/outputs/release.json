@@ -1,0 +1,54 @@
+{
+ "project": "tanfield-f3",
+ "spaceplanner": "0.1.0",
+ "baseRevision": "R01",
+ "baseSha256": "e9828ce42f8ceee8722b1137a5eb943324c2f51b80497ee035537fa6ec96bc95",
+ "gates": {
+  "base": true,
+  "entryAndEgress": true
+ },
+ "egressRules": "scotland-nondomestic",
+ "warnings": [],
+ "files": [
+  {
+   "path": "base/Tanfield_F3_BASE_R01.dxf",
+   "bytes": 813631,
+   "sha256": "e9828ce42f8ceee8722b1137a5eb943324c2f51b80497ee035537fa6ec96bc95"
+  },
+  {
+   "path": "base/checks.json",
+   "bytes": 1454,
+   "sha256": "928a781a0145a09027d74cea4501e3439ff81d8f86ed5259964de4ed2cd8cc67"
+  },
+  {
+   "path": "entry_egress.dxf",
+   "bytes": 882488,
+   "sha256": "f0d031778155eebc39d67fdcd988e71aee43d517fb454cc781d6e714dd0f65d4"
+  },
+  {
+   "path": "entry_egress.json",
+   "bytes": 7791,
+   "sha256": "33349621320c82906acc987d18cb2c6bd5c2edbbd66eebd9bc513b6d4620625b"
+  },
+  {
+   "path": "schedule.json",
+   "bytes": 253,
+   "sha256": "04fc98c6106aa732ce9d14f662d098011c4b047a39940c245aec9b4e9800f70b"
+  },
+  {
+   "path": "shell.json",
+   "bytes": 22610,
+   "sha256": "7bfa75510843fd36fbe25e9767e376e4595d296a8f1af02f712bc219b7526d6f"
+  },
+  {
+   "path": "shell_plan.pdf",
+   "bytes": 83992,
+   "sha256": "804c57d6f220a4ce9bcfcd1041e348d7fe0f55671e3359c363bc5a11d4b18d7c"
+  },
+  {
+   "path": "shell_plan.png",
+   "bytes": 244206,
+   "sha256": "d58c7c56f3c2ffab4ea24900d29a457a1c83df797a994e90b62d92466c5dfc05"
+  }
+ ]
+}

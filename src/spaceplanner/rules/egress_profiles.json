@@ -1,0 +1,103 @@
+{
+ "england-adb-vol2": {
+  "title": "England: Approved Document B, Volume 2 (2019 edition incorporating amendments to 2026), purpose group 3 offices",
+  "source": "https://assets.publishing.service.gov.uk/media/6aa3bb7492e72b8ac437f145/AD_B2_2026.pdf",
+  "verified": true,
+  "checkedOn": "2026-12-19",
+  "references": {
+   "floorSpaceFactorM2": "Table D1",
+   "exitsByOccupancy": "Table 2.2",
+   "widthByOccupancy": "Table 2.3",
+   "travel": "Table 2.1, purpose group 3",
+   "directDistanceFactor": "Table 2.1 note 1",
+   "alternativeAngleDeg": "para 2.10",
+   "discountLargestExit": "paras 2.21 to 2.22"
+  },
+  "floorSpaceFactorM2": 6.0,
+  "exitsByOccupancy": [
+   [
+    60,
+    1
+   ],
+   [
+    600,
+    2
+   ],
+   [
+    null,
+    3
+   ]
+  ],
+  "widthRule": "table",
+  "widthByOccupancy": [
+   [
+    60,
+    750
+   ],
+   [
+    110,
+    850
+   ],
+   [
+    220,
+    1050
+   ]
+  ],
+  "widthPerPersonMmOver": 5,
+  "discountLargestExit": true,
+  "travelOneDirectionM": 18,
+  "travelMoreThanOneM": 45,
+  "directDistanceFactor": 0.6667,
+  "alternativeAngleDeg": 45,
+  "divergencePerMetreDeg": 0
+ },
+ "scotland-nondomestic": {
+  "title": "Scotland: Building Standards Technical Handbook 2022, Non-domestic, section 2.9 Escape, offices",
+  "source": "https://www.gov.scot/publications/building-standards-technical-handbook-2022-non-domestic/2-fire/2-9-escape/",
+  "verified": true,
+  "checkedOn": "2026-12-19",
+  "references": {
+   "floorSpaceFactorM2": "2.9.2, Table 2.10",
+   "travel": "2.9.3, Table 2.11 (medium evacuation)",
+   "measuredAlongRoute": "2.9.4",
+   "exitsByOccupancy": "Tables 2.12 and 2.13",
+   "aggregate width and discounting": "2.9.8",
+   "divergence": "2.9.9",
+   "routeMinWidthMm and doorMinByOccupancy": "2.9"
+  },
+  "floorSpaceFactorM2": 6.0,
+  "exitsByOccupancy": [
+   [
+    60,
+    1
+   ],
+   [
+    600,
+    2
+   ],
+   [
+    null,
+    3
+   ]
+  ],
+  "widthRule": "aggregate",
+  "aggregateMmPerPerson": 5.3,
+  "doorMinByOccupancy": [
+   [
+    100,
+    800
+   ],
+   [
+    225,
+    850
+   ]
+  ],
+  "routeMinWidthMm": 1200,
+  "discountLargestExit": true,
+  "travelOneDirectionM": 18,
+  "travelMoreThanOneM": 45,
+  "directDistanceFactor": null,
+  "alternativeAngleDeg": 45,
+  "divergencePerMetreDeg": 2.5
+ }
+}
