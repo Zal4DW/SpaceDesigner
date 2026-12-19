@@ -1,0 +1,30 @@
+{
+ "entrance": {
+  "id": "main-entrance",
+  "name": "Main entrance",
+  "detail": "Just outside the main entrance from the atrium gallery, door open, looking in",
+  "at": [
+   11.967,
+   -11.741
+  ],
+  "look": [
+   11.967,
+   -4.541
+  ],
+  "door": [
+   [
+    12.442,
+    -10.541
+   ],
+   [
+    11.492,
+    -10.541
+   ]
+  ],
+  "into": [
+   -0.0,
+   1.0
+  ],
+  "opening": "F3-EX-O04"
+ }
+}

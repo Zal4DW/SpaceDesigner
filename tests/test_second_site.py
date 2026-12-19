@@ -10,7 +10,7 @@ from shapely.geometry import Point
 
 from spaceplanner.cli import build, bundle_command
 from spaceplanner.shell import derive_shell
-from spaceplanner.views import propose_views
+from spaceplanner.views import entrance_view, propose_views
 
 from .conftest import ROOT, TANFIELD
 
@@ -58,6 +58,25 @@ def test_shell_views_stand_somewhere_walkable(synthetic):
         assert shell.boundary.buffer(-800).contains(p), v
         assert all(c.footprint(400).disjoint(p) for c in shell.columns), v
         assert math.dist(v["at"], v["look"]) > 1000
+
+
+def test_every_site_gets_a_main_entrance_view_from_outside(synthetic, tmp_path):
+    project = json.loads((synthetic / "project.json").read_text())
+    doc = ezdxf.readfile(synthetic / "source" / "base.dxf")
+    interpretation = json.loads((synthetic / "interpretation.json").read_text())
+    shell = derive_shell(doc, interpretation, boundary_layer="A-DEMISE-REF",
+                         column_layer=project["baseDrawing"]["columnLayer"])
+    view = entrance_view(shell)
+    assert view["id"] == "main-entrance"
+    # Standing outside the door, looking at a point inside the space.
+    assert not shell.boundary.contains(Point(view["at"]))
+    assert shell.boundary.contains(Point(view["look"]))
+    # The build writes it for the viewer, for Nottingham as for any other site.
+    work = _copy(tmp_path)
+    assert build(work, plan=False) == 0
+    views = json.loads((work / "viewer" / "nottingham-chapel-quarter" / "views.json").read_text())
+    assert views["entrance"]["opening"] == "CQ5W-EX-O01"
+    assert views["entrance"]["name"] == "Main entrance"
 
 
 def test_bundle_holds_both_sites_with_a_picker_list(tmp_path):

@@ -1,6 +1,6 @@
 import * as T from './three.module.js';
 // Shared world-space finish maps. 40 m square in plan, with daylight and contact shading.
-export async function finishes({gallery:withGallery=true,daylight=[],bounds=null,profile={},boot,shell,ceilingGroup,atrium,renderer,deck,soffit,columns,floorPts,curved,P,offwhite,wallMat,trim,columnMat,mullion,glassMat,whiteLight,inside,hemi,sun,fill}){
+export async function finishes({gallery:withGallery=true,daylight=[],bounds=null,profile={},openDoorMid=null,boot,shell,ceilingGroup,atrium,renderer,deck,soffit,columns,floorPts,curved,P,offwhite,wallMat,trim,columnMat,mullion,glassMat,whiteLight,inside,hemi,sun,fill}){
  const room=new T.Group(), overhead=new T.Group(), gallery=new T.Group()
  const plainRoof=ceilingGroup.children.slice(),plainHall=atrium.children.slice()
  shell.add(room);ceilingGroup.add(overhead);atrium.add(gallery)
@@ -153,6 +153,8 @@ export async function finishes({gallery:withGallery=true,daylight=[],bounds=null
  // Privacy film on the lower part of the internal glazing. Keep two plan door bays clear.
  for(let i=1;i<curved.length;i++){
    const a=curved[i-1],b=curved[i]
+   // The bay holding the open main entrance keeps only its head rail.
+   if(openDoorMid&&a.clone().lerp(b,.5).distanceTo(openDoorMid)<1.2){strip(room,a,b,2.52,.055,.093,dark);continue}
    strip(room,a,b,1.91,.044,.092,dark);strip(room,a,b,.065,.063,.095,dark);strip(room,a,b,2.52,.055,.093,dark)
    if(i!==2&&i!==6)strip(room,a,b,.684,1.17,.048,opal)
    else{

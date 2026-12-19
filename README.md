@@ -23,6 +23,8 @@ The viewer in `viewer/` is the method 1.2 shell explorer exactly as supplied: th
 
 Any other site is built from its own `shell.json` and `site.json` (`viewer/site.js`): walls, glazing, doors and columns from the shell, viewpoints proposed from the shell (`views.py`), and, where the project supplies them, an exterior panorama and a finish profile drawn from the brochure photographs. With no site named, the explorer shows Tanfield F3 exactly as supplied.
 
+Every site, Tanfield included, also starts at a standard **Main entrance** viewpoint: standing 1.2 m outside the main entrance (the first opening typed `entrance`, else `entrance-and-exit`, in the entry and egress data), with the door swung open, looking into the space. The build writes it to `views.json` beside `shell.json`; the viewer adds a short lobby outside the door so you can walk straight in, but not wander off elsewhere outside the demise.
+
 ## Projects
 
 | Project | Source | Status |

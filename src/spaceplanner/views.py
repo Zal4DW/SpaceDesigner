@@ -82,6 +82,34 @@ def _runs(shell: Shell) -> dict[str, list[dict]]:
     return runs
 
 
+def main_entrance(shell: Shell):
+    """The main entrance: the first opening typed entrance, else entrance-and-exit."""
+    for kind in ("entrance", "entrance-and-exit"):
+        found = next((o for o in shell.openings if o.type == kind), None)
+        if found:
+            return found
+    return None
+
+
+def entrance_view(shell: Shell, back_mm: float = 1200, ahead_mm: float = 6000) -> dict | None:
+    """Standing just outside the main entrance, door open, looking into the space.
+
+    Every site gets this as its first viewpoint. The point is outside the demise,
+    so the viewer lets you start there and walk in, but not wander off outside.
+    """
+    door = main_entrance(shell)
+    if door is None:
+        return None
+    mid = ((door.a[0] + door.b[0]) / 2, (door.a[1] + door.b[1]) / 2)
+    nx, ny = shell.inward_normal(door.a, door.b)
+    at = (mid[0] - nx * back_mm, mid[1] - ny * back_mm)
+    look = (mid[0] + nx * ahead_mm, mid[1] + ny * ahead_mm)
+    return {"id": "main-entrance", "name": "Main entrance",
+            "detail": f"Just outside the {door.name.lower()}, door open, looking in",
+            "at": at, "look": look, "door": [door.a, door.b], "into": (nx, ny),
+            "opening": door.id}
+
+
 def propose_views(shell: Shell, limit: int = 6) -> list[dict]:
     scene = _Scene(shell)
     views: list[dict] = []

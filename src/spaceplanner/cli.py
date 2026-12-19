@@ -173,10 +173,28 @@ def build(project_dir: Path, *, plan: bool = True) -> int:
         viewer_dir = (project_dir / project["viewerData"]).resolve()
         viewer_dir.mkdir(parents=True, exist_ok=True)
         _write_json(viewer_dir / "shell.json", shell_data)
+        _write_json(viewer_dir / "views.json", views_json(shell, transform))
         if "viewer" in project:
             _write_json(viewer_dir / "site.json",
                         site_json(project, project_dir, base_checks, shell, transform, viewer_dir))
     return 0
+
+
+def views_json(shell, transform: Transform) -> dict:
+    """Viewpoints the pipeline sets for every site, in viewer metres."""
+    from .views import entrance_view
+
+    def xz(p):
+        x, z = transform.to_3d(*p)
+        return [round(x, 3), round(z, 3)]
+
+    view = entrance_view(shell)
+    if view is None:
+        return {"entrance": None}
+    # Direction into the space, in viewer axes (Z runs down the page).
+    into = [round(view["into"][0], 4), round(-view["into"][1], 4)]
+    return {"entrance": {**view, "at": xz(view["at"]), "look": xz(view["look"]),
+                         "door": [xz(view["door"][0]), xz(view["door"][1])], "into": into}}
 
 
 def site_json(project: dict, project_dir: Path, base_checks: dict, shell, transform: Transform,
@@ -251,7 +269,8 @@ VIEWER_DIR = Path(__file__).resolve().parents[2] / "viewer"
 # The method 1.2 explorer itself, plus the Tanfield images it loads directly.
 VIEWER_FILES = ["index.html", "style.css", "startup.js", "app.js", "finishes.js", "site.js",
                 "software-renderer.js", "panorama.js", "three.module.js", "THREE-LICENSE.txt",
-                "canonmills.webp", "first-floor.jpeg", "atrium.jpeg", "data/shell.json"]
+                "canonmills.webp", "first-floor.jpeg", "atrium.jpeg", "data/shell.json",
+                "data/views.json"]
 
 
 def bundle_command(projects: list[Path], out: Path) -> int:
