@@ -1,20 +1,72 @@
 {
  "gate": "entry and egress",
  "passed": true,
+ "profile": {
+  "name": "scotland-nondomestic",
+  "title": "Scotland: Building Standards Technical Handbook, Non-domestic, section 2.9 Escape, office use",
+  "source": "https://www.gov.scot/publications/building-standards-technical-handbook-2022-non-domestic/2-fire/2-9-escape/",
+  "verified": false,
+  "verificationNote": "Office occupancy load factor of 6.0 m2 per person confirmed from the handbook's occupancy table. The travel distance, exit number and width values are taken equal to the England profile until checked against the current handbook (the gov.scot text could not be fetched from this environment).",
+  "floorSpaceFactorM2": 6.0,
+  "exitsByOccupancy": [
+   [
+    60,
+    1
+   ],
+   [
+    600,
+    2
+   ],
+   [
+    null,
+    3
+   ]
+  ],
+  "widthByOccupancy": [
+   [
+    60,
+    750
+   ],
+   [
+    110,
+    850
+   ],
+   [
+    220,
+    1050
+   ]
+  ],
+  "widthPerPersonMmOver": 5,
+  "discountLargestExit": true,
+  "travelOneDirectionM": 18,
+  "travelMoreThanOneM": 45,
+  "directDistanceFactor": 0.6667,
+  "alternativeAngleDeg": 45
+ },
  "rules": {
+  "profile": "scotland-nondomestic",
   "minEntrances": 1,
-  "minEgress": 2,
+  "minEgress": null,
   "minClearWidthMm": 750,
   "onBoundaryToleranceMm": 150,
+  "leafToClearDeductionMm": 75,
   "labelLayer": "A-CORE-LABELS",
   "exitLabelPattern": "FIRE EXIT",
-  "labelMatchMm": 2500
+  "labelMatchMm": 2500,
+  "designOccupancy": null,
+  "gridMm": 200
+ },
+ "occupancy": {
+  "design": 110,
+  "byArea": 110,
+  "employees": 20,
+  "areaM2": 656.19
  },
  "checks": [
   {
    "check": "opening types",
    "status": "pass",
-   "detail": "4 openings typed as entrance, entrance-and-exit, fire-exit"
+   "detail": "4 openings typed as door, entrance, entrance-and-exit, fire-exit"
   },
   {
    "check": "entrances",
@@ -24,12 +76,17 @@
   {
    "check": "egress doors",
    "status": "pass",
-   "detail": "4 found, 2 required: F3-EX-O01, F3-EX-O02, F3-EX-O03, F3-EX-O04"
+   "detail": "4 found, 2 required for 110 people (656.2 m² at 6.0 m² per person): F3-EX-O01, F3-EX-O02, F3-EX-O03, F3-EX-O04"
   },
   {
    "check": "clear width",
    "status": "pass",
-   "detail": "all at least 750 mm"
+   "detail": "all at least 750 mm clear"
+  },
+  {
+   "check": "exit capacity",
+   "status": "pass",
+   "detail": "280 people with F3-EX-O04 discounted as blocked, 110 needed"
   },
   {
    "check": "on boundary",
@@ -40,76 +97,116 @@
    "check": "exit labels matched",
    "status": "pass",
    "detail": "all 4 'FIRE EXIT' labels on A-CORE-LABELS matched"
+  },
+  {
+   "check": "every point reaches an exit",
+   "status": "pass",
+   "detail": "0 of 16392 grid points cut off"
+  },
+  {
+   "check": "travel distance",
+   "status": "pass",
+   "detail": "worst 16.93 m, limit 45 m"
+  },
+  {
+   "check": "one-direction travel",
+   "status": "pass",
+   "detail": "worst 3.53 m before a second direction opens, limit 18 m; 4% of the floor has one direction only"
+  },
+  {
+   "check": "direct distance",
+   "status": "pass",
+   "detail": "worst 16.55 m, limit 30.0 m (two thirds of the travel limit, as the layout is unknown)"
+  },
+  {
+   "check": "one-direction direct distance",
+   "status": "pass",
+   "detail": "worst 3.45 m, limit 12.0 m (layout unknown)"
   }
  ],
  "warnings": [
-  "F3-EX-O02 spans a recess 645 mm deep in the demise line (often the door leaves drawn into the boundary)",
-  "F3-EX-O03 width 1000 mm is assumed",
-  "F3-EX-O03 position is assumed",
-  "F3-EX-O04 width 1000 mm is assumed",
-  "F3-EX-O04 position is assumed",
-  "F3-EX-O04 role as entrance-and-exit is assumed"
+  "Rule profile 'scotland-nondomestic' not verified: Office occupancy load factor of 6.0 m2 per person confirmed from the handbook's occupancy table. The travel distance, exit number and width values are taken equal to the England profile until checked against the current handbook (the gov.scot text could not be fetched from this environment)."
+ ],
+ "notes": [
+  "F3-EX-O02 spans a recess 645 mm deep in the demise line",
+  "Clear width is the door leaf less 75 mm for the stop and the open leaf",
+  "Door swing at (38633, 30304), leaf 900 mm, near the boundary is not one of this space's openings",
+  "Door swing at (38718, 28302), leaf 942 mm, near the boundary is not one of this space's openings",
+  "Travel is measured on the empty floor around columns on a 200 mm grid; partitions and furniture will lengthen it. Directions are judged by the straight bearing to each exit.",
+  "Exits are measured to the suite doors. Onward escape (galleries, stairs, protected routes) belongs to the base building and is not checked here."
  ],
  "doors": [
   {
    "id": "F3-EX-O01",
    "type": "fire-exit",
    "name": "Stair 4 fire exit",
-   "widthMm": 1262,
+   "openingMm": 1262,
+   "leafMm": 929.1,
+   "clearWidthMm": 854,
+   "widthFrom": "door swing in the base",
    "offBoundaryMm": 0,
    "recessMm": 0,
    "midpoint": [
     30934.3,
     12860.9
    ],
-   "widthAssumed": false,
-   "positionAssumed": false,
-   "roleAssumed": false
+   "positionFrom": "opening points",
+   "roleAssumed": false,
+   "evidence": "Letting plan door to Stair 4; FIRE EXIT label on A-CORE-LABELS; leaf from the door swing in the base"
   },
   {
    "id": "F3-EX-O02",
    "type": "fire-exit",
    "name": "North-west fire exit",
-   "widthMm": 1859,
+   "openingMm": 1859,
+   "leafMm": 897.6,
+   "clearWidthMm": 823,
+   "widthFrom": "door swing in the base",
    "offBoundaryMm": 0,
    "recessMm": 645,
    "midpoint": [
     7949.5,
     32948.0
    ],
-   "widthAssumed": false,
-   "positionAssumed": false,
-   "roleAssumed": false
+   "positionFrom": "opening points",
+   "roleAssumed": false,
+   "evidence": "Letting plan FIRE EXIT label and door; leaf from the door swing in the base"
   },
   {
    "id": "F3-EX-O03",
    "type": "fire-exit",
    "name": "Atrium fire exit, west",
-   "widthMm": 1000,
+   "openingMm": 950,
+   "leafMm": 950.4,
+   "clearWidthMm": 875,
+   "widthFrom": "door swing in the base",
    "offBoundaryMm": 0,
    "recessMm": 0,
    "midpoint": [
-    28374.8,
-    31219.0
+    28648.1,
+    31041.5
    ],
-   "widthAssumed": true,
-   "positionAssumed": true,
-   "roleAssumed": false
+   "positionFrom": "door swing in the base",
+   "roleAssumed": false,
+   "evidence": "FIRE EXIT label on A-CORE-LABELS; position and leaf from the door swing in the base"
   },
   {
    "id": "F3-EX-O04",
    "type": "entrance-and-exit",
    "name": "Main entrance from the atrium gallery",
-   "widthMm": 1000,
+   "openingMm": 950,
+   "leafMm": 950.4,
+   "clearWidthMm": 875,
+   "widthFrom": "door swing in the base",
    "offBoundaryMm": 0,
    "recessMm": 0,
    "midpoint": [
-    33725.6,
+    33839.5,
     29591.0
    ],
-   "widthAssumed": true,
-   "positionAssumed": true,
-   "roleAssumed": true
+   "positionFrom": "door swing in the base",
+   "roleAssumed": false,
+   "evidence": "FIRE EXIT label on A-CORE-LABELS; position and leaf from the door swing in the base. Main entrance: entry is from the atrium, not a back stair (Zal, 19 Dec 2026), and the brochure Suite 3 space plan (p9) puts the soft seating welcome area inside this door"
   }
  ],
  "exitLabels": [
@@ -129,7 +226,7 @@
     31961.7
    ],
    "door": "F3-EX-O03",
-   "distanceMm": 886
+   "distanceMm": 944
   },
   {
    "text": "FIRE EXIT",
@@ -138,7 +235,7 @@
     30621.1
    ],
    "door": "F3-EX-O04",
-   "distanceMm": 1030
+   "distanceMm": 1036
   },
   {
    "text": "FIRE EXIT",
@@ -150,5 +247,37 @@
    "distanceMm": 444
   }
  ],
- "note": "Concept design gate. Not a fire strategy, travel distance or building regulations assessment."
+ "travel": {
+  "gridMm": 200,
+  "cells": 16392,
+  "unreachableCells": 0,
+  "singleDirectionShare": 0.036,
+  "worstTravelM": 16.93,
+  "worstTravelAt": [
+   14240.5,
+   17304.8
+  ],
+  "worstSingleDirectionM": 3.53,
+  "worstSingleDirectionAt": [
+   36640.5,
+   4904.8
+  ],
+  "worstDirectM": 16.55,
+  "worstDirectAt": [
+   14240.5,
+   17304.8
+  ],
+  "worstSingleDirectionDirectM": 3.45,
+  "worstSingleDirectionDirectAt": [
+   36640.5,
+   4904.8
+  ],
+  "limits": {
+   "moreThanOneDirectionM": 45,
+   "oneDirectionM": 18,
+   "directMoreThanOneM": 30.0,
+   "directOneDirectionM": 12.0
+  }
+ },
+ "disclaimer": "Concept design gate. Not a fire strategy or a building regulations assessment; confirm with a fire engineer and building control."
 }

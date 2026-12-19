@@ -13,28 +13,28 @@ ROOT = Path(__file__).resolve().parents[1]
 TANFIELD = ROOT / "projects" / "tanfield-f3"
 
 
-def make_base_dxf(path: Path) -> None:
+def make_base_dxf(path: Path, width_mm: float = 24000) -> None:
     """A 24 x 14 m floor: one glazed side, two round columns and a FIRE EXIT label."""
     doc = ezdxf.new("R2018", setup=True)
     doc.header["$INSUNITS"] = 4
     for name in ["A-EXIST-PRIMARY", "S-COLUMNS", "A-DEMISE-REF"]:
         doc.layers.new(name)
     msp = doc.modelspace()
-    corners = [(0, 0), (24000, 0), (24000, 14000), (0, 14000)]
+    corners = [(0, 0), (width_mm, 0), (width_mm, 14000), (0, 14000)]
     for a, b in zip(corners, corners[1:] + corners[:1]):
         msp.add_line(a, b, dxfattribs={"layer": "A-EXIST-PRIMARY"})
     msp.add_lwpolyline(corners, close=True, dxfattribs={"layer": "A-DEMISE-REF"})
     msp.add_circle((8000, 7000), 300, dxfattribs={"layer": "S-COLUMNS"})
-    msp.add_circle((16000, 7000), 300, dxfattribs={"layer": "S-COLUMNS"})
+    msp.add_circle((width_mm - 8000, 7000), 300, dxfattribs={"layer": "S-COLUMNS"})
     msp.add_text("FIRE EXIT", dxfattribs={"layer": "A-EXIST-PRIMARY", "height": 250,
                                          "insert": (600, 6400)})
     doc.saveas(path)
 
 
-def write_project(folder: Path) -> Path:
+def write_project(folder: Path, width_mm: float = 24000) -> Path:
     (folder / "source").mkdir(parents=True)
     dxf = folder / "source" / "base.dxf"
-    make_base_dxf(dxf)
+    make_base_dxf(dxf, width_mm)
     from spaceplanner.base import sha256
 
     project = {
@@ -44,7 +44,7 @@ def write_project(folder: Path) -> Path:
                         "status": "Provisional concept", "responsible": "test",
                         "existingLayers": ["A-EXIST-PRIMARY", "S-COLUMNS", "A-DEMISE-REF"],
                         "boundaryLayer": "A-DEMISE-REF", "columnLayer": "S-COLUMNS",
-                        "expectedAreaM2": 336.0},
+                        "expectedAreaM2": width_mm * 14000 / 1e6},
         "geometry": {"heightM": 2.7},
         "interpretation": "interpretation.json",
         "outputs": "outputs",
@@ -53,7 +53,7 @@ def write_project(folder: Path) -> Path:
     interpretation = {
         "heightMm": 2700, "detectColumns": True,
         "edgeRuns": [{"type": "external-glazing", "name": "South glazing",
-                      "points": [[0, 0], [24000, 0]]}],
+                      "points": [[0, 0], [width_mm, 0]]}],
         "openings": [{"id": "EX-1", "type": "entrance-and-exit", "name": "Entrance",
                       "points": [[11000, 14000], [10000, 14000]], "evidence": "test"},
                      {"id": "EX-2", "type": "fire-exit", "name": "West fire exit",

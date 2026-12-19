@@ -1,0 +1,56 @@
+{
+ "project": "tanfield-f3",
+ "spaceplanner": "0.1.0",
+ "baseRevision": "R01",
+ "baseSha256": "e9828ce42f8ceee8722b1137a5eb943324c2f51b80497ee035537fa6ec96bc95",
+ "gates": {
+  "base": true,
+  "entryAndEgress": true
+ },
+ "egressRules": "scotland-nondomestic (not verified)",
+ "warnings": [
+  "Rule profile 'scotland-nondomestic' not verified: Office occupancy load factor of 6.0 m2 per person confirmed from the handbook's occupancy table. The travel distance, exit number and width values are taken equal to the England profile until checked against the current handbook (the gov.scot text could not be fetched from this environment)."
+ ],
+ "files": [
+  {
+   "path": "base/Tanfield_F3_BASE_R01.dxf",
+   "bytes": 813631,
+   "sha256": "e9828ce42f8ceee8722b1137a5eb943324c2f51b80497ee035537fa6ec96bc95"
+  },
+  {
+   "path": "base/checks.json",
+   "bytes": 1454,
+   "sha256": "928a781a0145a09027d74cea4501e3439ff81d8f86ed5259964de4ed2cd8cc67"
+  },
+  {
+   "path": "entry_egress.dxf",
+   "bytes": 882708,
+   "sha256": "436f7855d08e63af2c4c0f58185a2d63794a57e3859cc85e872c2167c7d4673e"
+  },
+  {
+   "path": "entry_egress.json",
+   "bytes": 7449,
+   "sha256": "a8457d0df3eeeaee62b325d83955f1438e67e4135655d863a76d87b63aba5e85"
+  },
+  {
+   "path": "schedule.json",
+   "bytes": 253,
+   "sha256": "04fc98c6106aa732ce9d14f662d098011c4b047a39940c245aec9b4e9800f70b"
+  },
+  {
+   "path": "shell.json",
+   "bytes": 22610,
+   "sha256": "7bfa75510843fd36fbe25e9767e376e4595d296a8f1af02f712bc219b7526d6f"
+  },
+  {
+   "path": "shell_plan.pdf",
+   "bytes": 83650,
+   "sha256": "aff817aa0d9456086c14b593483fe7ceb589089dfa2e00430fa4c3a02a42b44f"
+  },
+  {
+   "path": "shell_plan.png",
+   "bytes": 246415,
+   "sha256": "b734ffe73c2a7c1797d6cb7ab2a96c64f9c56983ef16701d87d5004f9593e02e"
+  }
+ ]
+}
