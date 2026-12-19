@@ -1,16 +1,17 @@
-"""Command line: run the deterministic stages for a project.
+"""Command line: run the deterministic shell stages for a project.
 
     python -m spaceplanner build projects/tanfield-f3
 
-Stages, in method section 10 order: freeze and check the base, derive the
-shell, build each option, write the option DXF and registers, run the checks,
-then write the plan preview and the viewer data. A failed base check stops
-the run, because nothing should be designed on an unchecked base.
+Stages, in method section 10 order: reconcile the area schedule, freeze and
+check the base, derive the empty shell from it, then write the shell check
+plot and the viewer data. A failed base check stops the run, because nothing
+should be built on an unchecked base.
 """
 
 from __future__ import annotations
 
 import argparse
+import collections
 import html
 import json
 import re
@@ -22,13 +23,11 @@ import ezdxf
 
 from .base import BaseDrawingError, boundary_polygon, check_base, freeze
 from .brief import load_brief, load_schedule
-from .cad import object_register, verify_option_dxf, write_layer_register, write_option_dxf
-from .checks import capacity_checks, geometry_checks, route_checks, schedule_checks
-from .coords import Transform, mm_per_point
-from .option import build_option
-from .plan import plot_option
+from .coords import Transform, m2_to_sqft, mm_per_point
+from .plan import plot_shell
 from .shell import derive_shell
-from .viewer_data import design_json, shell_json
+from .viewer_data import shell_json
+from .views import propose_views
 
 
 def _write_json(path: Path, data: dict) -> None:
@@ -59,6 +58,9 @@ def build(project_dir: Path, *, plan: bool = True) -> int:
     out = project_dir / project.get("outputs", "outputs")
     out.mkdir(parents=True, exist_ok=True)
 
+    schedule = load_schedule(project_dir / project["areaSchedule"])
+    brief = load_brief(project_dir / project["brief"])
+
     frozen = freeze(project_dir / base_cfg["source"], out / "base",
                     frozen_name=base_cfg["frozenName"], revision=base_cfg["revision"],
                     expected_sha256=base_cfg.get("sourceSha256"))
@@ -87,95 +89,89 @@ def build(project_dir: Path, *, plan: bool = True) -> int:
                             base_hash=frozen.sha256)
     _write_json(out / "shell.json", shell_data)
 
-    brief = load_brief(project_dir / project["brief"])
-    schedule = load_schedule(project_dir / project["areaSchedule"])
-    viewer_dir = (project_dir / project["viewerData"]).resolve() \
-        if project.get("viewerData") else None
-    presentation = project.get("presentation", {})
-    status = 0
-    for option_path in project.get("options", []):
-        spec = json.loads((project_dir / option_path).read_text(encoding="utf-8"))
-        name = f"OPTION_{spec['option']}_{spec['revision']}"
-        option_dir = out / name
-        option_dir.mkdir(parents=True, exist_ok=True)
-        design = build_option(spec, shell)
+    suite_m2 = shell.boundary.area / 1e6
+    summary = schedule.summary()
+    fit = {
+        "suiteM2": round(suite_m2, 2), "suiteSqFt": round(m2_to_sqft(suite_m2)),
+        **{k: round(v, 2) for k, v in summary.items()},
+        "headroomOverGenerousSqFt": round(m2_to_sqft(suite_m2) - summary["generousSqFt"]),
+        "employees": brief.get("employees"),
+        "note": "Area check only. A test fit is a separate design stage.",
+    }
+    _write_json(out / "schedule.json", fit)
+    edge_counts = collections.Counter(e["type"] for e in shell.edges)
+    print(f"Shell: {len(shell.edges)} edges {dict(edge_counts)}, {len(shell.columns)} columns, "
+          f"{len(shell.openings)} openings, {suite_m2:.2f} m2 "
+          f"({fit['headroomOverGenerousSqFt']:+,} sq ft against the generous schedule)")
 
-        dxf = write_option_dxf(design, frozen.path, option_dir / f"{name}.dxf")
-        register = object_register(design, frozen.revision, frozen.sha256)
-        _write_json(option_dir / "objects.json", register)
-        write_layer_register(option_dir / "layers.csv", base_cfg["existingLayers"])
+    if plan:
+        presentation = project.get("presentation", {})
+        notes = [f"Base {frozen.revision}  {frozen.sha256[:16]}",
+                 f"Issue status: {base_cfg['status']}",
+                 (f"Boundary {suite_m2:.2f} m² ({fit['suiteSqFt']:,} sq ft), "
+                  f"{len(shell.edges)} edges"),
+                 f"Schedule {schedule.initial_total:,} to {schedule.generous_total:,} sq ft",
+                 f"{len(shell.columns)} columns, {len(shell.openings)} openings",
+                 f"Clear height {shell.height_mm / 1000:.2f} m"]
+        plot_shell(shell, base_doc, out / "shell_plan.png", out / "shell_plan.pdf",
+                   title=presentation.get("title", project["project"].upper()),
+                   subtitle="Empty shell derived from the frozen base  |  check plot",
+                   footer="Concept design only. "
+                          f"{presentation.get('sourceNote', '')} Edge types, openings and "
+                          "columns are interpretations for review.",
+                   notes=notes)
 
-        schedule_rows, schedule_results = schedule_checks(design, schedule)
-        results = (geometry_checks(design) + capacity_checks(design, brief) +
-                   schedule_results + route_checks(design) +
-                   verify_option_dxf(dxf, frozen.path, register, base_cfg["existingLayers"]))
-        failed = [r for r in results if r["status"] == "fail"]
-        warned = [r for r in results if r["status"] == "warn"]
-        summary = {"passed": not failed, "fail": len(failed), "warn": len(warned),
-                   "pass": sum(r["status"] == "pass" for r in results)}
-        _write_json(option_dir / "checks.json", {"option": spec["option"],
-                                                 "revision": spec["revision"],
-                                                 "summary": summary, "schedule": schedule_rows,
-                                                 "checks": results})
-        print(f"{name}: {summary['pass']} pass, {summary['warn']} warn, {summary['fail']} fail")
-        for r in failed + warned:
-            print(f"  {r['status'].upper()} {r['check']}: {r['detail']}")
-        if failed:
-            status = 1
-
-        viewer = design_json(design, transform, base_revision=frozen.revision,
-                             base_hash=frozen.sha256, checks_summary=summary)
-        _write_json(option_dir / "design.json", viewer)
-
-        if plan:
-            lines = [f"{'Zone':<38}{'sq ft':>7}{'target':>15}"]
-            for row in schedule_rows:
-                if row["key"] == "total":
-                    continue
-                flag = "" if row["status"] == "pass" else " *"
-                lines.append(f"{row['activity'][:37]:<38}{row['areaSqFt']:>7,}"
-                             f"{row['initialSqFt']:>8,}-{row['generousSqFt']:<6,}{flag}")
-            suite = schedule_rows[-1]
-            lines += ["", f"Suite boundary {suite['areaM2']} m² ({suite['areaSqFt']:,} sq ft)",
-                      (f"{sum(1 for f in design.furniture if f.desk)} desks, "
-                       f"{len(design.furniture)} items, {len(design.partitions)} partitions"),
-                      (f"Checks: {summary['pass']} pass, {summary['warn']} warn, "
-                       f"{summary['fail']} fail"), "* outside the brief's allowance range"]
-            plot_option(design, base_doc, option_dir / f"{name}_plan.png",
-                        option_dir / f"{name}_plan.pdf",
-                        title=f"{presentation.get('title', project['project'].upper())}"
-                              f"  /  OPTION {spec['option']}",
-                        subtitle=f"{spec['title']}  |  {spec['issueStatus']}  |  "
-                                 f"base {frozen.revision}",
-                        footer="Concept design only. "
-                               f"{presentation.get('sourceNote', '')} Areas by zone boundary, "
-                               f"not NIA.  {spec['revision']}",
-                        schedule_lines=lines)
-
-        if viewer_dir:
-            viewer_dir.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(option_dir / "design.json",
-                            viewer_dir / f"option-{spec['option'].lower()}.json")
-    if viewer_dir:
+    if project.get("viewerData"):
+        viewer_dir = (project_dir / project["viewerData"]).resolve()
+        viewer_dir.mkdir(parents=True, exist_ok=True)
         _write_json(viewer_dir / "shell.json", shell_data)
         if "viewer" in project:
-            _write_json(viewer_dir / "site.json", site_json(project, base_checks))
-    return status
+            _write_json(viewer_dir / "site.json",
+                        site_json(project, project_dir, base_checks, shell, transform, viewer_dir))
+    return 0
 
 
-def site_json(project: dict, base_checks: dict) -> dict:
-    """Page wording for a generic site in the viewer, from the project record."""
+def site_json(project: dict, project_dir: Path, base_checks: dict, shell, transform: Transform,
+              viewer_dir: Path) -> dict:
+    """Page wording, viewpoints, exterior and finishes for a site in the viewer.
+
+    Images named in the project (the context panorama and brochure photographs)
+    are copied beside the data so the viewer can load them.
+    """
     v = project["viewer"]
     area = base_checks["boundary"]
-    return {
+
+    def xz(p):
+        x, z = transform.to_3d(*p)
+        return [round(x, 2), round(z, 2)]
+
+    views = [{**w, "at": xz(w["at"]), "look": xz(w["look"])} for w in propose_views(shell)]
+    data = {
         "title": v["title"], "subtitle": v.get("subtitle", ""), "mark": v.get("mark", ""),
+        "place": v.get("place", ""),
         "startupTitle": v.get("startupTitle", v["title"].upper()),
         "description": v.get("description", ""),
         "areaLabel": v.get("areaLabel", f"{area['areaSqFt']:,} sq ft"),
         "about": v.get("about", {}),
         "floorLevelM": v.get("floorLevelM", 10),
+        "views": views,
         "baseRevision": base_checks.get("revision"), "baseSha256": base_checks["sha256"],
     }
+    for key in ("context", "finishes", "photos"):
+        if key in v:
+            data[key] = v[key]
+    files = [v["context"]["source"]] if "context" in v else []
+    files += [ph["source"] for ph in v.get("photos", [])]
+    for rel in files:
+        src = project_dir / rel
+        shutil.copyfile(src, viewer_dir / src.name)
+    if "context" in v:
+        data["context"] = {k: val for k, val in v["context"].items() if k != "source"}
+        data["context"]["image"] = Path(v["context"]["source"]).name
+    if "photos" in v:
+        data["photos"] = [{"file": Path(ph["source"]).name, "caption": ph.get("caption", ""),
+                           "alt": ph.get("alt", "")} for ph in v["photos"]]
+    return data
 
 
 def extract_command(project_dir: Path) -> int:
@@ -203,58 +199,71 @@ def extract_command(project_dir: Path) -> int:
     return 0
 
 
-VIEWER_FILES = ["index.html", "style.css", "startup.js", "app.js", "design.js", "finishes.js",
-                "site.js", "software-renderer.js", "panorama.js", "three.module.js",
-                "THREE-LICENSE.txt"]
+VIEWER_DIR = Path(__file__).resolve().parents[2] / "viewer"
+# The method 1.2 explorer itself, plus the Tanfield images it loads directly.
+VIEWER_FILES = ["index.html", "style.css", "startup.js", "app.js", "finishes.js", "site.js",
+                "software-renderer.js", "panorama.js", "three.module.js", "THREE-LICENSE.txt",
+                "canonmills.webp", "first-floor.jpeg", "atrium.jpeg", "data/shell.json"]
 
 
-def bundle_command(project_dir: Path, out: Path) -> int:
-    """Copy the viewer with one site's data into a folder that can be hosted
-    as it is, with that site chosen in index.html (no query string needed)."""
-    project = json.loads((project_dir / "project.json").read_text(encoding="utf-8"))
-    data = (project_dir / project["viewerData"]).resolve()
-    slug = data.name
-    viewer = Path(__file__).resolve().parents[2] / "viewer"
-    for name in ["shell.json", "option-a.json", "site.json"]:
-        if not (data / name).exists():
-            print(f"{data / name} is missing: run build first", file=sys.stderr)
+def bundle_command(projects: list[Path], out: Path) -> int:
+    """Copy the viewer with one or more sites into a folder that can be hosted as
+    it is. The first project opens by default; with more than one, a site picker
+    in the header switches between them. Tanfield F3 is the explorer's own
+    baseline, so it needs no site data of its own."""
+    entries, copies = [], []
+    for project_dir in projects:
+        project = json.loads((project_dir / "project.json").read_text(encoding="utf-8"))
+        data = (project_dir / project["viewerData"]).resolve()
+        if data == (VIEWER_DIR / "data").resolve():
+            entries.append({"id": "tanfield-f3",
+                            "title": project.get("presentation", {}).get("site", "Tanfield F3"),
+                            "place": project.get("presentation", {}).get("place", "Edinburgh")})
+            continue
+        site_file = data / "site.json"
+        if not site_file.exists():
+            print(f"{site_file} is missing: run build first", file=sys.stderr)
             return 2
+        site = json.loads(site_file.read_text(encoding="utf-8"))
+        entries.append({"id": data.name, "title": site["title"], "place": site.get("place", "")})
+        copies.append(data)
     if out.exists():
         shutil.rmtree(out)
-    (out / "data" / slug).mkdir(parents=True)
+    (out / "data").mkdir(parents=True)
     for name in VIEWER_FILES:
-        shutil.copyfile(viewer / name, out / name)
-    for f in data.glob("*.json"):
-        shutil.copyfile(f, out / "data" / slug / f.name)
-    site = json.loads((data / "site.json").read_text(encoding="utf-8"))
+        shutil.copyfile(VIEWER_DIR / name, out / name)
+    for data in copies:
+        shutil.copytree(data, out / "data" / data.name)
+    _write_json(out / "data" / "sites.json", {"sites": entries})
+    first = entries[0]["id"]
     index = (out / "index.html").read_text(encoding="utf-8")
     index = index.replace('<meta name="spaceplanner-site" content="">',
-                          f'<meta name="spaceplanner-site" content="{slug}">', 1)
-    title = f"{site['title']} | Space Designer"
+                          f'<meta name="spaceplanner-site" content="{first}">', 1)
+    names = " and ".join(e["title"] for e in entries)
     index = re.sub(r"<title>.*?</title>",
-                   f"<title>{html.escape(title)}</title><meta name=\"claude:search\" content=\""
-                   f"{html.escape(site.get('description', ''))} A walkable 3D office model "
-                   "with a fit-out layer, viewpoints, a floor plan and an overview mode.\">",
-                   index, count=1)
+                   f"<title>{html.escape(names)} | Shell Explorer</title>"
+                   "<meta name=\"claude:search\" content=\"Walkable 3D models of empty office "
+                   f"shells: {html.escape(names)}, with exterior panoramas, existing finishes, "
+                   "viewpoints, a floor plan and an overview mode.\">", index, count=1)
     (out / "index.html").write_text(index, encoding="utf-8")
-    print(f"Bundled {slug} into {out}")
+    print(f"Bundled {', '.join(e['id'] for e in entries)} into {out}")
     return 0
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="spaceplanner", description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest="command", required=True)
-    b = sub.add_parser("build", help="run every stage for a project folder")
+    b = sub.add_parser("build", help="run every shell stage for a project folder")
     b.add_argument("project", type=Path)
-    b.add_argument("--no-plan", action="store_true", help="skip the A3 plan preview")
-    p = sub.add_parser("bundle", help="copy the viewer and one site's data for hosting")
-    p.add_argument("project", type=Path)
+    b.add_argument("--no-plan", action="store_true", help="skip the A3 check plot")
+    p = sub.add_parser("bundle", help="copy the viewer and one or more sites for hosting")
+    p.add_argument("projects", type=Path, nargs="+")
     p.add_argument("--out", type=Path, required=True)
     e = sub.add_parser("extract", help="recover the base DXF from the project's vector PDF plan")
     e.add_argument("project", type=Path)
     args = parser.parse_args(argv)
     if args.command == "bundle":
-        return bundle_command(args.project, args.out)
+        return bundle_command(args.projects, args.out)
     if args.command == "extract":
         return extract_command(args.project)
     try:

@@ -1,6 +1,6 @@
 import * as T from './three.module.js';
 // Shared world-space finish maps. 40 m square in plan, with daylight and contact shading.
-export async function finishes({gallery:withGallery=true,daylight=[],bounds=null,boot,shell,ceilingGroup,atrium,renderer,deck,soffit,columns,floorPts,curved,P,offwhite,wallMat,trim,columnMat,mullion,glassMat,whiteLight,inside,hemi,sun,fill}){
+export async function finishes({gallery:withGallery=true,daylight=[],bounds=null,profile={},boot,shell,ceilingGroup,atrium,renderer,deck,soffit,columns,floorPts,curved,P,offwhite,wallMat,trim,columnMat,mullion,glassMat,whiteLight,inside,hemi,sun,fill}){
  const room=new T.Group(), overhead=new T.Group(), gallery=new T.Group()
  const plainRoof=ceilingGroup.children.slice(),plainHall=atrium.children.slice()
  shell.add(room);ceilingGroup.add(overhead);atrium.add(gallery)
@@ -23,19 +23,62 @@ export async function finishes({gallery:withGallery=true,daylight=[],bounds=null
    matrices.forEach((m,i)=>mesh.setMatrixAt(i,m));group.add(mesh)
  }}
  const lightPositions=[]
+ // A site can describe its own finishes from its brochure photographs (site.json "finishes").
+ // Without one, the Tanfield method 1.2 finishes are used unchanged.
+ const carpet=profile.floor==='checker-carpet',grid=profile.ceiling==='grid-600'
+ const tone=(hex,d)=>{const v=parseInt(hex.slice(1),16);return [(v>>16)+d,(v>>8&255)+d,(v&255)+d].map(c=>Math.max(0,Math.min(255,Math.round(c))))}
+ const recessed=[]
  // Tanfield keeps its original 40 m map and light grid; other sites size both to the floor.
  const L=bounds||{x0:-16,x1:19,z0:-13,z1:14,extent:40},E=L.extent,half=E/2
  for(let x=L.x0;x<L.x1;x+=3.6)for(let z=L.z0;z<L.z1;z+=3.6){
   if(!inside(x-.85,z-.2)||!inside(x+.85,z+.2)||!inside(x-.85,z+.2)||!inside(x+.85,z-.2)||columns.some(c=>Math.abs(x-c.x)<1.35&&Math.abs(z-c.z)<.86))continue
   lightPositions.push([x,z])
+  if(grid){recessed.push([x,z]);continue}
   instance(overhead,silver,x,2.54,z,1.46,.046,.205)
   instance(overhead,led,x,2.51,z,1.43,.019,.19)
   for(const sign of [-1,1])instance(overhead,shadow,x+sign*.54,2.62,z,.007,.16,.007)
  }
+ // Recessed 1200 x 600 LED panels sit flush in the grid: a thin luminous face just below it.
+ for(const [x,z] of recessed)instance(overhead,led,Math.round(x/.6)*.6,2.692,Math.round(z/.6)*.6+.3,1.18,.006,.58)
  function makeMap(top){
   const c=document.createElement('canvas'),n=c.width=c.height=2048,ctx=c.getContext('2d',{willReadFrequently:true}),scale=n/E
   ctx.setTransform(scale,0,0,scale,n/2,n/2)
-  if(!top){
+  if(!top&&carpet){
+   // Quarter-turned carpet tiles in two greys, as in the brochure photographs.
+   const [light,darkTone]=profile.floorTones||['#a3a4a6','#8a8b8f'],t=profile.tileM||.5,nt=Math.ceil(half/t)
+   for(let i=-nt;i<nt;i++)for(let j=-nt;j<nt;j++){
+    const x=i*t,z=j*t,odd=(i+j)&1,[r,g,b]=tone(odd?darkTone:light,(rand()-.5)*8)
+    ctx.fillStyle='rgb('+r+','+g+','+b+')';ctx.fillRect(x,z,t+.004,t+.004)
+    for(let k=0;k<18;k++){
+     ctx.fillStyle=rand()<.5?'#2a2b3014':'#ffffff16'
+     const w=rand()*.02+.006,o=rand()*(t-w)
+     if(odd)ctx.fillRect(x+o,z,w,t);else ctx.fillRect(x,z+o,t,w)
+    }
+   }
+   const data=ctx.getImageData(0,0,n,n),pix=data.data
+   for(let i=0;i<pix.length;i+=4){let delta=18*(rand()+rand()-1);for(let j=0;j<3;j++)pix[i+j]+=delta}
+   ctx.putImageData(data,0,0)
+   for(const {a,b,inward:[nx,nz]} of daylight){
+    const mx=(a[0]+b[0])/2,mz=(a[1]+b[1])/2
+    const g=ctx.createLinearGradient(mx,mz,mx+nx*6,mz+nz*6)
+    g.addColorStop(0,'#fffaf0a0');g.addColorStop(.45,'#fffaf030');g.addColorStop(1,'#fffaf000')
+    ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.lineTo(b[0]+nx*6,b[1]+nz*6);ctx.lineTo(a[0]+nx*6,a[1]+nz*6);ctx.closePath();ctx.fill()
+   }
+  }else if(top&&grid){
+   // 600 mm suspended grid with swirl diffusers between the lights.
+   ctx.fillStyle='#ecedee';ctx.fillRect(-half,-half,E,E)
+   const nc=Math.ceil(half/.6)
+   for(let i=-nc;i<nc;i++)for(let j=-nc;j<nc;j++){
+    const x=i*.6,z=j*.6,v=232+rand()*10
+    ctx.fillStyle='rgb('+v+','+v+','+(v+1)+')';ctx.fillRect(x+.012,z+.012,.576,.576)
+    ctx.strokeStyle='#d2d4d6';ctx.lineWidth=.016;ctx.strokeRect(x,z,.6,.6)
+    if(((i%6)+6)%6===3&&((j%4)+4)%4===2){
+     ctx.fillStyle='#f4f4f4';ctx.beginPath();ctx.arc(x+.3,z+.3,.22,0,Math.PI*2);ctx.fill()
+     ctx.strokeStyle='#9aa0a4';ctx.lineWidth=.012
+     for(let k=0;k<24;k++){const t=k*Math.PI/12;ctx.beginPath();ctx.moveTo(x+.3+.06*Math.sin(t),z+.3+.06*Math.cos(t));ctx.lineTo(x+.3+.2*Math.sin(t+.35),z+.3+.2*Math.cos(t+.35));ctx.stroke()}
+    }
+   }
+  }else if(!top){
    ctx.fillStyle='#b1afac';ctx.fillRect(-half,-half,E,E)
    const nt=Math.ceil(half/.5)
    for(let i=-nt;i<nt;i++)for(let j=-nt;j<nt;j++){
@@ -84,6 +127,7 @@ export async function finishes({gallery:withGallery=true,daylight=[],bounds=null
   }
   for(let [x,z] of lightPositions){
    ctx.save();ctx.translate(x,z);ctx.scale(top?1.7:1,1)
+   if(top&&grid){ctx.restore();continue}
    const r=top?.73:2.3,g=ctx.createRadialGradient(0,0,0,0,0,r)
    g.addColorStop(0,top?'#ffffffcc':'#fffcf71f');g.addColorStop(1,'#ffffff00')
    ctx.fillStyle=g;ctx.fillRect(-r,-r,2*r,2*r);ctx.restore()
@@ -156,8 +200,9 @@ if(withGallery){
   for(let j=0;j<24;j++)instance(gallery,foliage[j%5],x+rand()*1.12-.56,h+rand()*.82-.41,z+rand()*1.08-.54,.13+rand()*.13,.045+rand()*.08,.12+rand()*.15,rand()*6,leaf,rand()-.5)
  }
  }
- flush()
- const palette=new Map([[offwhite,white],[wallMat,solid(0xf5f4f2)],[columnMat,solid(0xf9f8f7)],[mullion,dark],[trim,timber],[glassMat,solid(0xc5e2f4,.24,{transparent:true,opacity:.074,depthWrite:false})]])
+  flush()
+ const frame=profile.frames==='silver'?solid(0xdfe3e6,.38):dark
+ const palette=new Map([[offwhite,white],[wallMat,solid(0xf5f4f2)],[columnMat,solid(0xf9f8f7)],[mullion,frame],[trim,timber],[glassMat,solid(0xc5e2f4,.24,{transparent:true,opacity:.074,depthWrite:false})]])
  const changes=[]
  shell.children.forEach(o=>{if(palette.has(o.material))changes.push([o,o.material,o.material===trim&&o.position.y>.2?silver:palette.get(o.material)])})
  return function apply(real){

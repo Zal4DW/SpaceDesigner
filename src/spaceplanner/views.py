@@ -1,191 +1,150 @@
-"""Propose walkthrough viewpoints for an option (method section 6, step 5).
+"""Propose walkthrough viewpoints for an empty shell (method section 8).
 
-The method 1.2 viewpoints were chosen by an AI looking at the plan. This makes
-the same kind of choice from the design itself, so a new site gets sensible
-views without anyone placing them: arrival from the entrance, a look along
-each main open zone, and a step inside each enclosed room. An option spec can
-still list its own views; set `"views": "auto"` to use these.
+The method 1.2 viewpoints for Tanfield were chosen by an AI looking at the
+plan. This makes the same kind of choice from the shell itself, so a new site
+gets sensible views without anyone placing them: arrival from the entrance, a
+look along each run of windows, the windows seen from deep in the floor, and
+the longest view across it.
 
-Every point is checked against the shell, columns, partitions and furniture,
-so the viewer can stand there at 1.65 m eye height.
+A view is scored by how far you can see across a 60 degree field, whether a
+window is in sight, and how close a column sits in front of you. Every point
+keeps clear of the columns and the demise edge, as the viewer's walk test does.
+Points are in plan millimetres; the caller converts them for the viewer.
 """
 
 from __future__ import annotations
 
 import math
+from collections import defaultdict
 
 from shapely.geometry import LineString, Point
 from shapely.ops import unary_union
 
-from .option import Design
-
-OPEN_ORDER = ["work", "kitchen", "collaboration", "reception"]
-ENCLOSED_ORDER = ["boardroom", "meeting", "quiet"]
+from .shell import Shell
 
 
-def _blocked(design: Design):
-    """Geometry the camera must keep clear of, mirroring the viewer's walk test."""
-    shapes = [c.footprint(300) for c in design.shell.columns]
-    shapes += [f.footprint.buffer(250) for f in design.furniture if f.elevation < 1200]
-    shapes += [LineString([p.a, p.b]).buffer(250) for p in design.partitions]
-    return unary_union(shapes)
-
-
-def _free_near(design: Design, blocked, point: tuple[float, float], within=None,
-               search_mm: float = 2000, step: float = 150) -> tuple[float, float] | None:
-    """Nearest point to `point` that is inside the floor and clear of obstacles."""
-    floor = design.shell.boundary.buffer(-350)
-    region = floor if within is None else floor.intersection(within.buffer(-300))
-    best, best_d = None, None
-    n = int(search_mm // step)
-    for i in range(-n, n + 1):
-        for j in range(-n, n + 1):
-            q = (point[0] + i * step, point[1] + j * step)
-            d = math.hypot(i, j)
-            if best_d is not None and d >= best_d:
-                continue
-            p = Point(q)
-            if region.contains(p) and not blocked.contains(p):
-                best, best_d = q, d
-    return best
-
-
-def _view(id_: str, name: str, detail: str, at, look) -> dict:
-    return {"id": id_, "name": name, "detail": detail,
-            "at": [round(at[0], 1), round(at[1], 1)], "look": [round(look[0], 1), round(look[1], 1)]}
-
-
-def _walls(design: Design):
-    """Everything that stops a sightline: the demise edges and the partitions."""
-    lines = [LineString(design.shell.boundary.exterior.coords)]
-    lines += [LineString([p.a, p.b]) for p in design.partitions]
-    glazing = [LineString([e["a"], e["b"]]) for e in design.shell.edges
-               if e["type"] == "external-glazing"]
-    return unary_union(lines), unary_union(glazing) if glazing else None
-
-
-def _score(at, yaw, walls, glazing, items, room_poly, fov=60.0, rays=9) -> float:
-    """How good a view is: open depth across the field of view, the room's own
-    furniture in frame at a comfortable distance, and a window in sight. A
-    nearby obstruction straight ahead costs heavily."""
-    depth, sees_glass = 0.0, False
-    for k in range(rays):
-        a = math.radians(yaw - fov / 2 + fov * k / (rays - 1))
-        end = (at[0] + math.cos(a) * 25000, at[1] + math.sin(a) * 25000)
-        ray = LineString([at, end])
-        hit = ray.intersection(walls)
-        d = 25000.0 if hit.is_empty else Point(at).distance(hit)
-        depth += min(d, 14000) / 1000
-        if glazing is not None and not sees_glass:
-            g = ray.intersection(glazing)
-            if not g.is_empty and Point(at).distance(g) <= d + 50:
-                sees_glass = True
-    depth /= rays
-    in_frame, close = 0, 0.0
-    for c in items:
-        dx, dy = c[0] - at[0], c[1] - at[1]
-        dist = math.hypot(dx, dy)
-        off = (math.degrees(math.atan2(dy, dx)) - yaw + 180) % 360 - 180
-        if abs(off) <= fov / 2:
-            if 1300 <= dist <= 12000:
-                in_frame += 1
-            elif dist < 1100 and abs(off) < 20:
-                close += 1
-    return depth + 2.5 * min(in_frame, 12) / 12 + (1.0 if sees_glass else 0.0) - 3.0 * close
-
-
-def _best_view(design, blocked, walls, glazing, room, prefer=None):
-    """Search standing points near the room's edges and headings every 15 degrees."""
-    poly = room.polygon
-    floor = design.shell.boundary.buffer(-400)
-    region = floor.intersection(poly.buffer(-450))
-    if region.is_empty:
-        return None
-    items = [f.centre for f in design.furniture if f.room_id == room.id]
-    if not items:
-        c = poly.centroid
-        items = [(c.x, c.y)]
-    minx, miny, maxx, maxy = poly.bounds
-    clear = blocked.buffer(350)
-    best = None
-    step = 500.0
-    x = minx
-    while x <= maxx:
-        y = miny
-        while y <= maxy:
-            p = Point(x, y)
-            # Stand near the edge of the zone, looking in, as a person would.
-            if region.contains(p) and not clear.contains(p) and \
-                    poly.exterior.distance(p) <= 2200:
-                heart = poly.representative_point()
-                to_heart = math.degrees(math.atan2(heart.y - y, heart.x - x))
-                for yaw in range(0, 360, 15):
-                    # Keep the zone itself in the middle of the frame.
-                    if abs((to_heart - yaw + 180) % 360 - 180) > 25:
-                        continue
-                    score = _score((x, y), yaw, walls, glazing, items, poly)
-                    if prefer is not None:
-                        score -= Point(prefer).distance(p) / 20000
-                    if best is None or score > best[0]:
-                        best = (score, (x, y), yaw)
-            y += step
-        x += step
-    if best is None:
-        return None
-    _, at, yaw = best
+def _view(id_: str, name: str, detail: str, at, yaw: float) -> dict:
     look = (at[0] + math.cos(math.radians(yaw)) * 4000, at[1] + math.sin(math.radians(yaw)) * 4000)
-    return at, look
+    return {"id": id_, "name": name, "detail": detail, "at": at, "look": look}
 
 
-def propose_views(design: Design, limit: int = 7) -> list[dict]:
-    blocked = _blocked(design)
-    walls, glazing = _walls(design)
-    shell = design.shell
+class _Scene:
+    def __init__(self, shell: Shell):
+        self.shell = shell
+        self.walls = LineString(shell.boundary.exterior.coords)
+        glazing = [LineString([e["a"], e["b"]]) for e in shell.edges
+                   if e["type"] == "external-glazing"]
+        self.glazing = unary_union(glazing) if glazing else None
+        self.columns = unary_union([c.footprint(0) for c in shell.columns]) \
+            if shell.columns else None
+        blocked = [c.footprint(450) for c in shell.columns]
+        self.blocked = unary_union(blocked) if blocked else None
+        self.floor = shell.boundary.buffer(-900)
+
+    def standable(self, p: tuple[float, float]) -> bool:
+        q = Point(p)
+        return self.floor.contains(q) and (self.blocked is None or not self.blocked.contains(q))
+
+    def score(self, at, yaw: float, fov: float = 60.0, rays: int = 9) -> float:
+        depth, glass, close = 0.0, 0, 0
+        stops = self.walls if self.columns is None else unary_union([self.walls, self.columns])
+        for k in range(rays):
+            a = math.radians(yaw - fov / 2 + fov * k / (rays - 1))
+            ray = LineString([at, (at[0] + math.cos(a) * 40000, at[1] + math.sin(a) * 40000)])
+            hit = ray.intersection(stops)
+            d = 40000.0 if hit.is_empty else Point(at).distance(hit)
+            depth += min(d, 16000) / 1000
+            if abs(k - rays // 2) <= 1 and d < 1500:
+                close += 1
+            if self.glazing is not None:
+                g = ray.intersection(self.glazing)
+                if not g.is_empty and Point(at).distance(g) <= d + 50:
+                    glass += 1
+        return depth / rays + 3.0 * glass / rays - 4.0 * close
+
+    def best_heading(self, at, within: tuple[float, float] | None = None) -> tuple[float, float]:
+        """Best heading at a point, optionally within a range of headings."""
+        options = range(0, 360, 10)
+        if within:
+            lo, hi = within
+            options = [a for a in options if (a - lo) % 360 <= (hi - lo) % 360]
+        best = max(options, key=lambda a: self.score(at, a))
+        return best, self.score(at, best)
+
+
+def _runs(shell: Shell) -> dict[str, list[dict]]:
+    runs: dict[str, list[dict]] = defaultdict(list)
+    for e in shell.edges:
+        if e["type"] == "external-glazing":
+            runs[e["run"] or "Windows"].append(e)
+    return runs
+
+
+def propose_views(shell: Shell, limit: int = 6) -> list[dict]:
+    scene = _Scene(shell)
     views: list[dict] = []
-    entrance = next((o for o in shell.openings if o.type == "entrance"), None)
-    open_rooms = sorted([r for r in design.rooms if r.enclosure == "open"
-                         and r.function in OPEN_ORDER],
-                        key=lambda r: (OPEN_ORDER.index(r.function), -r.polygon.area))
-    centre = shell.boundary.representative_point()
+    taken: list[tuple[float, float]] = []
 
+    def far_from_others(p, gap=4000.0):
+        return all(math.dist(p, q) >= gap for q in taken)
+
+    entrance = next((o for o in shell.openings if o.type == "entrance"), None)
     if entrance:
         mid = ((entrance.a[0] + entrance.b[0]) / 2, (entrance.a[1] + entrance.b[1]) / 2)
         nx, ny = shell.inward_normal(entrance.a, entrance.b)
-        for k in range(2, 13):
+        for k in range(2, 16):
             probe = (mid[0] + nx * 500 * k, mid[1] + ny * 500 * k)
-            p = Point(probe)
-            if shell.boundary.contains(p) and shell.boundary.exterior.distance(p) >= 900 \
-                    and not blocked.contains(p):
-                every = [f.centre for f in design.furniture] or [(centre.x, centre.y)]
-                yaw = max(range(0, 360, 15), key=lambda a: _score(
-                    probe, a, walls, glazing, every, shell.boundary))
-                look = (probe[0] + math.cos(math.radians(yaw)) * 4000,
-                        probe[1] + math.sin(math.radians(yaw)) * 4000)
-                views.append(_view("design-entry", "Arrival",
-                                   f"From the {entrance.name.lower()} into the suite",
-                                   probe, look))
+            if scene.standable(probe):
+                yaw, _ = scene.best_heading(probe)
+                views.append(_view("arrival", "Arrival",
+                                   f"From the {entrance.name.lower()} into the floor", probe, yaw))
+                taken.append(probe)
                 break
 
-    labels = {"work": ("Along the desks", "The desk banks by the windows"),
-              "kitchen": ("Kitchen", "Kitchen and dining"),
-              "collaboration": ("Collaboration", "The collaboration space"),
-              "reception": ("Reception", "Reception, where visitors arrive")}
-    for room in open_rooms:
-        found = _best_view(design, blocked, walls, glazing, room)
-        if found:
-            label, detail = labels[room.function]
-            views.append(_view(f"design-{room.ref}", label, detail, *found))
+    for name, edges in sorted(_runs(shell).items(), key=lambda kv: -sum(
+            math.dist(e["a"], e["b"]) for e in kv[1])):
+        line = LineString([edges[0]["a"]] + [e["b"] for e in edges])
+        if line.length < 3000:
+            continue
+        nx, ny = shell.inward_normal(edges[0]["a"], edges[0]["b"])
+        along = math.degrees(math.atan2(line.coords[-1][1] - line.coords[0][1],
+                                        line.coords[-1][0] - line.coords[0][0]))
+        best = None
+        for end, heading in ((0.12, along), (0.88, along + 180)):
+            base = line.interpolate(end, normalized=True)
+            for inset in (1800, 2400, 3000, 3600):
+                p = (base.x + nx * inset, base.y + ny * inset)
+                if not scene.standable(p) or not far_from_others(p):
+                    continue
+                # Look along the windows, turned a little towards them.
+                yaw, s = scene.best_heading(p, (heading - 35, heading + 35))
+                if best is None or s > best[0]:
+                    best = (s, p, yaw)
+        if best:
+            _, p, yaw = best
+            short = name.removesuffix(" window wall").removesuffix(" windows")
+            views.append(_view(f"along-{len(views)}", f"{short} windows",
+                               f"Along the {name.lower()}", p, yaw))
+            taken.append(p)
 
-    enclosed = sorted([r for r in design.rooms if r.enclosure == "enclosed"
-                       and r.function in ENCLOSED_ORDER],
-                      key=lambda r: (ENCLOSED_ORDER.index(r.function), r.id))
-    for room in enclosed:
-        door = next((d for d in design.doors if d.room_id == room.id), None)
-        prefer = None
-        if door:
-            prefer = ((door.a[0] + door.b[0]) / 2, (door.a[1] + door.b[1]) / 2)
-        found = _best_view(design, blocked, walls, glazing, room, prefer)
-        if found:
-            views.append(_view(f"design-{room.ref}", room.name, "From the corner of the room",
-                               *found))
+    # The windows from deep in the floor, and the longest view across it.
+    minx, miny, maxx, maxy = shell.boundary.bounds
+    grid = [(x, y) for x in range(int(minx), int(maxx), 1000)
+            for y in range(int(miny), int(maxy), 1000) if scene.standable((x, y))]
+    if scene.glazing is not None and grid:
+        deep = max((p for p in grid if far_from_others(p)),
+                   key=lambda p: Point(p).distance(scene.glazing), default=None)
+        if deep:
+            yaw, _ = scene.best_heading(deep)
+            views.append(_view("towards-windows", "Towards the windows",
+                               "Across the floor to the glazing", deep, yaw))
+            taken.append(deep)
+    scored = []
+    for p in grid[::2]:
+        if far_from_others(p, 6000):
+            yaw, s = scene.best_heading(p)
+            scored.append((s, p, yaw))
+    if scored:
+        _, p, yaw = max(scored)
+        views.append(_view("across", "Across the floor", "The longest view in the suite", p, yaw))
     return views[:limit]

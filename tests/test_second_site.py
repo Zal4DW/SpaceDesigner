@@ -1,95 +1,74 @@
-"""A second, unrelated building (Chapel Quarter, Nottingham) and the generic pieces it needed."""
+"""A second, unrelated site proves nothing in the pipeline depends on Tanfield."""
 
 import json
 import math
 import shutil
 
+import ezdxf
 import pytest
-from shapely.geometry import LineString, Point
+from shapely.geometry import Point
 
-from spaceplanner.cli import build
+from spaceplanner.cli import build, bundle_command
+from spaceplanner.shell import derive_shell
 from spaceplanner.views import propose_views
 
-from .conftest import ROOT, write_project
+from .conftest import ROOT, TANFIELD
 
 NOTTINGHAM = ROOT / "projects" / "nottingham-chapel-quarter"
 
 
-def test_nottingham_builds_with_no_failed_checks(tmp_path):
-    folder = tmp_path / "ntm"
-    shutil.copytree(NOTTINGHAM, folder, ignore=shutil.ignore_patterns("outputs", "*.pdf"))
-    project = json.loads((folder / "project.json").read_text())
-    project["viewerData"] = "viewer"
-    (folder / "project.json").write_text(json.dumps(project))
-    assert build(folder, plan=False) == 0
-    checks = json.loads((folder / "outputs" / "OPTION_A_R01" / "checks.json").read_text())
-    assert checks["summary"]["fail"] == 0
-    shell = json.loads((folder / "viewer" / "shell.json").read_text())
-    assert {e["type"] for e in shell["edges"]} == {"wall", "external-glazing"}
-    assert len(shell["columns"]) >= 10
-    site = json.loads((folder / "viewer" / "site.json").read_text())
-    assert site["title"] == "Chapel Quarter"
-    design = json.loads((folder / "viewer" / "option-a.json").read_text())
-    assert design["views"][0]["id"] == "design-entry"
+def _copy(tmp_path):
+    work = tmp_path / "cq"
+    shutil.copytree(NOTTINGHAM, work, ignore=shutil.ignore_patterns("outputs", "*.pdf"))
+    project = json.loads((work / "project.json").read_text())
+    project["viewerData"] = "viewer/nottingham-chapel-quarter"
+    (work / "project.json").write_text(json.dumps(project))
+    return work
 
 
-def _angled_project(tmp_path):
-    """A rectangle set at 30 degrees, with an enclosed room as a band off the glazing."""
-    rooms = [{"ref": "meet", "name": "Meeting", "function": "meeting", "schedule": "meeting",
-              "enclosure": "enclosed", "partition": "glazed", "capacity": 6,
-              "band": {"run": "South glazing", "along": [17000, 22500], "across": [5000, 9500]},
-              "door": {"side": "S", "at": 0.5},
-              "kits": [{"kit": "meetingTable", "seats": 6, "strategy": "centre"}]},
-             {"ref": "work", "name": "Desks", "function": "work", "schedule": "work",
-              "band": {"run": "South glazing", "along": [1000, 14000], "across": [0, 6000]},
-              "kits": [{"kit": "deskBank", "count": 2, "strategy": "rows", "marginMm": 900}]}]
-    return write_project(tmp_path / "angled", rooms=rooms, rotate_deg=30)
+def test_nottingham_builds_an_empty_shell_with_site_data(tmp_path):
+    work = _copy(tmp_path)
+    assert build(work, plan=False) == 0
+    data = work / "viewer" / "nottingham-chapel-quarter"
+    shell = json.loads((data / "shell.json").read_text())
+    site = json.loads((data / "site.json").read_text())
+    assert sum(e["type"] == "external-glazing" for e in shell["edges"]) == 2
+    assert len(shell["columns"]) >= 15
+    assert site["title"] == "Chapel Quarter" and site["views"]
+    # The exterior and photographs travel with the data, and the panorama says it is generated.
+    assert (data / site["context"]["image"]).stat().st_size > 100_000
+    assert site["context"]["generated"] is True
+    assert all((data / ph["file"]).exists() for ph in site["photos"])
+    assert not (work / "options").exists()
 
 
-def test_door_sits_on_its_own_room_edge_when_the_room_is_angled(tmp_path):
-    import ezdxf
-
-    from spaceplanner.option import build_option
-    from spaceplanner.shell import derive_shell
-
-    folder = _angled_project(tmp_path)
-    doc = ezdxf.readfile(folder / "source" / "base.dxf")
-    interpretation = json.loads((folder / "interpretation.json").read_text())
+def test_shell_views_stand_somewhere_walkable(synthetic):
+    project = json.loads((synthetic / "project.json").read_text())
+    doc = ezdxf.readfile(synthetic / "source" / "base.dxf")
+    interpretation = json.loads((synthetic / "interpretation.json").read_text())
     shell = derive_shell(doc, interpretation, boundary_layer="A-DEMISE-REF",
-                         column_layer="S-COLUMNS")
-    spec = json.loads((folder / "options" / "option-a.json").read_text())
-    design = build_option(spec, shell)
-    room = next(r for r in design.rooms if r.ref == "meet")
-    door = design.doors[0]
-    mid = Point((door.a[0] + door.b[0]) / 2, (door.a[1] + door.b[1]) / 2)
-    assert room.polygon.exterior.distance(mid) < 1
-    assert math.dist(door.a, door.b) == pytest.approx(1000)
-    probe = Point(mid.x + door.inward[0] * 300, mid.y + door.inward[1] * 300)
-    assert room.polygon.contains(probe)
-    assert door.host_wall_id is not None
-    assert build(folder, plan=False) == 0
-
-
-def test_auto_views_stand_somewhere_walkable(tmp_path):
-    import ezdxf
-
-    from spaceplanner.option import build_option
-    from spaceplanner.shell import derive_shell
-
-    folder = _angled_project(tmp_path)
-    doc = ezdxf.readfile(folder / "source" / "base.dxf")
-    interpretation = json.loads((folder / "interpretation.json").read_text())
-    shell = derive_shell(doc, interpretation, boundary_layer="A-DEMISE-REF",
-                         column_layer="S-COLUMNS")
-    design = build_option(json.loads((folder / "options" / "option-a.json").read_text()), shell)
-    views = propose_views(design)
-    assert views and views[0]["id"] == "design-entry"
+                         column_layer=project["baseDrawing"]["columnLayer"])
+    views = propose_views(shell)
+    names = [v["name"] for v in views]
+    assert names[0] == "Arrival" and "South glazing windows" in names
     for v in views:
-        at = Point(v["at"])
-        assert shell.boundary.contains(at)
-        assert all(not f.footprint.contains(at) for f in design.furniture)
-        assert all(LineString([p.a, p.b]).distance(at) > 200 for p in design.partitions)
+        p = Point(v["at"])
+        assert shell.boundary.buffer(-800).contains(p), v
+        assert all(c.footprint(400).disjoint(p) for c in shell.columns), v
         assert math.dist(v["at"], v["look"]) > 1000
+
+
+def test_bundle_holds_both_sites_with_a_picker_list(tmp_path):
+    work = _copy(tmp_path)
+    assert build(work, plan=False) == 0
+    out = tmp_path / "dist"
+    assert bundle_command([work, TANFIELD], out) == 0
+    sites = json.loads((out / "data" / "sites.json").read_text())["sites"]
+    assert [s["id"] for s in sites] == ["nottingham-chapel-quarter", "tanfield-f3"]
+    index = (out / "index.html").read_text()
+    assert '<meta name="spaceplanner-site" content="nottingham-chapel-quarter">' in index
+    assert (out / "canonmills.webp").exists()
+    assert (out / "data" / "nottingham-chapel-quarter" / "site.json").exists()
 
 
 def test_extract_recovers_scale_boundary_and_columns(tmp_path):

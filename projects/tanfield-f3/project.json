@@ -58,9 +58,6 @@
     "renderFaceAreaM2": 660.3
   },
   "interpretation": "interpretation.json",
-  "options": [
-    "options/option-a.json"
-  ],
   "outputs": "outputs",
   "viewerData": "../../viewer/data",
   "presentation": {

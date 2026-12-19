@@ -133,9 +133,6 @@
   "heightEvidence": "assumed, not in brochure"
  },
  "interpretation": "interpretation.json",
- "options": [
-  "options/option-a.json"
- ],
  "outputs": "outputs",
  "viewerData": "../../viewer/data/nottingham-chapel-quarter",
  "presentation": {
@@ -144,26 +141,26 @@
  },
  "viewer": {
   "title": "Chapel Quarter",
-  "subtitle": "5th Floor West \u00b7 Nottingham",
+  "subtitle": "5th Floor West · Nottingham",
   "mark": "C",
   "startupTitle": "CHAPEL QUARTER   /   5TH FLOOR WEST",
-  "description": "A scaled concept 3D model of Chapel Quarter, 5th Floor West, Nottingham, with a test fit-out.",
+  "description": "A scaled concept 3D model of the empty shell at Chapel Quarter, 5th Floor West, Nottingham.",
   "areaLabel": "5,446 sq ft",
   "about": {
-   "heading": "Concept shell and test fit",
+   "heading": "Concept shell",
    "paragraphs": [
-    "Chapel Quarter, 5th Floor West, Nottingham NG1 6HQ: 5,446 sq ft (505.97 m\u00b2) NIA as marketed. The model is built from the floor plan in the JLL letting brochure, scaled from the published areas of three demises on the same sheet, which agree within half a per cent. The drawn desks (1.8 m) and the 6.0 m column grid support the scale. There was no survey; ceiling height (2.7 m) is assumed.",
-    "The shell, columns, window walls and doors are generated from the frozen base drawing (R01) by the same pipeline as the Tanfield model. No coordinates were placed by hand, and the viewpoints were chosen automatically from the layout.",
-    "Fit-out Option A is a provisional concept test of the Tanfield brief on this floor: twenty desks, a 12-person boardroom, two 8-person client rooms, a quiet zone, collaboration, kitchen and dining, and reception. It passes the automated layout checks, which are not a building regulations, fire or accessibility assessment. Furniture uses generic sizes. Switch it off with the Fit-out button to see the empty shell."
+    "Chapel Quarter, 5th Floor West, Nottingham NG1 6HQ: 5,446 sq ft (505.97 m²) NIA as marketed. The model is built from the floor plan in the JLL letting brochure, scaled from the published areas of three demises on the same sheet, which agree within half a per cent. The drawn desks (1.8 m) and the 6.0 m column grid support the scale. There was no survey; ceiling height (2.7 m) is assumed.",
+    "The shell, columns, window walls and doors are generated from the frozen base drawing (R01) by the same pipeline as the Tanfield model. No coordinates were placed by hand, and the viewpoints were chosen automatically from the shell.",
+    "Existing finishes follow the brochure photographs: grey quarter-turned carpet tiles, plastered white walls and columns with oak skirting, a 600 mm suspended ceiling with recessed LED panels and swirl diffusers, and pale framed glazing. Patterns and colours are interpretations, not a survey."
    ],
    "facts": [
     [
      "Controls",
-     "Use the previous and next buttons to tour the viewpoints. Drag to look around. Walk with the joystick or WASD. Tap the plan to move. Switch to Overview for an orbitable model."
+     "Use the previous and next buttons to tour the viewpoints. Drag to look around. Walk with the joystick or WASD. Tap the plan to move. Switch to Overview for an orbitable model. Tap the site name to switch between sites."
     ],
     [
-     "Not modelled",
-     "The real view outside (the windows show a neutral sky and street level about 17.5 m below, assumed for a 5th floor), finishes beyond a neutral office palette, and the outgoing tenant's layout, which is assumed stripped out."
+     "Orientation",
+     "The plan was matched to the OpenStreetMap outline of the building: the long window wall faces south-west over Maid Marian Way. The bearing is approximate, not surveyed."
     ]
    ],
    "links": [
@@ -173,6 +170,41 @@
     }
    ]
   },
-  "floorLevelM": 17.5
+  "floorLevelM": 17.5,
+  "place": "Nottingham",
+  "context": {
+   "source": "context/chapel-quarter-panorama.webp",
+   "startDeg": -114,
+   "radiusM": 64,
+   "note": "The 360° panorama is an AI-generated interpretation of central Nottingham from about 19 m above Chapel Bar, using the brochure's fifth-floor photograph for character and light. Landmarks (the Council House dome to the east, the castle to the south, the Albert Hall to the west) are placed by approximate bearing. It is not a site photograph.",
+   "generated": true,
+   "verifiedBearing": false,
+   "model": "Google Nano Banana 3 (gemini-nano-banana-3)",
+   "generatedOn": "2026-12-19"
+  },
+  "finishes": {
+   "floor": "checker-carpet",
+   "floorTones": [
+    "#a4a5a8",
+    "#8b8c90"
+   ],
+   "tileM": 0.5,
+   "ceiling": "grid-600",
+   "frames": "silver",
+   "evidence": "Brochure pages 4 and 5: fifth-floor and typical floor photographs",
+   "glazingSillM": 0.05
+  },
+  "photos": [
+   {
+    "source": "source/photos/fifth-floor-glazing.jpeg",
+    "caption": "Fifth floor glazing · brochure page 5",
+    "alt": "Open office floor with grey carpet tiles, a white column and full-height glazing over red brick Victorian buildings"
+   },
+   {
+    "source": "source/photos/typical-floor.jpeg",
+    "caption": "Typical office floor · brochure page 4",
+    "alt": "Long open floor with checked grey carpet tiles, white columns with oak skirting and a suspended ceiling with recessed lights"
+   }
+  ]
  }
 }

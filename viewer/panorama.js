@@ -2,16 +2,18 @@ import * as T from './three.module.js';
 
 // A fixed sphere allows modest shifts as the viewer walks between the two
 // elevations. The angle is relative to the plan's +Z axis, not true north.
-const tau = Math.PI * 2, start = -89 * Math.PI / 180;
-const centre = new T.Vector3(0, 1.65, 4), radius = 64;
+// Tanfield's values are the defaults; another site passes its own image and registration.
+const tau = Math.PI * 2;
 
-export async function loadPanorama(group, renderer) {
+export async function loadPanorama(group, renderer, {url = './canonmills.webp', startDeg = -89,
+  centre: at = [0, 1.65, 4], radius = 64} = {}) {
+  const start = startDeg * Math.PI / 180, centre = new T.Vector3(...at);
   const photo = new Image();
   photo.decoding = 'async';
   await new Promise((resolve,reject)=>{
     photo.onload = resolve;
     photo.onerror = () => reject(new Error('Exterior panorama unavailable'));
-    photo.src = './canonmills.webp';
+    photo.src = url;
   });
   const w = photo.naturalWidth, h = photo.naturalHeight;
   if (renderer.isSoftware) {
@@ -21,7 +23,7 @@ export async function loadPanorama(group, renderer) {
     ctx.drawImage(photo,0,0);
     const pixels = new Uint32Array(ctx.getImageData(0,0,w,h).data.buffer);
     buffer.width = buffer.height = 1;
-    renderer.paintPanorama = softwarePanorama(pixels,w,h);
+    renderer.paintPanorama = softwarePanorama(pixels,w,h,centre,radius,start);
     renderer.lastKey = '';
     return;
   }
@@ -45,7 +47,7 @@ export async function loadPanorama(group, renderer) {
 
 // Same ray/sphere intersections as WebGL. Interpolate short horizontal spans
 // to avoid a pair of trigonometric calls per pixel in the Canvas renderer.
-function softwarePanorama(pixels,w,h) {
+function softwarePanorama(pixels,w,h,centre,radius,start) {
   let frame, dst;
   return (ctx,cam,W,H,f)=>{
     if(!frame || frame.width!==W || frame.height!==H) {

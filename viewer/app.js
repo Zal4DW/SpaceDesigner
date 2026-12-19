@@ -28,16 +28,22 @@ const fill=new THREE.DirectionalLight(0xffffff,.55);fill.position.set(20,12,-30)
 // Any other site is built from data/<site>/shell.json, written by the spaceplanner
 // pipeline from that project's frozen base DXF.
 const params=new URLSearchParams(location.search);
-const siteId=(params.get('site')||document.querySelector('meta[name="spaceplanner-site"]')?.content||'').trim();
+// A site can be named in the query, in the hash (the site picker uses #site=, which
+// survives hosts that drop query strings) or in the page's meta tag.
+const hashSite=(location.hash.match(/site=([a-z0-9-]*)/)||[])[1];
+let picked=null;try{picked=sessionStorage.getItem('spaceplanner-site')}catch{}
+let siteId=(params.get('site')??hashSite??picked??document.querySelector('meta[name="spaceplanner-site"]')?.content??'').trim();
+if(siteId==='tanfield-f3')siteId='';
 if(siteId&&!/^[a-z0-9-]+$/.test(siteId))throw new Error('Unknown site '+siteId);
 let site=null;
 if(siteId){
  await boot.step('Loading the site data');
  const get=async f=>{const r=await fetch('data/'+siteId+'/'+f,{cache:'no-cache'});if(!r.ok)throw new Error(f+' '+r.status);return r.json()};
- site=await get('site.json');site.shell=await get('shell.json');
+ site=await get('site.json');site.id=siteId;site.shell=await get('shell.json');
  const {applySiteText}=await import('./site.js');applySiteText(site);
 }
 const store=k=>(siteId||'tanfield')+'-'+k;
+import('./site.js').then(m=>m.sitePicker(siteId)).catch(()=>{});
 
 const sourceScale=200*25.4/72/1000;
 const point=(x,y)=>new THREE.Vector2((x-500)*sourceScale,(y-440)*sourceScale);
@@ -62,7 +68,7 @@ floorShape(floorPts,-.02,mat(0xb2b9bc,.9,{side:THREE.DoubleSide}),shell);
 const soffit=floorShape(floorPts,2.7,mat(0xe9eae8,.88,{side:THREE.DoubleSide}),ceilingGroup);
 const outlinePts=floorPts.map(p=>new THREE.Vector3(p.x,0.016,p.y));outlinePts.push(outlinePts[0]);const outline=new THREE.Line(new THREE.BufferGeometry().setFromPoints(outlinePts),new THREE.LineBasicMaterial({color:0x9ca6a9}));shell.add(outline);
 function wall(a,b){segment(shell,a,b,1.35,2.7,.14,wallMat);segment(shell,a,b,.055,.11,.17,trim)}
-function glazing(a,b,{internal=false}={}){const len=a.distanceTo(b);if(len<.12)return;const sill=internal?.06:.38,head=.17,gh=2.7-sill-head;
+function glazing(a,b,{internal=false,sillM=null}={}){const len=a.distanceTo(b);if(len<.12)return;const sill=sillM??(internal?.06:.38),head=.17,gh=2.7-sill-head;
   segment(shell,a,b,sill/2,sill,.16,wallMat);segment(shell,a,b,2.7-head/2,head,.16,offwhite);segment(shell,a,b,sill+gh/2,gh,.045,glassMat,false);
   const n=Math.max(1,Math.round(len/1.48));for(let i=0;i<=n;i++){const t=i/n,p=a.clone().lerp(b,t);box(shell,p.x,sill+gh/2,p.y,.052,gh,.086,mullion,-Math.atan2(b.y-a.y,b.x-a.x),false)}
   if(!internal)segment(shell,a,b,sill+.035,.07,.17,trim,false)
@@ -71,7 +77,7 @@ function door(a,b){const len=a.distanceTo(b);segment(shell,a,b,2.53,.34,.14,wall
 const columns=[];let curved=[],daylight=[],mapWindows=[];
 if(site){
  const {buildShell}=await import('./site.js');
- ({daylight}=buildShell({THREE,data:site.shell,shell,columns,wall,glazing,door,box,trim,columnMat,floorPts}));
+ ({daylight}=buildShell({THREE,data:site.shell,sillM:site.finishes?.glazingSillM,shell,columns,wall,glazing,door,box,trim,columnMat,floorPts}));
 }else{
 // Fixed shell walls and actual glazed portions, inferred from the letting plan.
 const polyWall=ps=>{let q=arr(ps);for(let i=1;i<q.length;i++)wall(q[i-1],q[i])};
@@ -128,16 +134,17 @@ segment(exterior,terraceA,terraceB,-.19,.24,1.35,mat(0xb6b6b0),false);
 segment(exterior,terraceA.clone().addScaledVector(outward,.7),terraceB.clone().addScaledVector(outward,.7),.12,.32,.13,mat(0xc8c9c4),false);
 let bottomA=P(651.78,641.54),bottomB=P(757.74,641.9);mapWindows=[[edgeA,edgeB],[bottomA,bottomB]];
 segment(exterior,bottomA.clone().add(new THREE.Vector2(0,.55)),bottomB.clone().add(new THREE.Vector2(0,.55)),-.19,.24,1.4,mat(0xb6b6b0),false);
-}else{mapWindows=daylight.map(d=>[new THREE.Vector2(...d.a),new THREE.Vector2(...d.b)]);const {buildBackdrop}=await import('./site.js');buildBackdrop({THREE,group:exterior,centre:new THREE.Vector2((B.minX+B.maxX)/2,(B.minZ+B.maxZ)/2),floorLevelM:site.floorLevelM});$('panoStatus')?.remove()}
+}else{mapWindows=daylight.map(d=>[new THREE.Vector2(...d.a),new THREE.Vector2(...d.b)]);
+ const mid=new THREE.Vector2((B.minX+B.maxX)/2,(B.minZ+B.maxZ)/2),ctx3=site.context;
+ const plain=async()=>{const {buildBackdrop}=await import('./site.js');buildBackdrop({THREE,group:exterior,centre:mid,floorLevelM:site.floorLevelM})};
+ const status=t=>{const el=$('panoStatus');if(el)el.textContent=t};
+ if(ctx3?.image)import('./panorama.js').then(({loadPanorama})=>loadPanorama(exterior,renderer,{url:'data/'+siteId+'/'+ctx3.image,startDeg:ctx3.startDeg,centre:[mid.x,1.65,mid.y],radius:ctx3.radiusM||64}))
+  .then(()=>{boot.log('Exterior panorama ready');status('360° panorama loaded')})
+  .catch(()=>{boot.log('Exterior image unavailable');status('Exterior image unavailable. Reload to try again.');plain()});
+ else await plain()}
 // Overview base makes plan legible.
 floorShape(floorPts,-.12,mat(0xaeb8bc,.9,{side:THREE.DoubleSide}),overviewGroup);
 overviewGroup.visible=false;
-// Fit-out option from the spaceplanner pipeline, registered to the frozen base DXF.
-await boot.step('Loading the fit-out option');
-let design=null,designOn=new URLSearchParams(location.search).get('design')!=='0';
-try{if(designOn&&localStorage.getItem(store('design'))==='off')designOn=false}catch{}
-try{design=await import('./design.js').then(m=>m.loadDesign({boot,url:site?'data/'+siteId+'/option-a.json':undefined}));design.group.visible=designOn;scene.add(design.group)}
-catch(e){boot.log('Fit-out option unavailable: '+e.message);document.getElementById('design').hidden=true}
 
 // Navigation state
 let mode='walk', ceilingOn=true, exteriorOn=true, yaw=0,pitch=0;
@@ -155,10 +162,10 @@ const spots=site?{}:{
  curve:{p:P(538,303),look:P(651,291),name:'The curve',detail:'Along the inside face of the curved glass'},
  atrium:{p:P(649,327),look:P(645,232),pitch:.03,name:'Atrium',detail:'Across the shared gallery towards the rooflight'}
 };
-if(design)for(const v of design.views)spots[v.id]={p:new THREE.Vector2(...v.at),look:new THREE.Vector2(...v.look),pitch:v.pitch,name:v.name,detail:v.detail,design:true}
-if(site&&!Object.keys(spots).length){const r=site.shell.boundary;spots.entry={p:centre2.clone(),look:new THREE.Vector2(...r[0]),name:'Centre',detail:'The middle of the floor'}}
+if(site){for(const v of site.views||[])spots[v.id]={p:new THREE.Vector2(...v.at),look:new THREE.Vector2(...v.look),pitch:v.pitch||0,name:v.name,detail:v.detail}
+ if(!Object.keys(spots).length){const r=site.shell.boundary;spots.entry={p:centre2.clone(),look:new THREE.Vector2(...r[0]),name:'Centre',detail:'The middle of the floor'}}}
 const stops=Object.keys(spots)
-const home=site?(stops.includes('design-entry')?'design-entry':stops[0]):'entry'
+const home=site?stops[0]:'entry'
 let lastSpot='entry'
 const picker=$('bookmarks')
 for(const [i,id] of stops.entries()){
@@ -191,7 +198,7 @@ $('nextSpot').onclick=()=>stepSpot(1)
 $('chooseSpot').onclick=()=>{picker.showModal();const current=picker.querySelector('.active');if(current){current.focus({preventScroll:true});current.scrollIntoView({block:'nearest'})}else picker.scrollTop=0}
 $('closeSpots').onclick=()=>picker.close()
 picker.onclick=e=>{if(e.target===picker){const r=picker.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)picker.close()}}
-function canWalk(x,z){if(!inside(x,z))return false;for(const c of columns)if(Math.hypot(x-c.x,z-c.z)<c.r+.16)return false;if(design&&designOn&&design.blocks(x,z))return false;return true}
+function canWalk(x,z){if(!inside(x,z))return false;for(const c of columns)if(Math.hypot(x-c.x,z-c.z)<c.r+.16)return false;return true}
 function updateCamera(){if(mode==='walk'){camera.position.set(walkPos.x,1.65,walkPos.y);let d=new THREE.Vector3(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch));camera.lookAt(camera.position.clone().add(d));camera.fov=66;}else{const distance=orbitRadius*Math.max(1,1.03/camera.aspect);camera.position.set(target3.x+distance*Math.sin(orbitYaw)*Math.cos(orbitPitch),target3.y+distance*Math.sin(orbitPitch),target3.z+distance*Math.cos(orbitYaw)*Math.cos(orbitPitch));camera.lookAt(target3);camera.fov=50;}camera.updateProjectionMatrix()}
 function announce(t){const el=$('viewName');el.textContent=t;el.classList.add('show');clearTimeout(announce.tm);announce.tm=setTimeout(()=>el.classList.remove('show'),2300)}
 function setMode(m){mode=m;reflectSpot();if(m==='overview')$('viewName').classList.remove('show');$('walk').classList.toggle('selected',m==='walk');$('overview').classList.toggle('selected',m==='overview');$('touchMove').style.display=m==='walk'?'flex':'none';$('hint').innerHTML=m==='walk'?'<span>Drag to look</span><span class="desktop-hint"> · WASD to move</span><span class="mobile-hint"> · Joystick to walk</span>':'<span>Drag to orbit · Pinch to zoom</span>';
@@ -199,9 +206,7 @@ function setMode(m){mode=m;reflectSpot();if(m==='overview')$('viewName').classLi
  $('ceiling').setAttribute('aria-pressed',String(ceilingGroup.visible));$('outside').setAttribute('aria-pressed',String(exterior.visible));updateCamera();drawMap();}
 function setSpot(id){
  const s=spots[id]
- if(!s)return
- if(s.design&&design&&!designOn){designOn=true;design.group.visible=true;$('design').setAttribute('aria-pressed','true')}
- if(!canWalk(s.p.x,s.p.y))return
+ if(!s||!canWalk(s.p.x,s.p.y))return
  if(picker.open)picker.close()
  if(s.outside)exteriorOn=true
  walkPos.copy(s.p)
@@ -212,8 +217,6 @@ function setSpot(id){
  announce(s.name)
 }
 $('walk').onclick=()=>setMode('walk');$('overview').onclick=()=>setMode('overview');$('ceiling').onclick=()=>{if(mode==='overview'){ceilingGroup.visible=!ceilingGroup.visible;$('ceiling').setAttribute('aria-pressed',String(ceilingGroup.visible));}else{ceilingOn=!ceilingOn;ceilingGroup.visible=ceilingOn;$('ceiling').setAttribute('aria-pressed',String(ceilingOn));}renderer.shadowMap.needsUpdate=true};
-function setDesign(on){if(!design)return;designOn=on;design.group.visible=on;$('design').setAttribute('aria-pressed',String(on));try{localStorage.setItem(store('design'),on?'on':'off')}catch{};if(on&&mode==='walk'&&!canWalk(walkPos.x,walkPos.y)){setSpot('design-entry');return}renderer.shadowMap.needsUpdate=true;drawMap()}
-$('design').onclick=()=>setDesign(!designOn);if(design)$('design').setAttribute('aria-pressed',String(designOn));
 $('outside').onclick=()=>{if(mode==='overview'){setMode('walk');return}exteriorOn=!exteriorOn;exterior.visible=exteriorOn;$('outside').setAttribute('aria-pressed',String(exteriorOn));renderer.shadowMap.needsUpdate=true};
 $('reset').onclick=()=>{if(mode==='overview'){orbitYaw=-.65;orbitPitch=.95;orbitRadius=homeRadius;updateCamera()}else setSpot(home)};
 document.querySelectorAll('[data-spot]').forEach(b=>b.onclick=()=>setSpot(b.dataset.spot));$('info').onclick=()=>$('about').showModal();$('closeInfo').onclick=$('closeInfo2').onclick=()=>$('about').close();
@@ -228,7 +231,7 @@ function pend(e){pointerPos.delete(e.pointerId);if(pointerPos.size===0){lookPoin
 canvas.addEventListener('wheel',e=>{e.preventDefault();if(mode==='overview'){orbitRadius=THREE.MathUtils.clamp(orbitRadius*(1+e.deltaY*.001),17,Math.max(100,homeRadius*2));updateCamera()}},{passive:false});
 window.addEventListener('keydown',e=>{if(picker.open||$('about').open||e.ctrlKey||e.metaKey||e.altKey)return;if(stops[e.key-1]){setSpot(stops[e.key-1]);return}if(['w','a','s','d','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Shift'].includes(e.key)){keys.add(e.key.toLowerCase());e.preventDefault()}});window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));window.addEventListener('blur',()=>{keys.clear();joystick={x:0,y:0,id:null};stick.style.transform='translate(0,0)'});
 const map=$('map'),ctx=map.getContext('2d');let mp={s:1,x:0,y:0,pad:10};
-function drawMap(){if(!showMini)return;const w=map.clientWidth,h=map.clientHeight;if(!w||!h)return;const dpr=Math.min(devicePixelRatio,2);if(map.width!==Math.round(w*dpr)||map.height!==Math.round(h*dpr)){map.width=Math.round(w*dpr);map.height=Math.round(h*dpr)}ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);let minX=Math.min(...floorPts.map(p=>p.x)),maxX=Math.max(...floorPts.map(p=>p.x)),minZ=Math.min(...floorPts.map(p=>p.y)),maxZ=Math.max(...floorPts.map(p=>p.y));let sc=Math.min((w-15)/(maxX-minX),(h-15)/(maxZ-minZ));mp={s:sc,x:(w-sc*(minX+maxX))/2,y:(h-sc*(minZ+maxZ))/2};const xy=p=>[mp.x+p.x*sc,mp.y+p.y*sc];ctx.beginPath();floorPts.forEach((p,i)=>{let q=xy(p);i?ctx.lineTo(...q):ctx.moveTo(...q)});ctx.closePath();ctx.fillStyle='#e4e9e7';ctx.fill();if(design&&designOn)design.drawPlan(ctx,q=>xy({x:q[0],y:q[1]}),sc);ctx.beginPath();floorPts.forEach((p,i)=>{let q=xy(p);i?ctx.lineTo(...q):ctx.moveTo(...q)});ctx.closePath();ctx.strokeStyle='#6f838c';ctx.lineWidth=1.3;ctx.stroke();ctx.strokeStyle='#31897f';ctx.lineWidth=2.4;mapWindows.forEach(([a,b])=>{ctx.beginPath();ctx.moveTo(...xy(a));ctx.lineTo(...xy(b));ctx.stroke()});ctx.fillStyle='#87979d';for(const c of columns){ctx.beginPath();ctx.arc(mp.x+c.x*sc,mp.y+c.z*sc,Math.max(1.5,c.r*sc),0,Math.PI*2);ctx.fill()}
+function drawMap(){if(!showMini)return;const w=map.clientWidth,h=map.clientHeight;if(!w||!h)return;const dpr=Math.min(devicePixelRatio,2);if(map.width!==Math.round(w*dpr)||map.height!==Math.round(h*dpr)){map.width=Math.round(w*dpr);map.height=Math.round(h*dpr)}ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);let minX=Math.min(...floorPts.map(p=>p.x)),maxX=Math.max(...floorPts.map(p=>p.x)),minZ=Math.min(...floorPts.map(p=>p.y)),maxZ=Math.max(...floorPts.map(p=>p.y));let sc=Math.min((w-15)/(maxX-minX),(h-15)/(maxZ-minZ));mp={s:sc,x:(w-sc*(minX+maxX))/2,y:(h-sc*(minZ+maxZ))/2};const xy=p=>[mp.x+p.x*sc,mp.y+p.y*sc];ctx.beginPath();floorPts.forEach((p,i)=>{let q=xy(p);i?ctx.lineTo(...q):ctx.moveTo(...q)});ctx.closePath();ctx.fillStyle='#e4e9e7';ctx.fill();ctx.beginPath();floorPts.forEach((p,i)=>{let q=xy(p);i?ctx.lineTo(...q):ctx.moveTo(...q)});ctx.closePath();ctx.strokeStyle='#6f838c';ctx.lineWidth=1.3;ctx.stroke();ctx.strokeStyle='#31897f';ctx.lineWidth=2.4;mapWindows.forEach(([a,b])=>{ctx.beginPath();ctx.moveTo(...xy(a));ctx.lineTo(...xy(b));ctx.stroke()});ctx.fillStyle='#87979d';for(const c of columns){ctx.beginPath();ctx.arc(mp.x+c.x*sc,mp.y+c.z*sc,Math.max(1.5,c.r*sc),0,Math.PI*2);ctx.fill()}
 for(const id of stops){
  if(mode==='walk'&&id===activeSpot)continue
  ctx.beginPath();ctx.arc(...xy(spots[id].p),w<150?3.1:4.2,0,Math.PI*2)
@@ -246,7 +249,7 @@ let last=performance.now(),lastMap=0;function animate(now){if(boot.failed)return
  let f=-joystick.y+(keys.has('w')||keys.has('arrowup')?1:0)-(keys.has('s')||keys.has('arrowdown')?1:0),s=joystick.x+(keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0);const mag=Math.hypot(f,s);if(mag>.035){freeWalk();const speed=(keys.has('shift')?4.2:2.5)*dt/Math.max(1,mag);const dx=(Math.sin(yaw)*f+Math.cos(yaw)*s)*speed,dz=(-Math.cos(yaw)*f+Math.sin(yaw)*s)*speed;if(canWalk(walkPos.x+dx,walkPos.y))walkPos.x+=dx;if(canWalk(walkPos.x,walkPos.y+dz))walkPos.y+=dz;updateCamera();if(now-lastMap>45){drawMap();lastMap=now}}}
  renderer.render(scene,camera);
 }
-const applyFinish=await finishes({gallery:!site,daylight,bounds:site?{...LG,extent:4*Math.ceil((Math.max(B.maxX-B.minX,B.maxZ-B.minZ)+4)/4)}:null,boot,shell,ceilingGroup,atrium,renderer,deck,soffit,columns,floorPts,curved,P,offwhite,wallMat,trim,columnMat,mullion,glassMat,whiteLight,inside,hemi,sun,fill})
+const applyFinish=await finishes({gallery:!site,profile:site?.finishes||{},daylight,bounds:site?{...LG,extent:4*Math.ceil((Math.max(B.maxX-B.minX,B.maxZ-B.minZ)+4)/4)}:null,boot,shell,ceilingGroup,atrium,renderer,deck,soffit,columns,floorPts,curved,P,offwhite,wallMat,trim,columnMat,mullion,glassMat,whiteLight,inside,hemi,sun,fill})
 function selectFinish(value){
  const real=value==='existing'
  applyFinish(real)

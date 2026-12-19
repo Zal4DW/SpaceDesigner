@@ -156,7 +156,7 @@
   },
   {
    "type": "external-glazing",
-   "run": "North-west window wall",
+   "run": "South-west window wall",
    "a": [
     3.3911,
     -19.1913
@@ -777,5 +777,5 @@
   "The outgoing tenant's partitions and furniture are excluded: Cat A shell assumed",
   "Columns whose footprint does not reach the demise boundary are excluded from the shell"
  ],
- "derivedFrom": "frozen base DXF: A-DEMISE-REF boundary and S-COLUMNS geometry"
+ "derivedFrom": "frozen base DXF: boundary and column layers named in project.json"
 }

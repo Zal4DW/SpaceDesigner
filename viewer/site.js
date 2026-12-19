@@ -34,6 +34,23 @@ export function applySiteText(site) {
     }
     about.insertBefore(dl, before);
   }
+  if (site.photos?.length) {
+    const box = document.createElement('div'); box.className = 'reference';
+    for (const ph of site.photos) {
+      if (!/^[\w.-]+$/.test(ph.file)) continue;
+      const fig = document.createElement('figure'), img = document.createElement('img');
+      img.loading = 'lazy'; img.src = 'data/' + site.id + '/' + ph.file; img.alt = ph.alt || '';
+      const cap = document.createElement('figcaption'); cap.textContent = ph.caption || '';
+      fig.append(img, cap); box.append(fig);
+    }
+    about.insertBefore(box, before);
+  }
+  if (site.context?.note) {
+    const dl = document.createElement('dl'), dt = document.createElement('dt'), dd = document.createElement('dd');
+    dt.textContent = 'View outside'; dd.textContent = site.context.note;
+    const small = document.createElement('small'); small.id = 'panoStatus'; small.textContent = 'Loading the panorama';
+    dd.append(document.createElement('br'), small); dl.append(dt, dd); about.insertBefore(dl, before);
+  }
   for (const link of site.about?.links || []) {
     if (!/^https:\/\//.test(link.href)) continue;
     const a = document.createElement('a');
@@ -61,7 +78,7 @@ function openingsOn(a, b, openings, V) {
 // Build the empty shell from shell.json: floor edges classified as wall,
 // external glazing or internal glazing, openings as doors, columns as drawn.
 // Returns the daylight edges (external glazing with its inward normal).
-export function buildShell({THREE, data, shell, columns, wall, glazing, door, box, trim, columnMat, floorPts}) {
+export function buildShell({THREE, data, sillM = null, shell, columns, wall, glazing, door, box, trim, columnMat, floorPts}) {
   const V = THREE.Vector2;
   const daylight = [];
   const inside = (x, z) => {
@@ -80,7 +97,7 @@ export function buildShell({THREE, data, shell, columns, wall, glazing, door, bo
     const draw = (t0, t1) => {
       if (t1 - t0 < .03) return;
       const p = a.clone().addScaledVector(dir, t0), q = a.clone().addScaledVector(dir, t1);
-      if (e.type === 'external-glazing') glazing(p, q);
+      if (e.type === 'external-glazing') glazing(p, q, {sillM});
       else if (e.type === 'atrium-glazing' || e.type === 'internal-glazing') glazing(p, q, {internal: true});
       else wall(p, q);
     };
@@ -142,4 +159,30 @@ export function buildBackdrop({THREE, group, centre, floorLevelM = 10}) {
   const ground = new THREE.Mesh(new THREE.CircleGeometry(130, 48),
     new THREE.MeshBasicMaterial({color: 0x9aa09a, fog: false}));
   ground.rotation.x = -Math.PI / 2; ground.position.set(centre.x, -floorLevelM, centre.y); group.add(ground);
+}
+
+// One link can hold several sites: data/sites.json lists them, and choosing one
+// reloads the page with #site=<id>. The native select gives the phone its own picker.
+export async function sitePicker(current) {
+  const r = await fetch('data/sites.json', {cache: 'no-cache'});
+  if (!r.ok) return;
+  const sites = (await r.json()).sites || [];
+  if (sites.length < 2) return;
+  const identity = document.querySelector('.identity');
+  const select = document.createElement('select');
+  select.className = 'site-picker'; select.setAttribute('aria-label', 'Choose a site');
+  for (const s of sites) {
+    if (!/^[a-z0-9-]*$/.test(s.id)) continue;
+    const o = document.createElement('option'); o.value = s.id;
+    o.textContent = s.title + (s.place ? ' · ' + s.place : '');
+    o.selected = (s.id === 'tanfield-f3' ? '' : s.id) === current;
+    select.append(o);
+  }
+  select.onchange = () => {
+    try { sessionStorage.setItem('spaceplanner-site', select.value); } catch {}
+    location.hash = 'site=' + select.value; location.reload();
+  };
+  const chevron = document.createElement('span'); chevron.className = 'site-chevron'; chevron.textContent = '▾';
+  chevron.setAttribute('aria-hidden', 'true');
+  identity.classList.add('has-picker'); identity.append(chevron, select);
 }

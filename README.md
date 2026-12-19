@@ -1,35 +1,35 @@
 # SpaceDesigner
 
-An end-to-end interior space planning pipeline, built to follow the Tanfield F3 method (version 1.2, in `projects/tanfield-f3/source/method-1.2.md`). Tanfield F3 is the first worked example. Every site detail lives in the project folder, so a new building is a new folder, not new code.
+An interior space pipeline built to follow the Tanfield F3 method (version 1.2, in `projects/tanfield-f3/source/method-1.2.md`). It takes a building's base drawing and brief and produces the empty shell: a checked, frozen base, a shell model derived from it, an area check against the brief and a mobile walkthrough. Tanfield F3 is the first worked example. Every site detail lives in the project folder, so a new building is a new folder, not new code.
 
-The method's own split is kept: judgement (the brief, the layout intent, which edges are glazing) sits in JSON files a person reviews; repeatable work (unit conversion, polygon operations, CAD writing, checks, viewer data) is deterministic Python.
+The method's own split is kept: judgement (the brief, which edges are glazing, where the openings are) sits in JSON files a person reviews; repeatable work (unit conversion, base checks, shell derivation, plots, viewer data) is deterministic Python.
 
-![Option A plan](projects/tanfield-f3/outputs/OPTION_A_R01/OPTION_A_R01_plan.png)
+Fit-out layouts are out of scope for now. The brief is the empty shell.
+
+![Tanfield F3 shell](projects/tanfield-f3/outputs/shell_plan.png)
 
 ## What it does
 
 | Stage (method section 10) | Module | Output |
 |---|---|---|
-| Brief and area schedule | `brief.py` | schedule totals in sq ft and m² |
+| Brief and area schedule | `brief.py` | `outputs/schedule.json`: schedule totals in sq ft and m², and headroom against the suite |
 | Freeze and check the base | `base.py` | read-only `*_BASE_R01.dxf`, `base/checks.json` with hash, audit, units, boundary and area |
-| Interpretation | `shell.py` | `shell.json`: boundary and columns read from the frozen DXF, edges classified as wall, external glazing or atrium glazing |
-| Fit-out option | `option.py`, `furniture.py` | rooms, partitions, doors and furniture with stable IDs |
-| CAD and object register | `cad.py` | `OPTION_A_R01.dxf` (base layers locked, proposals on `A-ROOM`, `A-PARTITION`, `A-GLAZING`, `A-DOOR`, `I-FURNITURE`, `I-JOINERY`, `A-CLEARANCE`, `A-NOTES`, every entity tagged with its ID as XDATA), `objects.json` with IFC classes, `layers.csv` |
-| Checks | `checks.py` | `checks.json`: containment, overlaps, columns, exit clearance, door swings, capacity, area schedule, route from the entrance, and "hiding proposals restores the base" |
-| Preview and viewer | `plan.py`, `viewer_data.py` | A3 plan PNG and PDF, `viewer/data/*.json` for the walkthrough |
+| Interpretation | `shell.py` | `outputs/shell.json`: boundary and columns read from the frozen DXF, edges classified as wall, external glazing or atrium glazing, openings and exit zones |
+| Shell plan | `plan.py` | `outputs/shell_plan.png` and `.pdf` at 1:200 or smaller |
+| Viewer data | `viewer_data.py` | `viewer/data/shell.json` in viewer coordinates |
 
-The viewer in `viewer/` is the method 1.2 shell explorer with a fit-out layer (`design.js`): a Fit-out toggle, design viewpoints, collision with partitions and furniture, and rooms on the floor plan. WebGL and the Canvas fallback both render it.
+The viewer in `viewer/` is the method 1.2 shell explorer exactly as supplied: the external view panorama, the brochure-based finishes, the floor plan and the walkthrough. The shell coordinates and viewpoints in it were selected by AI from the brochure PDF.
 
-With no site named, the viewer shows Tanfield F3 exactly as method 1.2 built it. Name a site (`?site=<slug>`, or the `spaceplanner-site` meta tag in a bundle) and it builds walls, glazing, doors and columns from that project's `shell.json` instead (`site.js`), with the header, about panel and sky backdrop taken from `site.json`.
+Any other site is built from its own `shell.json` and `site.json` (`viewer/site.js`): walls, glazing, doors and columns from the shell, viewpoints proposed from the shell (`views.py`), and, where the project supplies them, an exterior panorama and a finish profile drawn from the brochure photographs. With no site named, the explorer shows Tanfield F3 exactly as supplied.
 
 ## Projects
 
 | Project | Source | Status |
 |---|---|---|
-| `tanfield-f3` | Tanfield, Edinburgh, third floor: method 1.2 base DXF | Accepted for design exercise, assumed plan match |
-| `nottingham-chapel-quarter` | Chapel Quarter, Nottingham, 5th Floor West (505.97 m², 5,446 sq ft): vector floor plan in the JLL letting brochure | Provisional concept: base extracted and scaled from the brochure, not surveyed |
+| `tanfield-f3` | Tanfield, Edinburgh, Suite F3: method 1.2 base DXF | Accepted for design exercise, assumed plan match |
+| `nottingham-chapel-quarter` | Chapel Quarter, Nottingham, 5th Floor West (505.97 m², 5,446 sq ft): vector floor plan in the JLL letting brochure | Provisional concept: base extracted and scaled from the brochure |
 
-The Nottingham project was built to prove the pipeline is not tied to Tanfield. Its base drawing was extracted from the brochure PDF by `python -m spaceplanner extract`: the scale (337.0 mm per PDF point, about 1:955) comes from the published areas of three coloured demises on the same plan, which agree within 0.5%. The extracted boundary measures 503.9 m² against 505.97 m² published. The brochure itself is not committed, as this repository is public; `project.json` records its URL and SHA-256 so the extraction can be repeated.
+Chapel Quarter proves the pipeline is not tied to Tanfield. Its base was extracted from the brochure by `python -m spaceplanner extract`: the scale (337.0 mm per PDF point, about 1:955) comes from the published areas of three demises on the same plan, which agree within 0.5%. The boundary measures 503.9 m² against 505.97 m² published. The plan was oriented by matching the OpenStreetMap outline of the building (the long window wall faces south-west over Maid Marian Way). Its panorama was generated with Google's Nano Banana 3 from that bearing and the brochure's fifth-floor photograph, as the method generated the Tanfield one; the viewer says so.
 
 ## Run it, step by step
 
@@ -40,43 +40,45 @@ The Nottingham project was built to prove the pipeline is not tied to Tanfield. 
    pip install -e . pytest
    ```
 
-2. Build the Tanfield project. This freezes the base, derives the shell, builds Option A, runs every check and writes the outputs:
+2. Build the Tanfield project. This freezes the base, checks it, derives the shell, runs the area check and writes the outputs:
 
    ```bash
    python -m spaceplanner build projects/tanfield-f3
    ```
 
-   A base check failure stops the run with exit code 2. A failed option check gives exit code 1 and lists what failed.
+   A base check failure stops the run with exit code 2 and writes no shell.
 
-3. Read `projects/tanfield-f3/outputs/OPTION_A_R01/checks.json` and the plan PNG beside it.
+3. Read `projects/tanfield-f3/outputs/shell.json`, `schedule.json` and the shell plan beside them.
 
-4. Walk through the result:
+4. Walk through the shell:
 
    ```bash
    python3 -m http.server 8765 --bind 127.0.0.1 --directory viewer
    ```
 
-   Open http://127.0.0.1:8765/?view=design-entry. Add `?design=0` to start with the empty shell.
+   Then open http://127.0.0.1:8765/.
 
 5. Run the tests: `python -m pytest`.
 
-6. Build the Nottingham project and walk through it the same way at http://127.0.0.1:8765/?site=nottingham-chapel-quarter.
+6. Build Chapel Quarter the same way, and open http://127.0.0.1:8765/?site=nottingham-chapel-quarter.
 
-7. Make a self-contained copy of the viewer for one project, ready to host or share:
+7. Make one self-contained copy of the explorer holding several sites, with a site picker in the header (the first opens by default):
 
    ```bash
-   python -m spaceplanner bundle projects/nottingham-chapel-quarter --out dist/nottingham
+   python -m spaceplanner bundle projects/nottingham-chapel-quarter projects/tanfield-f3 --out dist
    ```
 
 ## Start from a brochure PDF
 
-When a site has only a marketing brochure, and its floor plan is vector linework rather than a picture:
+When the brochure's floor plan is vector linework rather than a picture:
 
 1. Install the optional extractor: `pip install -e .[extract]` (adds PyMuPDF).
-2. Put the PDF in `projects/<name>/source/` and fill the `extraction` block of `project.json`: page, crop box, the fill colour of the demise you want, and at least two coloured demises with their published areas for calibration.
-3. Run `python -m spaceplanner extract projects/<name>`. It writes a 1:1 mm DXF (linework, the demise outline, candidate square columns) and a report of the scale and the residual of each calibration area. Check the residuals before going further.
-4. Review the column candidates against the plan, then list the real ones in `interpretation.json`.
-5. Freeze the base and carry on as for any project. Re-running the extractor writes a new file, so treat it as a new base revision.
+2. Put the PDF in `projects/<name>/source/` and fill the `extraction` block of `project.json`: page, crop box, the fill colour of the demise, and at least two coloured demises with their published areas for calibration.
+3. Run `python -m spaceplanner extract projects/<name>`. It writes a 1:1 mm DXF (linework, demise outline, candidate square columns) and a report of the scale and each calibration residual. Check the residuals.
+4. Review the column candidates against the plan and list the real ones in `interpretation.json`.
+5. Freeze the base and build as for any project. Re-running the extractor writes a new file, so treat it as a new base revision.
+
+For the walkthrough, add a `viewer` block to `project.json`: title, subtitle, place, about text, floor level, and optionally `context` (panorama image, start bearing, provenance note), `finishes` (floor, ceiling and frame profile from the photographs) and `photos` (brochure images shown in the information panel).
 
 ## Start a new project
 
@@ -88,19 +90,12 @@ Copy the shape of `projects/tanfield-f3/` (the tests also build a small syntheti
 | `brief.json` | headcount, work points and required rooms |
 | `areas.csv` | activities with initial and generous sq ft allowances |
 | `interpretation.json` | edge runs (glazing), openings and exits, and columns (or `"detectColumns": true` to take circles on the column layer) |
-| `options/option-*.json` | zones as `rect`, `polygon` or a `band` along a classified edge, each with kits and a placement strategy (`centre`, `wall`, `rows`, `grid`), plus viewpoints, or `"views": "auto"` to have them proposed |
-| `viewer` block in `project.json` | optional: title, subtitle, area label, floor level and about text for the walkthrough |
-
-Band rooms and their wall kits work in the frame of their edge, so a building set at an angle to the drawing needs no special handling. A room marked `"toWall": true` may run up to an irregular existing wall and is clipped to the demise.
 
 The base DXF must be 1:1 in millimetres with one closed boundary polyline. Never stretch it to match an advertised area; issue a new revision instead.
 
 ## Limits
 
-- Concept design only. The route check is a navigation aid on a 150 mm grid, not a fire, building regulations or accessibility assessment.
-- Furniture uses generic sizes with `GEN-` product codes until products are chosen from the fit-out catalogues.
-- No DWG or IFC file is written yet. `objects.json` carries IFC classes and relationships ready for that exchange.
-- The Tanfield shell in the viewer still uses the coordinates the method 1.2 build had an AI select from the PDF, kept so the original walkthrough is unchanged. Other sites are built from `shell.json`.
-- Automatic viewpoints score candidate positions by how far you can see, how much of the room is in frame and whether a window is in view. They are a starting point for a person to adjust, not a final choice.
-- A brochure plan is a marketing drawing. Extracted bases are provisional until checked against a survey; ceiling height (2.7 m) and floor level are assumed.
-- A site other than Tanfield has a plain sky and ground outside the glazing, not a photographic panorama.
+- Concept design only. Nothing here is a fire, building regulations or accessibility assessment.
+- The area check compares the schedule with the suite. It is not a test fit.
+- Extracted bases are provisional until checked against a survey; ceiling height (2.7 m) and floor level are assumed. A generated panorama is an interpretation, registered by approximate bearing.
+- The Tanfield viewer still uses the AI-selected PDF coordinates, in parallel with the DXF. `shell.json` is derived from the base, and the tests check that the two agree within the column recesses the viewer bridges (1.27 m), but the viewer does not yet build the shell from it.

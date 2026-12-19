@@ -2027,5 +2027,5 @@
   "Wall thickness 140 mm, external sill 380 mm, head 170 mm and mullion spacing near 1.48 m are first-pass display values (method 1.2 section 6)",
   "Columns whose footprint does not reach the demise boundary are excluded from the shell"
  ],
- "derivedFrom": "frozen base DXF: A-DEMISE-REF boundary and S-COLUMNS geometry"
+ "derivedFrom": "frozen base DXF: boundary and column layers named in project.json"
 }
