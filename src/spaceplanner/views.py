@@ -55,8 +55,91 @@ def _view(id_: str, name: str, detail: str, at, look) -> dict:
             "at": [round(at[0], 1), round(at[1], 1)], "look": [round(look[0], 1), round(look[1], 1)]}
 
 
+def _walls(design: Design):
+    """Everything that stops a sightline: the demise edges and the partitions."""
+    lines = [LineString(design.shell.boundary.exterior.coords)]
+    lines += [LineString([p.a, p.b]) for p in design.partitions]
+    glazing = [LineString([e["a"], e["b"]]) for e in design.shell.edges
+               if e["type"] == "external-glazing"]
+    return unary_union(lines), unary_union(glazing) if glazing else None
+
+
+def _score(at, yaw, walls, glazing, items, room_poly, fov=60.0, rays=9) -> float:
+    """How good a view is: open depth across the field of view, the room's own
+    furniture in frame at a comfortable distance, and a window in sight. A
+    nearby obstruction straight ahead costs heavily."""
+    depth, sees_glass = 0.0, False
+    for k in range(rays):
+        a = math.radians(yaw - fov / 2 + fov * k / (rays - 1))
+        end = (at[0] + math.cos(a) * 25000, at[1] + math.sin(a) * 25000)
+        ray = LineString([at, end])
+        hit = ray.intersection(walls)
+        d = 25000.0 if hit.is_empty else Point(at).distance(hit)
+        depth += min(d, 14000) / 1000
+        if glazing is not None and not sees_glass:
+            g = ray.intersection(glazing)
+            if not g.is_empty and Point(at).distance(g) <= d + 50:
+                sees_glass = True
+    depth /= rays
+    in_frame, close = 0, 0.0
+    for c in items:
+        dx, dy = c[0] - at[0], c[1] - at[1]
+        dist = math.hypot(dx, dy)
+        off = (math.degrees(math.atan2(dy, dx)) - yaw + 180) % 360 - 180
+        if abs(off) <= fov / 2:
+            if 1300 <= dist <= 12000:
+                in_frame += 1
+            elif dist < 1100 and abs(off) < 20:
+                close += 1
+    return depth + 2.5 * min(in_frame, 12) / 12 + (1.0 if sees_glass else 0.0) - 3.0 * close
+
+
+def _best_view(design, blocked, walls, glazing, room, prefer=None):
+    """Search standing points near the room's edges and headings every 15 degrees."""
+    poly = room.polygon
+    floor = design.shell.boundary.buffer(-400)
+    region = floor.intersection(poly.buffer(-450))
+    if region.is_empty:
+        return None
+    items = [f.centre for f in design.furniture if f.room_id == room.id]
+    if not items:
+        c = poly.centroid
+        items = [(c.x, c.y)]
+    minx, miny, maxx, maxy = poly.bounds
+    clear = blocked.buffer(350)
+    best = None
+    step = 500.0
+    x = minx
+    while x <= maxx:
+        y = miny
+        while y <= maxy:
+            p = Point(x, y)
+            # Stand near the edge of the zone, looking in, as a person would.
+            if region.contains(p) and not clear.contains(p) and \
+                    poly.exterior.distance(p) <= 2200:
+                heart = poly.representative_point()
+                to_heart = math.degrees(math.atan2(heart.y - y, heart.x - x))
+                for yaw in range(0, 360, 15):
+                    # Keep the zone itself in the middle of the frame.
+                    if abs((to_heart - yaw + 180) % 360 - 180) > 25:
+                        continue
+                    score = _score((x, y), yaw, walls, glazing, items, poly)
+                    if prefer is not None:
+                        score -= Point(prefer).distance(p) / 20000
+                    if best is None or score > best[0]:
+                        best = (score, (x, y), yaw)
+            y += step
+        x += step
+    if best is None:
+        return None
+    _, at, yaw = best
+    look = (at[0] + math.cos(math.radians(yaw)) * 4000, at[1] + math.sin(math.radians(yaw)) * 4000)
+    return at, look
+
+
 def propose_views(design: Design, limit: int = 7) -> list[dict]:
     blocked = _blocked(design)
+    walls, glazing = _walls(design)
     shell = design.shell
     views: list[dict] = []
     entrance = next((o for o in shell.openings if o.type == "entrance"), None)
@@ -64,7 +147,6 @@ def propose_views(design: Design, limit: int = 7) -> list[dict]:
                          and r.function in OPEN_ORDER],
                         key=lambda r: (OPEN_ORDER.index(r.function), -r.polygon.area))
     centre = shell.boundary.representative_point()
-    focus = open_rooms[0].polygon.representative_point() if open_rooms else centre
 
     if entrance:
         mid = ((entrance.a[0] + entrance.b[0]) / 2, (entrance.a[1] + entrance.b[1]) / 2)
@@ -74,48 +156,36 @@ def propose_views(design: Design, limit: int = 7) -> list[dict]:
             p = Point(probe)
             if shell.boundary.contains(p) and shell.boundary.exterior.distance(p) >= 900 \
                     and not blocked.contains(p):
+                every = [f.centre for f in design.furniture] or [(centre.x, centre.y)]
+                yaw = max(range(0, 360, 15), key=lambda a: _score(
+                    probe, a, walls, glazing, every, shell.boundary))
+                look = (probe[0] + math.cos(math.radians(yaw)) * 4000,
+                        probe[1] + math.sin(math.radians(yaw)) * 4000)
                 views.append(_view("design-entry", "Arrival",
                                    f"From the {entrance.name.lower()} into the suite",
-                                   probe, (focus.x, focus.y)))
+                                   probe, look))
                 break
 
-    start = Point(views[0]["at"]) if views else centre
+    labels = {"work": ("Along the desks", "The desk banks by the windows"),
+              "kitchen": ("Kitchen", "Kitchen and dining"),
+              "collaboration": ("Collaboration", "The collaboration space"),
+              "reception": ("Reception", "Reception, where visitors arrive")}
     for room in open_rooms:
-        frame = room.frame
-        local = [frame.to_local(x, y) for x, y in room.polygon.exterior.coords]
-        umin, umax = min(p[0] for p in local), max(p[0] for p in local)
-        vmin, vmax = min(p[1] for p in local), max(p[1] for p in local)
-        vm = (vmin + vmax) / 2
-        ends = [frame.to_world(umin + 0.08 * (umax - umin), vm),
-                frame.to_world(umax - 0.08 * (umax - umin), vm)]
-        # Stand at the end nearer the arrival point and look along the zone.
-        ends.sort(key=lambda p: start.distance(Point(p)))
-        at = _free_near(design, blocked, ends[0], within=room.polygon)
-        if at is None:
-            continue
-        label, detail = {
-            "work": ("Along the desks", "Down the length of the desk banks"),
-            "kitchen": ("Kitchen", "Kitchen and dining, end to end"),
-            "collaboration": ("Collaboration", "Across the collaboration space"),
-            "reception": ("Reception", "Reception, from the arrival side"),
-        }[room.function]
-        views.append(_view(f"design-{room.ref}", label, detail, at, ends[1]))
+        found = _best_view(design, blocked, walls, glazing, room)
+        if found:
+            label, detail = labels[room.function]
+            views.append(_view(f"design-{room.ref}", label, detail, *found))
 
     enclosed = sorted([r for r in design.rooms if r.enclosure == "enclosed"
                        and r.function in ENCLOSED_ORDER],
                       key=lambda r: (ENCLOSED_ORDER.index(r.function), r.id))
     for room in enclosed:
         door = next((d for d in design.doors if d.room_id == room.id), None)
-        if door is None:
-            continue
-        mid = ((door.a[0] + door.b[0]) / 2, (door.a[1] + door.b[1]) / 2)
-        target = (mid[0] + door.inward[0] * 900, mid[1] + door.inward[1] * 900)
-        at = _free_near(design, blocked, target, within=room.polygon)
-        if at is None:
-            continue
-        look = room.polygon.centroid
-        far = max(room.polygon.exterior.coords, key=lambda p: math.dist(p, at))
-        look_at = ((look.x + far[0]) / 2, (look.y + far[1]) / 2)
-        views.append(_view(f"design-{room.ref}", room.name, "Standing just inside the door",
-                           at, look_at))
+        prefer = None
+        if door:
+            prefer = ((door.a[0] + door.b[0]) / 2, (door.a[1] + door.b[1]) / 2)
+        found = _best_view(design, blocked, walls, glazing, room, prefer)
+        if found:
+            views.append(_view(f"design-{room.ref}", room.name, "From the corner of the room",
+                               *found))
     return views[:limit]

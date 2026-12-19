@@ -2311,92 +2311,92 @@
     15.4094
    ],
    "look": [
-    -2.1066,
-    -2.3824
+    -6.2058,
+    11.4094
    ],
    "pitch": 0
   },
   {
    "id": "design-work",
    "name": "Along the desks",
-   "detail": "Down the length of the desk banks",
+   "detail": "The desk banks by the windows",
    "at": [
-    -6.3937,
-    4.89
+    1.5162,
+    -3.795
    ],
    "look": [
-    2.1805,
-    -9.6549
+    -1.3122,
+    -0.9666
    ],
    "pitch": 0
   },
   {
    "id": "design-kitchen",
    "name": "Kitchen",
-   "detail": "Kitchen and dining, end to end",
+   "detail": "Kitchen and dining",
    "at": [
-    -11.0413,
-    12.474
+    -10.648,
+    12.2689
    ],
    "look": [
-    -7.5434,
-    6.8403
+    -7.8196,
+    9.4405
    ],
    "pitch": 0
   },
   {
    "id": "design-collab",
    "name": "Collaboration",
-   "detail": "Across the collaboration space",
+   "detail": "The collaboration space",
    "at": [
-    2.8898,
-    -11.7441
+    4.3959,
+    -17.169
    ],
    "look": [
-    5.8331,
-    -16.7372
+    3.3606,
+    -13.3053
    ],
    "pitch": 0
   },
   {
    "id": "design-reception",
    "name": "Reception",
-   "detail": "Reception, from the arrival side",
+   "detail": "Reception, where visitors arrive",
    "at": [
-    -4.6295,
-    16.8138
+    -3.2657,
+    17.3159
    ],
    "look": [
-    -2.326,
-    12.9062
+    -4.3009,
+    13.4522
    ],
    "pitch": 0
   },
   {
    "id": "design-board",
    "name": "Boardroom",
-   "detail": "Standing just inside the door",
+   "detail": "From the corner of the room",
    "at": [
-    3.049,
-    1.1791
+    1.801,
+    3.0388
    ],
    "look": [
-    5.1232,
-    4.085
+    5.6647,
+    2.0035
    ],
    "pitch": 0
   },
   {
    "id": "design-meet1",
    "name": "Client room 1",
-   "detail": "Standing just inside the door",
+   "detail": "From the corner of the room",
    "at": [
-    5.4866,
-    -2.9559
+    4.7464,
+    -1.9577
    ],
    "look": [
-    8.7795,
-    -2.1175
+    8.7464,
+    -1.9577
    ],
    "pitch": 0
   }

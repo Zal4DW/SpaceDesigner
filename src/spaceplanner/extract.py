@@ -129,6 +129,10 @@ def _segments(drawings: list[dict], stroke: list[float]) -> list[tuple]:
                 r = item[1]
                 c = [(r.x0, r.y0), (r.x1, r.y0), (r.x1, r.y1), (r.x0, r.y1)]
                 out += list(zip(c, c[1:] + c[:1]))
+            elif item[0] == "qu":
+                q = item[1]
+                c = [(p.x, p.y) for p in (q.ul, q.ur, q.lr, q.ll)]
+                out += list(zip(c, c[1:] + c[:1]))
     return out
 
 
@@ -141,15 +145,15 @@ def square_candidates(segments: list[tuple], scale: float, side_mm: tuple[float,
     recorded in interpretation.json.
     """
     lo, hi = side_mm[0] / scale, side_mm[1] / scale
-    key = lambda p: (round(p[0], 1), round(p[1], 1))  # noqa: E731
+    key = lambda p: (round(p[0], 1), round(p[1], 1))
     adj: dict = collections.defaultdict(set)
     for a, b in segments:
         if lo * 0.7 <= math.dist(a, b) <= hi * 1.1 and zone.contains(Point(a)):
             adj[key(a)].add(key(b))
             adj[key(b)].add(key(a))
     found, out = set(), []
-    for a in adj:
-        for b, c in itertools.combinations(adj[a], 2):
+    for a, near in list(adj.items()):
+        for b, c in itertools.combinations(near, 2):
             for d in adj[b] & adj[c]:
                 quad = frozenset([a, b, c, d])
                 if d == a or quad in found:

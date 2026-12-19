@@ -1,6 +1,6 @@
 import * as T from './three.module.js';
 // Shared world-space finish maps. 40 m square in plan, with daylight and contact shading.
-export async function finishes({boot,shell,ceilingGroup,atrium,renderer,deck,soffit,columns,floorPts,curved,P,offwhite,wallMat,trim,columnMat,mullion,glassMat,whiteLight,inside,hemi,sun,fill}){
+export async function finishes({gallery:withGallery=true,daylight=[],bounds=null,boot,shell,ceilingGroup,atrium,renderer,deck,soffit,columns,floorPts,curved,P,offwhite,wallMat,trim,columnMat,mullion,glassMat,whiteLight,inside,hemi,sun,fill}){
  const room=new T.Group(), overhead=new T.Group(), gallery=new T.Group()
  const plainRoof=ceilingGroup.children.slice(),plainHall=atrium.children.slice()
  shell.add(room);ceilingGroup.add(overhead);atrium.add(gallery)
@@ -23,7 +23,9 @@ export async function finishes({boot,shell,ceilingGroup,atrium,renderer,deck,sof
    matrices.forEach((m,i)=>mesh.setMatrixAt(i,m));group.add(mesh)
  }}
  const lightPositions=[]
- for(let x=-16;x<19;x+=3.6)for(let z=-13;z<14;z+=3.6){
+ // Tanfield keeps its original 40 m map and light grid; other sites size both to the floor.
+ const L=bounds||{x0:-16,x1:19,z0:-13,z1:14,extent:40},E=L.extent,half=E/2
+ for(let x=L.x0;x<L.x1;x+=3.6)for(let z=L.z0;z<L.z1;z+=3.6){
   if(!inside(x-.85,z-.2)||!inside(x+.85,z+.2)||!inside(x-.85,z+.2)||!inside(x+.85,z-.2)||columns.some(c=>Math.abs(x-c.x)<1.35&&Math.abs(z-c.z)<.86))continue
   lightPositions.push([x,z])
   instance(overhead,silver,x,2.54,z,1.46,.046,.205)
@@ -31,11 +33,12 @@ export async function finishes({boot,shell,ceilingGroup,atrium,renderer,deck,sof
   for(const sign of [-1,1])instance(overhead,shadow,x+sign*.54,2.62,z,.007,.16,.007)
  }
  function makeMap(top){
-  const c=document.createElement('canvas'),n=c.width=c.height=2048,ctx=c.getContext('2d',{willReadFrequently:true}),scale=n/40
+  const c=document.createElement('canvas'),n=c.width=c.height=2048,ctx=c.getContext('2d',{willReadFrequently:true}),scale=n/E
   ctx.setTransform(scale,0,0,scale,n/2,n/2)
   if(!top){
-   ctx.fillStyle='#b1afac';ctx.fillRect(-20,-20,40,40)
-   for(let i=-40;i<40;i++)for(let j=-40;j<40;j++){
+   ctx.fillStyle='#b1afac';ctx.fillRect(-half,-half,E,E)
+   const nt=Math.ceil(half/.5)
+   for(let i=-nt;i<nt;i++)for(let j=-nt;j<nt;j++){
     let x=i*.5,z=j*.5,base=163+rand()*25
     ctx.fillStyle='rgb('+base+','+(base-1)+','+(base-2)+')';ctx.fillRect(x,z,.504,.504)
     for(let k=0;k<12;k++){
@@ -47,6 +50,7 @@ export async function finishes({boot,shell,ceilingGroup,atrium,renderer,deck,sof
    const data=ctx.getImageData(0,0,n,n),pix=data.data
    for(let i=0;i<pix.length;i+=4){let delta=30*(rand()+rand()-1);for(let j=0;j<3;j++)pix[i+j]+=delta}
    ctx.putImageData(data,0,0)
+   if(withGallery){
    const a=P(240,313)
    const light=ctx.createLinearGradient(a.x,a.y,a.x+7,a.y-7)
    light.addColorStop(0,'#ecf8ff96');light.addColorStop(.5,'#edf8ff28');light.addColorStop(1,'#edf8ff00')
@@ -54,9 +58,18 @@ export async function finishes({boot,shell,ceilingGroup,atrium,renderer,deck,sof
    const south=ctx.createLinearGradient(0,14.2,0,8)
    south.addColorStop(0,'#f5fbff77');south.addColorStop(1,'#f5fbff00')
    ctx.fillStyle=south;ctx.fillRect(10,8,10,7)
+   }
+   // Daylight falls off over about 7 m inward from each external window wall.
+   for(const {a,b,inward:[nx,nz]} of daylight){
+    const mx=(a[0]+b[0])/2,mz=(a[1]+b[1])/2
+    const g=ctx.createLinearGradient(mx,mz,mx+nx*7,mz+nz*7)
+    g.addColorStop(0,'#ecf8ff96');g.addColorStop(.5,'#edf8ff28');g.addColorStop(1,'#edf8ff00')
+    ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.lineTo(b[0]+nx*7,b[1]+nz*7);ctx.lineTo(a[0]+nx*7,a[1]+nz*7);ctx.closePath();ctx.fill()
+   }
   }else{
-   ctx.fillStyle='#e4e3e2';ctx.fillRect(-20,-20,40,40)
-   for(let i=-17;i<17;i++)for(let j=-17;j<17;j++){
+   ctx.fillStyle='#e4e3e2';ctx.fillRect(-half,-half,E,E)
+   const nc=Math.ceil(half/1.2)
+   for(let i=-nc;i<nc;i++)for(let j=-nc;j<nc;j++){
     const x=i*1.2,z=j*1.2
     const g=ctx.createLinearGradient(x,z,x+.95,z+.66);g.addColorStop(0,'#c0c1c2');g.addColorStop(1,'#e3e3e2')
     ctx.fillStyle=g;ctx.fillRect(x+.035,z+.035,1.13,1.13)
@@ -81,7 +94,7 @@ export async function finishes({boot,shell,ceilingGroup,atrium,renderer,deck,sof
    const g=ctx.createRadialGradient(x,z,r,x,z,r+1.1);g.addColorStop(0,'#18273888');g.addColorStop(.19,'#18273836');g.addColorStop(.52,'#1827380e');g.addColorStop(1,'#18273800')
    ctx.fillStyle=g;ctx.fillRect(x-2,z-2,4,4)
   }
-  const tex=new T.CanvasTexture(c);tex.repeat.set(.025,.025);tex.offset.set(.5,.5);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=Math.min(renderer.capabilities.getMaxAnisotropy(),8)
+  const tex=new T.CanvasTexture(c);tex.repeat.set(1/E,1/E);tex.offset.set(.5,.5);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=Math.min(renderer.capabilities.getMaxAnisotropy(),8)
   const material=new T.MeshBasicMaterial({map:tex,side:T.DoubleSide,toneMapped:false})
   material.userData.surface=top?2.7:0
   return material
@@ -104,6 +117,7 @@ export async function finishes({boot,shell,ceilingGroup,atrium,renderer,deck,sof
     strip(room,a,b,1.14,.049,.058,opal)
    }
  }
+if(withGallery){
  // The gallery follows the centre and radius of the plan's circular lightwell.
  const origin=P(667,151), r=9.79
  const at=(t,D)=>new T.Vector2(origin.x+D*Math.sin(t),origin.y+D*Math.cos(t))
@@ -140,6 +154,7 @@ export async function finishes({boot,shell,ceilingGroup,atrium,renderer,deck,sof
   let a=rand()*6.28,x=origin.x-.42+Math.cos(a)*rand()*1.6,z=origin.y+.52+Math.sin(a)*rand()*1.38,h=.45+rand()*1.66
   instance(gallery,bark,(origin.x-.55+x)/2,(h-1.5)/2,(origin.y+.5+z)/2,.055,Math.hypot(x-origin.x+.55,h+1.5,z-origin.y-.5),.055,-Math.atan2(z-origin.y-.5,x-origin.x+.55),unit,-Math.atan2(Math.hypot(x-origin.x+.55,z-origin.y-.5),h+1.5))
   for(let j=0;j<24;j++)instance(gallery,foliage[j%5],x+rand()*1.12-.56,h+rand()*.82-.41,z+rand()*1.08-.54,.13+rand()*.13,.045+rand()*.08,.12+rand()*.15,rand()*6,leaf,rand()-.5)
+ }
  }
  flush()
  const palette=new Map([[offwhite,white],[wallMat,solid(0xf5f4f2)],[columnMat,solid(0xf9f8f7)],[mullion,dark],[trim,timber],[glassMat,solid(0xc5e2f4,.24,{transparent:true,opacity:.074,depthWrite:false})]])

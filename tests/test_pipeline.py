@@ -93,7 +93,7 @@ def test_tanfield_shell_matches_the_base_and_viewer(tanfield_build):
     assert boundary.area == pytest.approx(656.19, abs=0.01)
     # The method 1.2 viewer footprint is a simplified rendering face of 660.30 m2.
     app = (TANFIELD.parents[1] / "viewer" / "app.js").read_text()
-    pts = re.search(r"const floorPts=arr\(\[(.*?)\]\);", app).group(1)
+    pts = re.search(r"const floorPts=.*?arr\(\[(.*?)\]\);", app).group(1)
     s = 200 * 25.4 / 72 / 1000
     viewer = Polygon([((float(x) - 500) * s, (float(y) - 440) * s)
                       for x, y in re.findall(r"\[([\d.]+),([\d.]+)\]", pts)])

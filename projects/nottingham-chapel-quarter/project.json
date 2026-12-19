@@ -141,5 +141,38 @@
  "presentation": {
   "title": "CHAPEL QUARTER  /  5TH FLOOR WEST",
   "sourceNote": "Base: JLL letting brochure plan, scaled from published areas, no survey."
+ },
+ "viewer": {
+  "title": "Chapel Quarter",
+  "subtitle": "5th Floor West \u00b7 Nottingham",
+  "mark": "C",
+  "startupTitle": "CHAPEL QUARTER   /   5TH FLOOR WEST",
+  "description": "A scaled concept 3D model of Chapel Quarter, 5th Floor West, Nottingham, with a test fit-out.",
+  "areaLabel": "5,446 sq ft",
+  "about": {
+   "heading": "Concept shell and test fit",
+   "paragraphs": [
+    "Chapel Quarter, 5th Floor West, Nottingham NG1 6HQ: 5,446 sq ft (505.97 m\u00b2) NIA as marketed. The model is built from the floor plan in the JLL letting brochure, scaled from the published areas of three demises on the same sheet, which agree within half a per cent. The drawn desks (1.8 m) and the 6.0 m column grid support the scale. There was no survey; ceiling height (2.7 m) is assumed.",
+    "The shell, columns, window walls and doors are generated from the frozen base drawing (R01) by the same pipeline as the Tanfield model. No coordinates were placed by hand, and the viewpoints were chosen automatically from the layout.",
+    "Fit-out Option A is a provisional concept test of the Tanfield brief on this floor: twenty desks, a 12-person boardroom, two 8-person client rooms, a quiet zone, collaboration, kitchen and dining, and reception. It passes the automated layout checks, which are not a building regulations, fire or accessibility assessment. Furniture uses generic sizes. Switch it off with the Fit-out button to see the empty shell."
+   ],
+   "facts": [
+    [
+     "Controls",
+     "Use the previous and next buttons to tour the viewpoints. Drag to look around. Walk with the joystick or WASD. Tap the plan to move. Switch to Overview for an orbitable model."
+    ],
+    [
+     "Not modelled",
+     "The real view outside (the windows show a neutral sky and street level about 17.5 m below, assumed for a 5th floor), finishes beyond a neutral office palette, and the outgoing tenant's layout, which is assumed stripped out."
+    ]
+   ],
+   "links": [
+    {
+     "text": "Chapel Quarter letting brochure (JLL)",
+     "href": "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/6c3287ee2926506b829137364db3f6ae-Final%20Brochure%20%20Chapel%20Quarter%20Brochure%20V4.pdf"
+    }
+   ]
+  },
+  "floorLevelM": 17.5
  }
 }

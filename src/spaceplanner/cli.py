@@ -11,7 +11,9 @@ the run, because nothing should be designed on an unchecked base.
 from __future__ import annotations
 
 import argparse
+import html
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -156,7 +158,24 @@ def build(project_dir: Path, *, plan: bool = True) -> int:
                             viewer_dir / f"option-{spec['option'].lower()}.json")
     if viewer_dir:
         _write_json(viewer_dir / "shell.json", shell_data)
+        if "viewer" in project:
+            _write_json(viewer_dir / "site.json", site_json(project, base_checks))
     return status
+
+
+def site_json(project: dict, base_checks: dict) -> dict:
+    """Page wording for a generic site in the viewer, from the project record."""
+    v = project["viewer"]
+    area = base_checks["boundary"]
+    return {
+        "title": v["title"], "subtitle": v.get("subtitle", ""), "mark": v.get("mark", ""),
+        "startupTitle": v.get("startupTitle", v["title"].upper()),
+        "description": v.get("description", ""),
+        "areaLabel": v.get("areaLabel", f"{area['areaSqFt']:,} sq ft"),
+        "about": v.get("about", {}),
+        "floorLevelM": v.get("floorLevelM", 10),
+        "baseRevision": base_checks.get("revision"), "baseSha256": base_checks["sha256"],
+    }
 
 
 def extract_command(project_dir: Path) -> int:
@@ -184,15 +203,58 @@ def extract_command(project_dir: Path) -> int:
     return 0
 
 
+VIEWER_FILES = ["index.html", "style.css", "startup.js", "app.js", "design.js", "finishes.js",
+                "site.js", "software-renderer.js", "panorama.js", "three.module.js",
+                "THREE-LICENSE.txt"]
+
+
+def bundle_command(project_dir: Path, out: Path) -> int:
+    """Copy the viewer with one site's data into a folder that can be hosted
+    as it is, with that site chosen in index.html (no query string needed)."""
+    project = json.loads((project_dir / "project.json").read_text(encoding="utf-8"))
+    data = (project_dir / project["viewerData"]).resolve()
+    slug = data.name
+    viewer = Path(__file__).resolve().parents[2] / "viewer"
+    for name in ["shell.json", "option-a.json", "site.json"]:
+        if not (data / name).exists():
+            print(f"{data / name} is missing: run build first", file=sys.stderr)
+            return 2
+    if out.exists():
+        shutil.rmtree(out)
+    (out / "data" / slug).mkdir(parents=True)
+    for name in VIEWER_FILES:
+        shutil.copyfile(viewer / name, out / name)
+    for f in data.glob("*.json"):
+        shutil.copyfile(f, out / "data" / slug / f.name)
+    site = json.loads((data / "site.json").read_text(encoding="utf-8"))
+    index = (out / "index.html").read_text(encoding="utf-8")
+    index = index.replace('<meta name="spaceplanner-site" content="">',
+                          f'<meta name="spaceplanner-site" content="{slug}">', 1)
+    title = f"{site['title']} | Space Designer"
+    index = re.sub(r"<title>.*?</title>",
+                   f"<title>{html.escape(title)}</title><meta name=\"claude:search\" content=\""
+                   f"{html.escape(site.get('description', ''))} A walkable 3D office model "
+                   "with a fit-out layer, viewpoints, a floor plan and an overview mode.\">",
+                   index, count=1)
+    (out / "index.html").write_text(index, encoding="utf-8")
+    print(f"Bundled {slug} into {out}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="spaceplanner", description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest="command", required=True)
     b = sub.add_parser("build", help="run every stage for a project folder")
     b.add_argument("project", type=Path)
     b.add_argument("--no-plan", action="store_true", help="skip the A3 plan preview")
+    p = sub.add_parser("bundle", help="copy the viewer and one site's data for hosting")
+    p.add_argument("project", type=Path)
+    p.add_argument("--out", type=Path, required=True)
     e = sub.add_parser("extract", help="recover the base DXF from the project's vector PDF plan")
     e.add_argument("project", type=Path)
     args = parser.parse_args(argv)
+    if args.command == "bundle":
+        return bundle_command(args.project, args.out)
     if args.command == "extract":
         return extract_command(args.project)
     try:
