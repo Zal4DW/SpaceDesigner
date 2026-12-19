@@ -1,6 +1,6 @@
 """Derive the empty shell from the frozen base drawing (method section 6).
 
-The method 1.2 viewer used coordinates picked from the PDF in parallel with
+The method 1.2 viewer used coordinates an AI selected from the PDF, in parallel with
 the DXF. Here the boundary and columns are read from the checked base, and
 the interpretation file only classifies them, so the shell cannot drift from
 the base geometry.

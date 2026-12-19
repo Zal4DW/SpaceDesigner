@@ -68,4 +68,4 @@ The base DXF must be 1:1 in millimetres with one closed boundary polyline. Never
 - Concept design only. The route check is a navigation aid on a 150 mm grid, not a fire, building regulations or accessibility assessment.
 - Furniture uses generic sizes with `GEN-` product codes until products are chosen from the fit-out catalogues.
 - No DWG or IFC file is written yet. `objects.json` carries IFC classes and relationships ready for that exchange.
-- The Tanfield shell in the viewer is still the method 1.2 hand-placed model. `shell.json` is now derived from the base, and the tests check that the two agree within the recesses the viewer bridges (1.27 m), but the viewer does not yet build the shell from it.
+- The Tanfield shell in the viewer still uses the coordinates the method 1.2 build had an AI select from the PDF, in parallel with the DXF. `shell.json` is now derived from the base, and the tests check that the two agree within the recesses the viewer bridges (1.27 m), but the viewer does not yet build the shell from it. Viewpoints for a new site are written in the option spec; proposing them automatically per room is a next step.
