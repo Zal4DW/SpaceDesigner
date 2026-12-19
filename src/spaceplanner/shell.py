@@ -12,7 +12,7 @@ import math
 from dataclasses import dataclass, field
 
 from ezdxf.document import Drawing
-from shapely.geometry import LineString, MultiPoint, Point, Polygon
+from shapely.geometry import LineString, MultiPoint, MultiPolygon, Point, Polygon
 
 from .base import boundary_polygon
 
@@ -87,7 +87,7 @@ class Shell:
         probe = Point(mid[0] + nx * 50, mid[1] + ny * 50)
         return (nx, ny) if self.boundary.contains(probe) else (-nx, -ny)
 
-    def exit_zones(self) -> list[tuple[Opening, Polygon]]:
+    def exit_zones(self) -> list[tuple[Opening, Polygon | MultiPolygon]]:
         """Rectangles in front of each opening that must stay clear."""
         zones = []
         for opening in self.openings:
@@ -256,21 +256,28 @@ def derive_shell(doc: Drawing, interpretation: dict, *, boundary_layer: str,
     match_mm = interpretation.get("doorMatchMm", 1500)
     pair_tolerance = interpretation.get("doorPairToleranceMm", 300)
     ring = boundary.exterior
-    openings = []
-    for spec in interpretation.get("openings", []):
+    specs = interpretation.get("openings", [])
+    # Openings given by points are matched first, then those placed from labels,
+    # and each swing belongs to one opening only.
+    order = sorted(range(len(specs)), key=lambda k: "points" not in specs[k])
+    taken: set[tuple[float, float]] = set()
+    by_index: dict[int, Opening] = {}
+    for k in order:
+        spec = specs[k]
         if "points" in spec:
             a, b = (tuple(p) for p in spec["points"])
         else:
             a, b = _snap_opening(boundary, tuple(spec["label"]), spec["widthMm"])
         opening = Opening(spec["id"], spec["type"], spec["name"], a, b, spec["evidence"])
         chord = LineString([a, b])
-        near = [sw for sw in swings if chord.distance(Point(sw.hinge)) <= match_mm]
+        free = [sw for sw in swings if sw.hinge not in taken]
+        near = [sw for sw in free if chord.distance(Point(sw.hinge)) <= match_mm]
         if near:
             swing = min(near, key=lambda sw: chord.distance(Point(sw.hinge)))
             opening.swings = [swing]
             # A pair of leaves: a second swing hinged at the far side of the opening,
             # about the two leaf widths away.
-            partners = [sw for sw in swings if sw is not swing
+            partners = [sw for sw in free if sw is not swing
                         and abs(math.dist(sw.hinge, swing.hinge)
                                 - (sw.radius_mm + swing.radius_mm)) <= pair_tolerance
                         and chord.distance(Point(sw.hinge)) <= match_mm]
@@ -291,7 +298,9 @@ def derive_shell(doc: Drawing, interpretation: dict, *, boundary_layer: str,
                 pb = ring.interpolate(ring.project(Point(opening.swings[1].hinge)))
                 opening.a, opening.b = (pa.x, pa.y), (pb.x, pb.y)
                 opening.repositioned = True
-        openings.append(opening)
+            taken.update(sw.hinge for sw in opening.swings)
+        by_index[k] = opening
+    openings = [by_index[k] for k in range(len(specs))]
 
     return Shell(boundary, interpretation.get("heightMm", 2700), edges, columns, openings,
                  interpretation.get("exitClearanceMm", 1500),

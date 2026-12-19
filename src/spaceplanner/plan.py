@@ -62,8 +62,11 @@ def plot_shell(shell: Shell, base: Drawing, out_png: Path, out_pdf: Path | None,
                                              capstyle="butt", zorder=4))
     for opening, zone in shell.exit_zones():
         colour = ENTRANCE_COLOUR if opening.type.startswith("entrance") else EXIT_COLOUR
-        ax.add_patch(PolygonPatch(list(zone.exterior.coords), closed=True, facecolor="none",
-                                  edgecolor=colour, lw=0.5, hatch="////", zorder=3))
+        for piece in getattr(zone, "geoms", [zone]):
+            if piece.geom_type == "Polygon" and not piece.is_empty:
+                ax.add_patch(PolygonPatch(list(piece.exterior.coords), closed=True,
+                                          facecolor="none", edgecolor=colour, lw=0.5,
+                                          hatch="////", zorder=3))
         ax.plot([opening.a[0], opening.b[0]], [opening.a[1], opening.b[1]], color=colour,
                 lw=2.6, solid_capstyle="butt", zorder=5)
         mid = ((opening.a[0] + opening.b[0]) / 2, (opening.a[1] + opening.b[1]) / 2)
