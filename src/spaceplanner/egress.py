@@ -132,13 +132,17 @@ def _walkable_grid(shell: Shell, step: float, min_passage_mm: float = 300.0):
     return xs, ys, shapely.contains_xy(floor, gx, gy)
 
 
-def _dijkstra(walk: np.ndarray, step: float, sources: dict[tuple[int, int], float]) -> np.ndarray:
-    """Shortest walking distance (mm) on a 16-neighbour grid from seeded cells."""
+def _dijkstra(walk: np.ndarray, step: float,
+              sources: dict[tuple[int, int], float]) -> np.ndarray:
+    """Shortest walking distance (mm) on a 16-neighbour grid from seeded cells.
+
+    Seeds may start below zero, which lets a seed carry an allowance.
+    """
     h, w = walk.shape
     dist = np.full(walk.shape, np.inf)
     for (j, i), d0 in sources.items():
         dist[j, i] = min(dist[j, i], d0)
-    heap = [(d, j, i) for (j, i), d in sources.items()]
+    heap = [(dist[j, i], j, i) for (j, i) in sources]
     heapq.heapify(heap)
     moves = _moves(step)
     while heap:
@@ -159,33 +163,41 @@ def _dijkstra(walk: np.ndarray, step: float, sources: dict[tuple[int, int], floa
     return dist
 
 
-def _door_seeds(cells, px, py, opening, step) -> dict[tuple[int, int], float]:
+def _door_seeds(cells, px, py, opening, reach_mm) -> dict[tuple[int, int], float]:
     chord = shapely.LineString([opening.a, opening.b])
     near = shapely.distance(chord, shapely.points(px, py))
     return {(int(j), int(i)): float(d) for (j, i), d in zip(cells, near, strict=True)
-            if d <= step * 1.5}
+            if d <= reach_mm}
 
 
 def travel_analysis(shell: Shell, egress_doors: list, profile: dict, step: float,
                     min_passage_mm: float = 300.0) -> dict:
-    """Walking and direct distances from every point of the empty floor to the exits."""
+    """Walking and direct distances from every point of the empty floor to the exits.
+
+    The floor is first opened by `min_passage_mm`, so only places a route of
+    that width can reach count. A point has alternative directions where two
+    exits within the travel limit lie at least the divergence angle apart; a
+    point reached after walking L metres in one direction needs the angle
+    plus `divergencePerMetreDeg` times L where the profile sets it.
+    """
     xs, ys, walk = _walkable_grid(shell, step, min_passage_mm)
     cells = np.argwhere(walk)
     px, py = xs[cells[:, 1]], ys[cells[:, 0]]
     door_mids = [((o.a[0] + o.b[0]) / 2, (o.a[1] + o.b[1]) / 2) for o in egress_doors]
-    seeds = [_door_seeds(cells, px, py, o, step) for o in egress_doors]
+    reach = max(step * 1.5, min_passage_mm / 2 + step)
+    seeds = [_door_seeds(cells, px, py, o, reach) for o in egress_doors]
     paths = np.vstack([_dijkstra(walk, step, s)[walk] for s in seeds])  # doors x cells, mm
     nearest = paths.min(axis=0)
 
     more_than_one = profile["travelMoreThanOneM"] * 1000
-    angle = math.radians(profile["alternativeAngleDeg"])
     bearings = np.vstack([np.arctan2(my - py, mx - px) for mx, my in door_mids])
-    alternative = np.zeros(len(px), dtype=bool)
+    best_angle = np.zeros(len(px))
     for a in range(len(egress_doors)):
         for b in range(a + 1, len(egress_doors)):
-            diff = np.abs((bearings[a] - bearings[b] + np.pi) % (2 * np.pi) - np.pi)
-            alternative |= (diff >= angle) & (paths[a] <= more_than_one) \
-                & (paths[b] <= more_than_one)
+            diff = np.degrees(np.abs((bearings[a] - bearings[b] + np.pi) % (2 * np.pi) - np.pi))
+            ok = (paths[a] <= more_than_one) & (paths[b] <= more_than_one)
+            best_angle = np.maximum(best_angle, np.where(ok, diff, 0.0))
+    alternative = best_angle >= profile["alternativeAngleDeg"]
 
     # One-direction points: walk to where a second direction opens up, or to an exit.
     leg_seeds = {(int(j), int(i)): 0.0 for (j, i) in cells[alternative]}
@@ -194,7 +206,29 @@ def travel_analysis(shell: Shell, egress_doors: list, profile: dict, step: float
             leg_seeds[key] = min(leg_seeds.get(key, math.inf), d)
     single_leg = np.where(alternative, 0.0, _dijkstra(walk, step, leg_seeds)[walk])
 
-    factor = profile["directDistanceFactor"]
+    # Divergence growing with distance travelled: from a point, walking L metres in
+    # one direction to a point P is acceptable if the angle at P is at least the
+    # base angle plus per_metre x L. So P offers a budget of (angle - base) / per_metre
+    # metres, capped at the one-direction limit, and an exit offers the whole limit.
+    # Seeding each P with minus its budget, a point passes where the result is <= 0.
+    per_metre = profile.get("divergencePerMetreDeg", 0.0)
+    divergence_short = np.zeros(len(px), dtype=bool)
+    if per_metre:
+        one_dir = profile["travelOneDirectionM"] * 1000
+        budget = np.minimum((best_angle - profile["alternativeAngleDeg"]) / per_metre * 1000,
+                            one_dir)
+        div_seeds = {(int(j), int(i)): -float(b)
+                     for (j, i), b in zip(cells[alternative], budget[alternative], strict=True)}
+        for sd in seeds:
+            for key, d in sd.items():
+                div_seeds[key] = min(div_seeds.get(key, math.inf), d - one_dir)
+        divergence_short = _dijkstra(walk, step, div_seeds)[walk] > 0
+
+    # People served by each exit: floor area nearest to it by walking distance.
+    nearest_door = paths.argmin(axis=0)
+    share = np.bincount(nearest_door[np.isfinite(nearest)], minlength=len(egress_doors))
+    share = share / max(1, share.sum())
+
     pts = shapely.points(px, py)
     direct = np.min(np.vstack([shapely.distance(shapely.LineString([o.a, o.b]), pts)
                                for o in egress_doors]), axis=0)
@@ -204,8 +238,7 @@ def travel_analysis(shell: Shell, egress_doors: list, profile: dict, step: float
     if single.any():
         targets = np.vstack([np.c_[px[alternative], py[alternative]], mids])
         tree = shapely.STRtree(shapely.points(targets))
-        _, dists = tree.query_nearest(pts[single],
-                                      return_distance=True, all_matches=False)
+        _, dists = tree.query_nearest(pts[single], return_distance=True, all_matches=False)
         single_direct[single] = dists
 
     def worst(values):
@@ -213,18 +246,79 @@ def travel_analysis(shell: Shell, egress_doors: list, profile: dict, step: float
         k = int(np.argmax(finite))
         return round(float(values[k]) / 1000, 2), [round(float(px[k]), 1), round(float(py[k]), 1)]
 
-    out = {"gridMm": step, "cells": len(px),
+    out = {"gridMm": step, "minPassageMm": min_passage_mm, "cells": len(px),
            "unreachableCells": int(np.isinf(nearest).sum()),
-           "singleDirectionShare": round(float(single.mean()), 3)}
+           "singleDirectionShare": round(float(single.mean()), 3),
+           "divergenceShortCells": int(divergence_short.sum()),
+           "floorShareByExit": {o.id: round(float(v), 3)
+                                for o, v in zip(egress_doors, share, strict=True)}}
     for key, values in (("worstTravel", nearest), ("worstSingleDirection", single_leg),
                         ("worstDirect", direct), ("worstSingleDirectionDirect", single_direct)):
         out[f"{key}M"], out[f"{key}At"] = worst(values)
+    factor = profile.get("directDistanceFactor")
     out["limits"] = {"moreThanOneDirectionM": profile["travelMoreThanOneM"],
                      "oneDirectionM": profile["travelOneDirectionM"],
-                     "directMoreThanOneM": round(profile["travelMoreThanOneM"] * factor, 1),
-                     "directOneDirectionM": round(profile["travelOneDirectionM"] * factor, 1)}
+                     "divergenceDeg": profile["alternativeAngleDeg"],
+                     "divergencePerMetreDeg": per_metre}
+    if factor:
+        out["limits"] |= {"directMoreThanOneM": round(profile["travelMoreThanOneM"] * factor, 1),
+                          "directOneDirectionM": round(profile["travelOneDirectionM"] * factor, 1)}
     out["_grid"] = {"x": px, "y": py, "nearest": nearest, "alternative": alternative}
     return out
+
+
+def door_minimum(served: int, profile: dict) -> int | None:
+    """Minimum clear opening for a door serving this many people, where the profile sets one."""
+    table = profile.get("doorMinByOccupancy")
+    if not table:
+        return None
+    for people, width in table:
+        if served <= people:
+            return width
+    return table[-1][1]
+
+
+def _check_widths(record, warnings, doors, egress, occupancy, needed, profile, rules,
+                  travel) -> None:
+    """Door widths and exit capacity, by the profile's width rule."""
+    shares = (travel or {}).get("floorShareByExit", {})
+    for d in egress:
+        d["servesPeople"] = math.ceil(round(occupancy * shares.get(d["id"], 1.0), 6))
+    narrow = []
+    for d in doors:
+        if d["type"] not in EGRESS_TYPES:
+            if d["type"] in ENTRANCE_TYPES and d["clearWidthMm"] < rules["minClearWidthMm"]:
+                warnings.append(f"{d['id']} is an entrance only, {d['clearWidthMm']} mm clear, "
+                                f"under the {rules['minClearWidthMm']} mm an exit would need")
+            continue
+        minimum = max(rules["minClearWidthMm"],
+                      door_minimum(d.get("servesPeople", occupancy), profile) or 0)
+        d["minimumClearMm"] = minimum
+        if d["clearWidthMm"] < minimum:
+            narrow.append(d)
+    record("clear width", not narrow,
+           ", ".join(f"{d['id']} is {d['clearWidthMm']} mm, needs {d['minimumClearMm']} mm "
+                     f"for {d.get('servesPeople', occupancy)} people" for d in narrow)
+           if narrow else
+           "every door at or above its minimum: " + ", ".join(
+               f"{d['id']} {d['clearWidthMm']}/{d['minimumClearMm']} mm"
+               for d in doors if d["type"] in EGRESS_TYPES))
+
+    # Where alternative exits are needed, one may be blocked by the fire: discount the widest.
+    discount = profile["discountLargestExit"] and needed > 1 and len(egress) > 1
+    ranked = sorted(egress, key=lambda d: d["clearWidthMm"], reverse=True)
+    usable = ranked[1:] if discount else ranked
+    lead = f"{ranked[0]['id']} discounted as blocked, " if discount and ranked else ""
+    if profile.get("widthRule") == "aggregate":
+        need_mm = profile["aggregateMmPerPerson"] * occupancy
+        have_mm = sum(d["clearWidthMm"] for d in usable)
+        record("exit capacity", have_mm >= need_mm,
+               f"{lead}{have_mm:.0f} mm of exit width, {need_mm:.0f} mm needed "
+               f"({profile['aggregateMmPerPerson']} mm per person for {occupancy})")
+    else:
+        total = sum(exit_capacity(d["clearWidthMm"], profile) for d in usable)
+        record("exit capacity", total >= occupancy,
+               f"{lead}{total} people, {occupancy} needed")
 
 
 # The gate ---------------------------------------------------------------------------
@@ -255,13 +349,15 @@ def check_entry_egress(shell: Shell, interpretation: dict, base_doc, *,
         off = max(ring.distance(Point(o.a)), ring.distance(Point(o.b)))
         recess = ring.distance(Point(mid))
         if o.leaf_mm:
-            clear = o.leaf_mm - rules["leafToClearDeductionMm"]
-            width_from = "door swing in the base"
+            clear = o.leaf_mm - rules["leafToClearDeductionMm"] * len(o.swings)
+            width_from = ("door swings in the base, pair of leaves" if len(o.swings) > 1
+                          else "door swing in the base")
         else:
             clear = o.width_mm
             width_from = "assumed" if spec.get("widthAssumed") else "opening points"
         doors.append({"id": o.id, "type": o.type, "name": o.name,
                       "openingMm": round(o.width_mm), "leafMm": o.leaf_mm,
+                      "leaves": [sw.radius_mm for sw in o.swings],
                       "clearWidthMm": round(clear), "widthFrom": width_from,
                       "offBoundaryMm": round(off), "recessMm": round(recess),
                       "midpoint": [round(mid[0], 1), round(mid[1], 1)],
@@ -280,9 +376,9 @@ def check_entry_egress(shell: Shell, interpretation: dict, base_doc, *,
             warnings.append(f"{o.id} role as {o.type} is assumed")
     if any(d["leafMm"] for d in doors):
         notes.append(f"Clear width is the door leaf less {rules['leafToClearDeductionMm']} mm "
-                     "for the stop and the open leaf")
+                     "for the stop and the open leaf, per leaf")
 
-    matched = {o.swing.hinge for o in shell.openings if o.swing}
+    matched = {sw.hinge for o in shell.openings for sw in o.swings}
     for sw in shell.door_swings:
         if sw.hinge not in matched:
             notes.append(f"Door swing at ({sw.hinge[0]:.0f}, {sw.hinge[1]:.0f}), leaf "
@@ -307,22 +403,6 @@ def check_entry_egress(shell: Shell, interpretation: dict, base_doc, *,
            f"{len(egress)} found, {needed} required for {occupancy} people "
            f"({area_m2:.1f} m² at {profile['floorSpaceFactorM2']} m² per person): "
            f"{', '.join(d['id'] for d in egress) or 'none'}")
-
-    narrow = [d for d in doors if d["type"] != "door"
-              and d["clearWidthMm"] < rules["minClearWidthMm"]]
-    record("clear width", not narrow,
-           ", ".join(f"{d['id']} is {d['clearWidthMm']} mm" for d in narrow)
-           + f" (minimum {rules['minClearWidthMm']} mm)" if narrow
-           else f"all at least {rules['minClearWidthMm']} mm clear")
-
-    capacities = sorted(((exit_capacity(d["clearWidthMm"], profile), d["id"]) for d in egress),
-                        reverse=True)
-    # Where alternative exits are needed, one may be blocked by the fire: discount the widest.
-    discount = profile["discountLargestExit"] and needed > 1 and len(capacities) > 1
-    total = sum(c for c, _ in (capacities[1:] if discount else capacities))
-    record("exit capacity", total >= occupancy,
-           (f"{total} people with {capacities[0][1]} discounted as blocked, "
-            if discount else f"{total} people, ") + f"{occupancy} needed")
 
     off = [d for d in doors if d["offBoundaryMm"] > rules["onBoundaryToleranceMm"]]
     record("on boundary", not off,
@@ -350,30 +430,41 @@ def check_entry_egress(shell: Shell, interpretation: dict, base_doc, *,
     travel = None
     egress_openings = [o for o in shell.openings if o.type in EGRESS_TYPES]
     if egress_openings:
-        travel = travel_analysis(shell, egress_openings, profile, rules["gridMm"],
-                                 rules["minPassageMm"])
+        passage = max(rules["minPassageMm"], profile.get("routeMinWidthMm") or 0)
+        travel = travel_analysis(shell, egress_openings, profile, rules["gridMm"], passage)
         lim = travel["limits"]
         record("every point reaches an exit", travel["unreachableCells"] == 0,
-               f"{travel['unreachableCells']} of {travel['cells']} grid points cut off")
+               f"{travel['unreachableCells']} of {travel['cells']} grid points cut off"
+               + (f" from a {passage:.0f} mm escape route" if profile.get("routeMinWidthMm")
+                  else ""))
         record("travel distance", travel["worstTravelM"] <= lim["moreThanOneDirectionM"],
                f"worst {travel['worstTravelM']} m, limit {lim['moreThanOneDirectionM']} m")
         record("one-direction travel", travel["worstSingleDirectionM"] <= lim["oneDirectionM"],
                f"worst {travel['worstSingleDirectionM']} m before a second direction opens, "
                f"limit {lim['oneDirectionM']} m; {travel['singleDirectionShare']:.0%} of the "
                "floor has one direction only")
-        record("direct distance", travel["worstDirectM"] <= lim["directMoreThanOneM"],
-               f"worst {travel['worstDirectM']} m, limit {lim['directMoreThanOneM']} m "
-               "(two thirds of the travel limit, as the layout is unknown)")
-        record("one-direction direct distance",
-               travel["worstSingleDirectionDirectM"] <= lim["directOneDirectionM"],
-               f"worst {travel['worstSingleDirectionDirectM']} m, limit "
-               f"{lim['directOneDirectionM']} m (layout unknown)")
+        if lim["divergencePerMetreDeg"]:
+            record("divergence", travel["divergenceShortCells"] == 0,
+                   f"{travel['divergenceShortCells']} points reach a second direction at less "
+                   f"than {lim['divergenceDeg']} degrees plus {lim['divergencePerMetreDeg']} "
+                   "per metre already travelled")
+        if "directMoreThanOneM" in lim:
+            record("direct distance", travel["worstDirectM"] <= lim["directMoreThanOneM"],
+                   f"worst {travel['worstDirectM']} m, limit {lim['directMoreThanOneM']} m "
+                   "(two thirds of the travel limit, as the layout is unknown)")
+            record("one-direction direct distance",
+                   travel["worstSingleDirectionDirectM"] <= lim["directOneDirectionM"],
+                   f"worst {travel['worstSingleDirectionDirectM']} m, limit "
+                   f"{lim['directOneDirectionM']} m (layout unknown)")
         notes.append(f"Travel is measured on the empty floor around columns on a "
-                     f"{rules['gridMm']} mm grid, ignoring gaps under {rules['minPassageMm']} mm; "
+                     f"{rules['gridMm']} mm grid, through passages at least {passage:.0f} mm "
+                     "wide; "
                      "partitions and furniture will lengthen it. "
                      "Directions are judged by the straight bearing to each exit.")
     else:
         record("travel distance", False, "no egress doors to measure to")
+
+    _check_widths(record, warnings, doors, egress, occupancy, needed, profile, rules, travel)
 
     notes.append("Exits are measured to the suite doors. Onward escape (galleries, stairs, "
                  "protected routes) belongs to the base building and is not checked here.")
@@ -405,8 +496,8 @@ def write_marked_dxf(frozen_base: Path, shell: Shell, out_path: Path,
         if zone is not None and not zone.is_empty and zone.geom_type == "Polygon":
             msp.add_lwpolyline(list(zone.exterior.coords), close=True,
                                dxfattribs={"layer": MARK_LAYER})
-        if o.swing:
-            msp.add_circle(o.swing.hinge, 60, dxfattribs={"layer": MARK_LAYER})
+        for sw in o.swings:
+            msp.add_circle(sw.hinge, 60, dxfattribs={"layer": MARK_LAYER})
         nx, ny = shell.inward_normal(o.a, o.b)
         mid = ((o.a[0] + o.b[0]) / 2 + nx * 600, (o.a[1] + o.b[1]) / 2 + ny * 600)
         msp.add_text(f"{o.id} {o.type.upper()} {round(o.leaf_mm or o.width_mm)}",

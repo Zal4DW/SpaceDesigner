@@ -49,7 +49,7 @@ class Opening:
     a: tuple[float, float]
     b: tuple[float, float]
     evidence: str
-    swing: DoorSwing | None = None
+    swings: list[DoorSwing] = field(default_factory=list)
     repositioned: bool = False
 
     @property
@@ -58,9 +58,13 @@ class Opening:
         return math.dist(self.a, self.b)
 
     @property
+    def swing(self) -> DoorSwing | None:
+        return self.swings[0] if self.swings else None
+
+    @property
     def leaf_mm(self) -> float | None:
-        """Leaf width measured from the door swing in the base, if one was found."""
-        return self.swing.radius_mm if self.swing else None
+        """Total leaf width measured from the door swings in the base, if found."""
+        return sum(sw.radius_mm for sw in self.swings) if self.swings else None
 
 
 @dataclass
@@ -250,6 +254,7 @@ def derive_shell(doc: Drawing, interpretation: dict, *, boundary_layer: str,
 
     swings = detect_door_swings(doc, boundary)
     match_mm = interpretation.get("doorMatchMm", 1500)
+    pair_tolerance = interpretation.get("doorPairToleranceMm", 300)
     ring = boundary.exterior
     openings = []
     for spec in interpretation.get("openings", []):
@@ -262,13 +267,28 @@ def derive_shell(doc: Drawing, interpretation: dict, *, boundary_layer: str,
         near = [sw for sw in swings if chord.distance(Point(sw.hinge)) <= match_mm]
         if near:
             swing = min(near, key=lambda sw: chord.distance(Point(sw.hinge)))
-            opening.swing = swing
-            if "points" not in spec:
+            opening.swings = [swing]
+            # A pair of leaves: a second swing hinged at the far side of the opening,
+            # about the two leaf widths away.
+            partners = [sw for sw in swings if sw is not swing
+                        and abs(math.dist(sw.hinge, swing.hinge)
+                                - (sw.radius_mm + swing.radius_mm)) <= pair_tolerance
+                        and chord.distance(Point(sw.hinge)) <= match_mm]
+            if partners:
+                opening.swings.append(min(partners, key=lambda sw: abs(
+                    math.dist(sw.hinge, swing.hinge) - (sw.radius_mm + swing.radius_mm))))
+            if "points" not in spec and len(opening.swings) == 1:
                 # Place the door from the hinge to the closed end of the leaf,
                 # the swing end that lies nearer the boundary.
                 closed = min(swing.ends, key=lambda p: ring.distance(Point(p)))
                 pa = ring.interpolate(ring.project(Point(swing.hinge)))
                 pb = ring.interpolate(ring.project(Point(closed)))
+                opening.a, opening.b = (pa.x, pa.y), (pb.x, pb.y)
+                opening.repositioned = True
+            elif "points" not in spec:
+                # A pair placed from a label: the opening runs hinge to hinge.
+                pa = ring.interpolate(ring.project(Point(opening.swings[0].hinge)))
+                pb = ring.interpolate(ring.project(Point(opening.swings[1].hinge)))
                 opening.a, opening.b = (pa.x, pa.y), (pb.x, pb.y)
                 opening.repositioned = True
         openings.append(opening)

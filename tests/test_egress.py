@@ -9,12 +9,14 @@ from spaceplanner.cli import build
 from spaceplanner.egress import (
     MARK_LAYER,
     TRAVEL_LAYER,
+    door_minimum,
     exit_capacity,
     load_profile,
     required_exits,
 )
 
 ADB = load_profile("england-adb-vol2")
+SCOT = load_profile("scotland-nondomestic")
 
 
 def _edit(folder, change):
@@ -39,6 +41,31 @@ def test_rule_tables():
     assert [required_exits(n, ADB) for n in (60, 61, 600, 601)] == [1, 2, 2, 3]
     assert [exit_capacity(w, ADB) for w in (700, 750, 849, 850, 1050, 1500)] == \
         [0, 60, 60, 110, 220, 300]
+
+
+def test_scottish_rules():
+    assert [door_minimum(n, SCOT) for n in (40, 100, 101, 225)] == [800, 800, 850, 850]
+    assert door_minimum(100, ADB) is None
+    assert SCOT["directDistanceFactor"] is None and SCOT["divergencePerMetreDeg"] == 2.5
+
+
+def test_divergence_allowance_shrinks_with_distance_travelled(synthetic):
+    from spaceplanner.egress import travel_analysis
+    from spaceplanner.shell import derive_shell
+
+    interpretation = json.loads((synthetic / "interpretation.json").read_text())
+    # Two exits side by side on one wall: from the far side they look the same way.
+    interpretation["openings"][1].update(points=[[14000, 14000], [13000, 14000]])
+    doc = ezdxf.readfile(synthetic / "source" / "base.dxf")
+    shell = derive_shell(doc, interpretation, boundary_layer="A-DEMISE-REF",
+                         column_layer="S-COLUMNS")
+    doors = shell.openings
+    # An exit within the one-direction limit always satisfies the rule, so shorten the
+    # limit to bring the divergence test into play.
+    base = {**SCOT, "travelOneDirectionM": 3}
+    lenient = travel_analysis(shell, doors, {**base, "divergencePerMetreDeg": 2.5}, 400, 1200)
+    strict = travel_analysis(shell, doors, {**base, "divergencePerMetreDeg": 60.0}, 400, 1200)
+    assert strict["divergenceShortCells"] > lenient["divergenceShortCells"]
 
 
 def test_synthetic_gate_passes_and_marks_a_copy_of_the_base(synthetic):
@@ -116,8 +143,11 @@ def test_tanfield_entry_and_egress(tanfield_build):
     travel = report["travel"]
     assert travel["worstTravelM"] < 20
     assert travel["worstSingleDirectionM"] < 18
-    # Only the unverified-profile warning remains; no assumed widths, positions or roles.
-    assert len(report["warnings"]) == 1 and "not verified" in report["warnings"][0]
+    # No assumed widths, positions or roles, and the Scottish figures are verified.
+    assert report["warnings"] == []
+    assert report["travel"]["minPassageMm"] == 1200  # Scottish escape route width
+    widths = next(c for c in report["checks"] if c["check"] == "clear width")["detail"]
+    assert "F3-EX-O02 823/800 mm" in widths
 
 
 def test_sliver_behind_a_column_is_not_cut_off(synthetic):
@@ -127,3 +157,38 @@ def test_sliver_behind_a_column_is_not_cut_off(synthetic):
          "evidence": "test"}]))
     assert build(synthetic, plan=False) == 0
     assert _report(synthetic)["travel"]["unreachableCells"] == 0
+
+
+def _add_arcs(folder, arcs):
+    """Draw door swings into the source base and refresh its recorded hash."""
+    from spaceplanner.base import sha256
+
+    src = folder / "source" / "base.dxf"
+    doc = ezdxf.readfile(src)
+    for centre, radius, start, end in arcs:
+        doc.modelspace().add_arc(centre, radius, start, end,
+                                 dxfattribs={"layer": "A-EXIST-PRIMARY"})
+    doc.saveas(src)
+    project = json.loads((folder / "project.json").read_text())
+    project["baseDrawing"]["sourceSha256"] = sha256(src)
+    (folder / "project.json").write_text(json.dumps(project))
+
+
+def test_pair_of_leaves_counts_both(synthetic):
+    # A 1,600 mm opening on the west wall with two 800 mm leaves swinging outwards.
+    _edit(synthetic, lambda d: d["openings"][1].update(points=[[0, 5600], [0, 7200]]))
+    _add_arcs(synthetic, [((0, 5600), 800, 90, 180), ((0, 7200), 800, 180, 270)])
+    assert build(synthetic, plan=False) == 0
+    door = {d["id"]: d for d in _report(synthetic)["doors"]}["EX-2"]
+    assert door["leaves"] == [800.0, 800.0]
+    assert door["clearWidthMm"] == 1600 - 2 * 75
+
+
+def test_entrance_only_below_exit_width_is_a_warning(synthetic):
+    def change(d):
+        d["openings"][0].update(type="entrance", points=[[11000, 14000], [10300, 14000]])
+        d["openings"].append({"id": "EX-3", "type": "fire-exit", "name": "East exit",
+                              "points": [[24000, 6000], [24000, 7000]], "evidence": "test"})
+    _edit(synthetic, change)
+    assert build(synthetic, plan=False) == 0
+    assert any("entrance only, 700 mm" in w for w in _report(synthetic)["warnings"])
