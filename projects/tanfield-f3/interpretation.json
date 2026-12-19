@@ -102,7 +102,7 @@
      12860.9
     ]
    ],
-   "evidence": "Letting plan door to Stair 4; FIRE EXIT label on A-CORE-LABELS"
+   "evidence": "Letting plan door to Stair 4; FIRE EXIT label on A-CORE-LABELS; leaf from the door swing in the base"
   },
   {
    "id": "F3-EX-O02",
@@ -118,7 +118,7 @@
      32960.7
     ]
    ],
-   "evidence": "Letting plan FIRE EXIT label and door"
+   "evidence": "Letting plan FIRE EXIT label and door; leaf from the door swing in the base"
   },
   {
    "id": "F3-EX-O03",
@@ -129,9 +129,7 @@
     31961.7
    ],
    "widthMm": 1000,
-   "evidence": "A-CORE-LABELS position; door width assumed",
-   "widthAssumed": true,
-   "positionAssumed": true
+   "evidence": "FIRE EXIT label on A-CORE-LABELS; position and leaf from the door swing in the base"
   },
   {
    "id": "F3-EX-O04",
@@ -142,10 +140,7 @@
     30621.1
    ],
    "widthMm": 1000,
-   "evidence": "A-CORE-LABELS FIRE EXIT label and door swing at the centre of the curved atrium frontage. Main entrance role assumed (19 Dec 2026): the central atrium door, nearest the WC core, rather than Stair 4",
-   "widthAssumed": true,
-   "positionAssumed": true,
-   "roleAssumed": true
+   "evidence": "FIRE EXIT label on A-CORE-LABELS; position and leaf from the door swing in the base. Main entrance: entry is from the atrium, not a back stair (Zal, 19 Dec 2026), and the brochure Suite 3 space plan (p9) puts the soft seating welcome area inside this door"
   }
  ],
  "exitClearanceMm": 1500,
@@ -246,12 +241,8 @@
   "Columns whose footprint does not reach the demise boundary are excluded from the shell"
  ],
  "egress": {
-  "minEntrances": 1,
-  "minEgress": 2,
-  "minClearWidthMm": 750,
-  "onBoundaryToleranceMm": 150,
+  "profile": "scotland-nondomestic",
   "labelLayer": "A-CORE-LABELS",
-  "exitLabelPattern": "FIRE EXIT",
-  "labelMatchMm": 2500
+  "exitLabelPattern": "FIRE EXIT"
  }
 }

@@ -32,6 +32,16 @@ class Column:
 
 
 @dataclass
+class DoorSwing:
+    """A door leaf and its swing arc found in the base drawing."""
+    hinge: tuple[float, float]
+    radius_mm: float
+    ends: tuple[tuple[float, float], tuple[float, float]]
+    sweep_deg: float
+    layer: str
+
+
+@dataclass
 class Opening:
     id: str
     type: str
@@ -39,10 +49,18 @@ class Opening:
     a: tuple[float, float]
     b: tuple[float, float]
     evidence: str
+    swing: DoorSwing | None = None
+    repositioned: bool = False
 
     @property
     def width_mm(self) -> float:
+        """Opening width along the boundary."""
         return math.dist(self.a, self.b)
+
+    @property
+    def leaf_mm(self) -> float | None:
+        """Leaf width measured from the door swing in the base, if one was found."""
+        return self.swing.radius_mm if self.swing else None
 
 
 @dataclass
@@ -54,6 +72,7 @@ class Shell:
     openings: list[Opening]
     exit_clearance_mm: float
     assumptions: list[str] = field(default_factory=list)
+    door_swings: list[DoorSwing] = field(default_factory=list)
 
     def inward_normal(self, a: tuple[float, float], b: tuple[float, float]) -> tuple[float, float]:
         """Unit normal of segment a-b that points into the floor."""
@@ -109,6 +128,77 @@ def _column_outline(doc: Drawing, layer: str, centre: tuple[float, float],
     return MultiPoint(points).convex_hull
 
 
+def _fit_circle(points: list[tuple[float, float]]) -> tuple[float, float, float]:
+    """Least squares circle through points: centre x, centre y, radius."""
+    n = len(points)
+    sx = sum(p[0] for p in points) / n
+    sy = sum(p[1] for p in points) / n
+    u = [(p[0] - sx, p[1] - sy) for p in points]
+    suu = sum(a * a for a, _ in u)
+    svv = sum(b * b for _, b in u)
+    suv = sum(a * b for a, b in u)
+    suuu = sum(a**3 for a, _ in u)
+    svvv = sum(b**3 for _, b in u)
+    suvv = sum(a * b * b for a, b in u)
+    svuu = sum(b * a * a for a, b in u)
+    det = suu * svv - suv * suv
+    if abs(det) < 1e-9:
+        return sx, sy, math.inf
+    uc = (0.5 * (suuu + suvv) * svv - 0.5 * (svvv + svuu) * suv) / det
+    vc = (0.5 * (svvv + svuu) * suu - 0.5 * (suuu + suvv) * suv) / det
+    return uc + sx, vc + sy, math.sqrt(uc * uc + vc * vc + (suu + svv) / n)
+
+
+def detect_door_swings(doc: Drawing, boundary: Polygon, *, near_mm: float = 400.0,
+                       leaf_range_mm: tuple[float, float] = (600.0, 1400.0)) -> list[DoorSwing]:
+    """Door swing arcs (ARC entities or arc-shaped splines) hinged near the boundary.
+
+    Arcs drawn in pieces about one hinge are joined. A swing of 80 to 100
+    degrees with a leaf in the given range is taken as a door.
+    """
+    pieces: list[tuple[tuple[float, float], float, list[tuple[float, float]], float, str]] = []
+    for e in doc.modelspace().query("ARC SPLINE"):
+        if e.dxftype() == "ARC":
+            c = e.dxf.center
+            r = float(e.dxf.radius)
+            pts = [(p.x, p.y) for p in e.flattening(r / 50)]
+            cx, cy = c.x, c.y
+        else:
+            pts = [(p.x, p.y) for p in e.flattening(5)]
+            if len(pts) < 4:
+                continue
+            cx, cy, r = _fit_circle(pts)
+            if not math.isfinite(r) or max(abs(math.dist((cx, cy), p) - r) for p in pts) > 15:
+                continue
+        if not leaf_range_mm[0] <= r <= leaf_range_mm[1]:
+            continue
+        if boundary.exterior.distance(Point(cx, cy)) > near_mm:
+            continue
+        chord = math.dist(pts[0], pts[-1])
+        sweep = math.degrees(2 * math.asin(min(1.0, chord / (2 * r))))
+        pieces.append(((cx, cy), r, [pts[0], pts[-1]], sweep, e.dxf.layer))
+
+    swings: list[DoorSwing] = []
+    used = [False] * len(pieces)
+    for i, (hinge, r, ends, sweep, layer) in enumerate(pieces):
+        if used[i]:
+            continue
+        used[i] = True
+        all_ends, total = list(ends), sweep
+        for j in range(i + 1, len(pieces)):
+            h2, r2, e2, s2, _ = pieces[j]
+            if not used[j] and math.dist(hinge, h2) < 30 and abs(r - r2) < 30:
+                used[j] = True
+                all_ends += e2
+                total += s2
+        # The swing's ends are the two end points furthest apart.
+        a, b = max(((p, q) for p in all_ends for q in all_ends), key=lambda pq: math.dist(*pq))
+        if 80 <= total <= 100:
+            swings.append(DoorSwing((round(hinge[0], 1), round(hinge[1], 1)), round(r, 1),
+                                    (a, b), round(total, 1), layer))
+    return swings
+
+
 def _snap_opening(boundary: Polygon, label: tuple[float, float], width: float) -> tuple:
     """Place a door of the given width on the boundary edge nearest a label."""
     ring = boundary.exterior
@@ -158,14 +248,31 @@ def derive_shell(doc: Drawing, interpretation: dict, *, boundary_layer: str,
         if column.footprint().intersects(boundary):
             columns.append(column)
 
+    swings = detect_door_swings(doc, boundary)
+    match_mm = interpretation.get("doorMatchMm", 1500)
+    ring = boundary.exterior
     openings = []
     for spec in interpretation.get("openings", []):
         if "points" in spec:
             a, b = (tuple(p) for p in spec["points"])
         else:
             a, b = _snap_opening(boundary, tuple(spec["label"]), spec["widthMm"])
-        openings.append(Opening(spec["id"], spec["type"], spec["name"], a, b, spec["evidence"]))
+        opening = Opening(spec["id"], spec["type"], spec["name"], a, b, spec["evidence"])
+        chord = LineString([a, b])
+        near = [sw for sw in swings if chord.distance(Point(sw.hinge)) <= match_mm]
+        if near:
+            swing = min(near, key=lambda sw: chord.distance(Point(sw.hinge)))
+            opening.swing = swing
+            if "points" not in spec:
+                # Place the door from the hinge to the closed end of the leaf,
+                # the swing end that lies nearer the boundary.
+                closed = min(swing.ends, key=lambda p: ring.distance(Point(p)))
+                pa = ring.interpolate(ring.project(Point(swing.hinge)))
+                pb = ring.interpolate(ring.project(Point(closed)))
+                opening.a, opening.b = (pa.x, pa.y), (pb.x, pb.y)
+                opening.repositioned = True
+        openings.append(opening)
 
     return Shell(boundary, interpretation.get("heightMm", 2700), edges, columns, openings,
                  interpretation.get("exitClearanceMm", 1500),
-                 list(interpretation.get("assumptions", [])))
+                 list(interpretation.get("assumptions", [])), swings)

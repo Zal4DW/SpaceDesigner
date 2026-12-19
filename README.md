@@ -94,16 +94,36 @@ Copy the shape of `projects/tanfield-f3/` (the tests also build a small syntheti
 
 ### Entry and egress
 
-Flow and fire planning depend on knowing where people come in and get out, so this is a gate, not a note. Each entry in `openings` has an `id`, `type`, `name` and `evidence`, plus either `points` (the two door jambs on the boundary, in mm) or `label` with `widthMm` (placed on the nearest stretch of boundary). `type` is `entrance`, `fire-exit` or `entrance-and-exit`. Mark guesses with `widthAssumed`, `positionAssumed` or `roleAssumed`; they pass but are reported.
+Flow and fire planning depend on knowing where people come in and get out, so this is a gate, not a note. Each entry in `openings` has an `id`, `type`, `name` and `evidence`, plus either `points` (the two door jambs on the boundary, in mm) or `label` with `widthMm` (placed on the nearest stretch of boundary). `type` is `entrance`, `fire-exit`, `entrance-and-exit` or `door` (a door of the space that is not an exit). Mark guesses with `widthAssumed` or `roleAssumed`; they pass but are reported as warnings.
 
-The optional `egress` block sets the rules. Defaults: `{"minEntrances": 1, "minEgress": 2, "minClearWidthMm": 750, "onBoundaryToleranceMm": 150, "labelLayer": null, "exitLabelPattern": "FIRE EXIT", "labelMatchMm": 2500}`. Egress counts `fire-exit` and `entrance-and-exit`. The gate fails when there are too few entrances or egress doors, a door is narrower than the minimum, a jamb is off the boundary, or (with `labelLayer` set) an exit label in the base has no egress door near it.
+Door swings are read from the base: any arc of 80 to 100 degrees with a 600 to 1,400 mm leaf hinged near the boundary. An opening within `doorMatchMm` (1,500 mm) of a swing takes its leaf width, less 75 mm for the stop and open leaf, as its clear width, and a label-placed opening is moved to the swing. Swings near the boundary that match no opening are listed for review.
+
+The `egress` block chooses a rule profile and overrides any default:
+
+```json
+"egress": {"profile": "scotland-nondomestic", "labelLayer": "A-CORE-LABELS",
+           "exitLabelPattern": "FIRE EXIT"}
+```
+
+Profiles live in `src/spaceplanner/rules/egress_profiles.json`: `england-adb-vol2` (the default) and `scotland-nondomestic`, both for office use. Each holds the floor space factor, exits by occupancy, exit widths by occupancy, whether the widest exit is discounted, travel limits in one and in more than one direction, the direct distance factor and the alternative-route angle. Both are marked unverified until their figures are checked against the current official text; the gate says so in its warnings. Other defaults: `minEntrances` 1, `minEgress` (from occupancy), `minClearWidthMm` 750, `onBoundaryToleranceMm` 150, `leafToClearDeductionMm` 75, `labelMatchMm` 2,500, `designOccupancy` (from area or headcount, whichever is higher), `gridMm` 200.
+
+The gate fails the build when any of these fail:
+
+1. opening types are known, with enough entrances, and enough egress doors for the occupancy;
+2. every entrance and exit is at least the minimum clear width, and exit capacity covers the occupancy with the widest exit discounted (where two exits are needed);
+3. door jambs sit on the demise boundary;
+4. every exit label in the base has an egress door near it (when `labelLayer` is set);
+5. on the empty floor, walking around columns: every point reaches an exit, within the travel limit, and any area with one direction of escape only (no two exits at least 45 degrees apart) reaches a second direction within the one-direction limit;
+6. direct distances, at two thirds of those limits, because the layout is unknown.
+
+The report is `outputs/entry_egress.json`. `outputs/entry_egress.dxf` adds layers `A-ENTRY-EGRESS` (doors, clear zones, hinges, IDs) and `A-EGRESS-TRAVEL` (one-direction points) to a copy of the base, and the shell plan shows travel contours. `outputs/release.json` lists every output with its SHA-256; builds are byte-for-byte repeatable.
 
 The base DXF must be 1:1 in millimetres with one closed boundary polyline. Never stretch it to match an advertised area; issue a new revision instead.
 
 ## Limits
 
-- Concept design only. Nothing here is a fire, building regulations or accessibility assessment. The gate does not check travel distances or exit separation.
-- Tanfield's main entrance is assumed to be the central door on the curved atrium frontage (F3-EX-O04), not Stair 4, which the base labels as a fire exit. The two atrium door widths are assumed.
+- Concept design only. The gate is not a fire strategy or a building regulations or accessibility assessment. Onward escape beyond the suite doors (galleries, stairs) belongs to the base building and is not checked.
+- Tanfield's main entrance is the central door on the curved atrium frontage (F3-EX-O04): entry is from the atrium, and the brochure's Suite 3 space plan puts the welcome area inside that door. Stair 4 is a fire exit, as the base labels it.
 - The area check compares the schedule with the suite. It is not a test fit.
 - Extracted bases are provisional until checked against a survey; ceiling height (2.7 m) and floor level are assumed. A generated panorama is an interpretation, registered by approximate bearing.
 - The Tanfield viewer still uses the AI-selected PDF coordinates, in parallel with the DXF. `shell.json` is derived from the base, and the tests check that the two agree within the column recesses the viewer bridges (1.27 m), but the viewer does not yet build the shell from it.

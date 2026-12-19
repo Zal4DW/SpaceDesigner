@@ -1978,7 +1978,7 @@
     9.6929,
     6.1891
    ],
-   "evidence": "Letting plan door to Stair 4; FIRE EXIT label on A-CORE-LABELS"
+   "evidence": "Letting plan door to Stair 4; FIRE EXIT label on A-CORE-LABELS; leaf from the door swing in the base"
   },
   {
    "id": "F3-EX-O02",
@@ -1992,35 +1992,35 @@
     -12.9935,
     -13.9107
    ],
-   "evidence": "Letting plan FIRE EXIT label and door"
+   "evidence": "Letting plan FIRE EXIT label and door; leaf from the door swing in the base"
   },
   {
    "id": "F3-EX-O03",
    "type": "fire-exit",
    "name": "Atrium fire exit, west",
    "a": [
-    6.9219,
-    -11.8966
+    7.1744,
+    -11.7327
    ],
    "b": [
-    6.0833,
-    -12.4413
+    6.3774,
+    -12.2503
    ],
-   "evidence": "A-CORE-LABELS position; door width assumed"
+   "evidence": "FIRE EXIT label on A-CORE-LABELS; position and leaf from the door swing in the base"
   },
   {
    "id": "F3-EX-O04",
    "type": "entrance-and-exit",
    "name": "Main entrance from the atrium gallery",
    "a": [
-    12.3534,
+    12.4425,
     -10.541
    ],
    "b": [
-    11.3534,
+    11.4921,
     -10.541
    ],
-   "evidence": "A-CORE-LABELS FIRE EXIT label and door swing at the centre of the curved atrium frontage. Main entrance role assumed (19 Dec 2026): the central atrium door, nearest the WC core, rather than Stair 4"
+   "evidence": "FIRE EXIT label on A-CORE-LABELS; position and leaf from the door swing in the base. Main entrance: entry is from the atrium, not a back stair (Zal, 19 Dec 2026), and the brochure Suite 3 space plan (p9) puts the soft seating welcome area inside this door"
   }
  ],
  "assumptions": [

@@ -54,6 +54,25 @@ def viewer_transform(project: dict, base_doc, boundary_layer: str) -> Transform:
     return Transform((minx + maxx) / 2, (miny + maxy) / 2)
 
 
+def _write_release(project_dir: Path, out: Path, frozen, base_checks: dict, gate: dict) -> None:
+    """Release manifest (method section 10, release): every output with its SHA-256."""
+    from . import __version__
+    from .base import sha256
+
+    files = sorted(p for p in out.rglob("*") if p.is_file() and p.name != "release.json")
+    manifest = {
+        "project": project_dir.name, "spaceplanner": __version__,
+        "baseRevision": frozen.revision, "baseSha256": frozen.sha256,
+        "gates": {"base": base_checks["passed"], "entryAndEgress": gate["passed"]},
+        "egressRules": gate["profile"]["name"]
+        + ("" if gate["profile"].get("verified") else " (not verified)"),
+        "warnings": gate["warnings"],
+        "files": [{"path": p.relative_to(out).as_posix(), "bytes": p.stat().st_size,
+                   "sha256": sha256(p)} for p in files],
+    }
+    _write_json(out / "release.json", manifest)
+
+
 def build(project_dir: Path, *, plan: bool = True) -> int:
     project = json.loads((project_dir / "project.json").read_text(encoding="utf-8"))
     base_cfg = project["baseDrawing"]
@@ -90,9 +109,10 @@ def build(project_dir: Path, *, plan: bool = True) -> int:
 
     # Entry and egress gate: flow and fire planning depend on it, so a shell
     # without checked entrances and exits is not written.
-    gate = check_entry_egress(shell, interpretation, base_doc)
+    gate, travel_grid = check_entry_egress(shell, interpretation, base_doc,
+                                           employees=brief.get("employees"))
     _write_json(out / "entry_egress.json", gate)
-    write_marked_dxf(frozen.path, shell, out / "entry_egress.dxf")
+    write_marked_dxf(frozen.path, shell, out / "entry_egress.dxf", travel_grid)
     print(f"Entry and egress gate: {'passed' if gate['passed'] else 'FAILED'}")
     for c in gate["checks"]:
         if c["status"] != "pass":
@@ -129,14 +149,25 @@ def build(project_dir: Path, *, plan: bool = True) -> int:
                   f"{len(shell.edges)} edges"),
                  f"Schedule {schedule.initial_total:,} to {schedule.generous_total:,} sq ft",
                  f"{len(shell.columns)} columns, {len(shell.openings)} openings",
-                 f"Clear height {shell.height_mm / 1000:.2f} m"]
+                 f"Clear height {shell.height_mm / 1000:.2f} m",
+                 (f"Entry and egress gate passed: {gate['occupancy']['design']} people, "
+                  f"{sum(d['type'] in ('fire-exit', 'entrance-and-exit') for d in gate['doors'])}"
+                  " exits"),
+                 (f"Worst travel {gate['travel']['worstTravelM']} m "
+                  f"(limit {gate['travel']['limits']['moreThanOneDirectionM']} m), "
+                  f"one direction {gate['travel']['worstSingleDirectionM']} m "
+                  f"(limit {gate['travel']['limits']['oneDirectionM']} m)"),
+                 f"Rules: {gate['profile']['name']}"
+                 + ("" if gate["profile"].get("verified") else " (not yet verified)")]
         plot_shell(shell, base_doc, out / "shell_plan.png", out / "shell_plan.pdf",
                    title=presentation.get("title", project["project"].upper()),
                    subtitle="Empty shell derived from the frozen base  |  check plot",
                    footer="Concept design only. "
                           f"{presentation.get('sourceNote', '')} Edge types, openings and "
                           "columns are interpretations for review.",
-                   notes=notes)
+                   notes=notes, travel_grid=travel_grid)
+
+    _write_release(project_dir, out, frozen, base_checks, gate)
 
     if project.get("viewerData"):
         viewer_dir = (project_dir / project["viewerData"]).resolve()

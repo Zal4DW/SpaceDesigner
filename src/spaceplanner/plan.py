@@ -10,6 +10,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import matplotlib
+import numpy as np
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -30,7 +31,8 @@ EXIT_COLOUR = "#c0392b"
 
 
 def plot_shell(shell: Shell, base: Drawing, out_png: Path, out_pdf: Path | None, *,
-               title: str, subtitle: str, footer: str, notes: list[str]) -> None:
+               title: str, subtitle: str, footer: str, notes: list[str],
+               travel_grid: dict | None = None) -> None:
     fig = plt.figure(figsize=(420 / 25.4, 297 / 25.4), facecolor="white")
     # Plot area right of the text column, 1:200 where the plan fits on A3.
     minx, miny, maxx, maxy = shell.boundary.bounds
@@ -67,6 +69,16 @@ def plot_shell(shell: Shell, base: Drawing, out_png: Path, out_pdf: Path | None,
         mid = ((opening.a[0] + opening.b[0]) / 2, (opening.a[1] + opening.b[1]) / 2)
         ax.text(mid[0], mid[1], f" {opening.id.split('-')[-1]} {opening.name}", fontsize=5,
                 color=colour, zorder=8)
+    if travel_grid is not None:
+        g = travel_grid
+        finite = np.isfinite(g["nearest"])
+        levels = np.arange(5, max(10, float(np.nanmax(g["nearest"][finite])) / 1000) + 5, 5)
+        cs = ax.tricontour(g["x"][finite], g["y"][finite], g["nearest"][finite] / 1000,
+                           levels=levels, colors="#7f8c8d", linewidths=0.4, zorder=2)
+        ax.clabel(cs, fmt="%d m", fontsize=4.5)
+        single = ~g["alternative"]
+        ax.scatter(g["x"][single], g["y"][single], s=0.6, color="#e67e22", zorder=2.5,
+                   linewidths=0)
     for column in shell.columns:
         ax.add_patch(PolygonPatch(list(column.footprint().exterior.coords), closed=True,
                                   facecolor="#87979d", edgecolor="#39424a", lw=0.3, zorder=6))
@@ -89,6 +101,15 @@ def plot_shell(shell: Shell, base: Drawing, out_png: Path, out_pdf: Path | None,
         fig.add_artist(plt.Line2D([0.04, 0.07], [y + 0.004, y + 0.004], color=colour, lw=2.6))
         fig.text(0.078, y, label, fontsize=7.5, color="#536170")
         y -= 0.022
+    if travel_grid is not None:
+        fig.add_artist(plt.Line2D([0.04, 0.07], [y + 0.004, y + 0.004], color="#7f8c8d", lw=0.6))
+        fig.text(0.078, y, "Travel to the nearest exit, empty floor, 5 m contours", fontsize=7.5,
+                 color="#536170")
+        y -= 0.022
+        fig.add_artist(plt.Line2D([0.055], [y + 0.004], color="#e67e22", marker="s",
+                                  markersize=3, lw=0))
+        fig.text(0.078, y, "One direction of escape only", fontsize=7.5, color="#536170")
+        y -= 0.022
 
     fig.text(0.04, 0.17, f"5 m  (1:{scale:.0f} at A3)", fontsize=8, color="#536170")
     bar = fig.add_axes([0.04, 0.15, 5000 / scale / 420, 0.012])
@@ -99,7 +120,7 @@ def plot_shell(shell: Shell, base: Drawing, out_png: Path, out_pdf: Path | None,
         bar.add_patch(plt.Rectangle((i, 0), 1, 1, facecolor="#20252b" if i % 2 == 0 else "white",
                                     edgecolor="#20252b", lw=0.6))
     fig.text(0.04, 0.045, footer, fontsize=7.5, color="#536170")
-    fig.savefig(out_png, dpi=110)
+    fig.savefig(out_png, dpi=110, metadata={"Software": None})
     if out_pdf:
-        fig.savefig(out_pdf)
+        fig.savefig(out_pdf, metadata={"CreationDate": None, "Producer": None, "Creator": None})
     plt.close(fig)

@@ -1,0 +1,32 @@
+{
+ "england-adb-vol2": {
+  "title": "England: Approved Document B, Volume 2 (buildings other than dwellings), office use",
+  "source": "https://www.gov.uk/government/publications/fire-safety-approved-document-b",
+  "verified": false,
+  "verificationNote": "Figures from the published Approved Document B Volume 2 as understood at the time of writing; the current gov.uk text could not be fetched from this environment. Check before relying on them.",
+  "floorSpaceFactorM2": 6.0,
+  "exitsByOccupancy": [[60, 1], [600, 2], [null, 3]],
+  "widthByOccupancy": [[60, 750], [110, 850], [220, 1050]],
+  "widthPerPersonMmOver": 5,
+  "discountLargestExit": true,
+  "travelOneDirectionM": 18,
+  "travelMoreThanOneM": 45,
+  "directDistanceFactor": 0.6667,
+  "alternativeAngleDeg": 45
+ },
+ "scotland-nondomestic": {
+  "title": "Scotland: Building Standards Technical Handbook, Non-domestic, section 2.9 Escape, office use",
+  "source": "https://www.gov.scot/publications/building-standards-technical-handbook-2022-non-domestic/2-fire/2-9-escape/",
+  "verified": false,
+  "verificationNote": "Office occupancy load factor of 6.0 m2 per person confirmed from the handbook's occupancy table. The travel distance, exit number and width values are taken equal to the England profile until checked against the current handbook (the gov.scot text could not be fetched from this environment).",
+  "floorSpaceFactorM2": 6.0,
+  "exitsByOccupancy": [[60, 1], [600, 2], [null, 3]],
+  "widthByOccupancy": [[60, 750], [110, 850], [220, 1050]],
+  "widthPerPersonMmOver": 5,
+  "discountLargestExit": true,
+  "travelOneDirectionM": 18,
+  "travelMoreThanOneM": 45,
+  "directDistanceFactor": 0.6667,
+  "alternativeAngleDeg": 45
+ }
+}
