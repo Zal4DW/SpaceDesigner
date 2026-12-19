@@ -493,9 +493,10 @@ def write_marked_dxf(frozen_base: Path, shell: Shell, out_path: Path,
     for o in shell.openings:
         msp.add_line(o.a, o.b, dxfattribs={"layer": MARK_LAYER, "lineweight": 50})
         zone = zones.get(o.id)
-        if zone is not None and not zone.is_empty and zone.geom_type == "Polygon":
-            msp.add_lwpolyline(list(zone.exterior.coords), close=True,
-                               dxfattribs={"layer": MARK_LAYER})
+        for piece in getattr(zone, "geoms", [zone]) if zone is not None else []:
+            if piece.geom_type == "Polygon" and not piece.is_empty:
+                msp.add_lwpolyline(list(piece.exterior.coords), close=True,
+                                   dxfattribs={"layer": MARK_LAYER})
         for sw in o.swings:
             msp.add_circle(sw.hinge, 60, dxfattribs={"layer": MARK_LAYER})
         nx, ny = shell.inward_normal(o.a, o.b)

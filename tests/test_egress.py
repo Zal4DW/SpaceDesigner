@@ -192,3 +192,38 @@ def test_entrance_only_below_exit_width_is_a_warning(synthetic):
     _edit(synthetic, change)
     assert build(synthetic, plan=False) == 0
     assert any("entrance only, 700 mm" in w for w in _report(synthetic)["warnings"])
+
+
+def test_a_swing_belongs_to_one_opening_only(synthetic):
+    # EX-2 is a pair of leaves given by points; EX-3 is placed from a label beside it
+    # and must not borrow one of EX-2's leaves.
+    def change(d):
+        d["openings"][1].update(points=[[0, 5600], [0, 7200]])
+        d["openings"].append({"id": "EX-3", "type": "door", "name": "Store",
+                              "label": [300, 8200], "widthMm": 900, "widthAssumed": True,
+                              "evidence": "test"})
+    _edit(synthetic, change)
+    _add_arcs(synthetic, [((0, 5600), 800, 90, 180), ((0, 7200), 800, 180, 270)])
+    assert build(synthetic, plan=False) == 0
+    doors = {d["id"]: d for d in _report(synthetic)["doors"]}
+    assert doors["EX-2"]["leaves"] == [800.0, 800.0]
+    assert doors["EX-3"]["leaves"] == []
+    assert [d["id"] for d in _report(synthetic)["doors"]] == ["EX-1", "EX-2", "EX-3"]
+
+
+def test_plan_draws_a_clearance_zone_cut_in_two(synthetic, tmp_path, monkeypatch):
+    import ezdxf as dxf
+    from shapely.geometry import MultiPolygon, box
+
+    from spaceplanner.plan import plot_shell
+    from spaceplanner.shell import Shell, derive_shell
+
+    interpretation = json.loads((synthetic / "interpretation.json").read_text())
+    doc = dxf.readfile(synthetic / "source" / "base.dxf")
+    shell = derive_shell(doc, interpretation, boundary_layer="A-DEMISE-REF",
+                         column_layer="S-COLUMNS")
+    split = MultiPolygon([box(9000, 12500, 10000, 14000), box(10500, 12500, 11500, 14000)])
+    monkeypatch.setattr(Shell, "exit_zones", lambda self: [(self.openings[0], split)])
+    plot_shell(shell, doc, tmp_path / "p.png", None, title="T", subtitle="S", footer="F",
+               notes=[])
+    assert (tmp_path / "p.png").exists()
