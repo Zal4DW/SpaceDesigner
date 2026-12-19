@@ -111,8 +111,19 @@ def find_fill(drawings: list[dict], fill: list[float], near: list[float]) -> Pol
     return polygon
 
 
-def _segments(drawings: list[dict], stroke: list[float]) -> list[tuple]:
-    """Stroked line segments of one colour, curves flattened, in points."""
+def _curves(drawings: list[dict], stroke: list[float]) -> list[tuple]:
+    """Stroked cubic Bezier curves of one colour, as four control points, in points."""
+    out = []
+    for d in drawings:
+        if d["type"] not in ("s", "fs") or not _colour_match(d.get("color"), stroke):
+            continue
+        out += [tuple((q.x, q.y) for q in item[1:5]) for item in d["items"] if item[0] == "c"]
+    return out
+
+
+def _segments(drawings: list[dict], stroke: list[float], curves: bool = True) -> list[tuple]:
+    """Stroked line segments of one colour, in points. Curves are flattened
+    unless `curves` is false, when the caller writes them as splines."""
     out = []
     for d in drawings:
         if d["type"] not in ("s", "fs") or not _colour_match(d.get("color"), stroke):
@@ -120,7 +131,7 @@ def _segments(drawings: list[dict], stroke: list[float]) -> list[tuple]:
         for item in d["items"]:
             if item[0] == "l":
                 out.append(((item[1].x, item[1].y), (item[2].x, item[2].y)))
-            elif item[0] == "c":
+            elif item[0] == "c" and curves:
                 prev = (item[1].x, item[1].y)
                 for p in _bezier(*item[1:5], steps=6):
                     out.append((prev, p))
@@ -218,9 +229,13 @@ def extract(project_dir: Path, cfg: dict) -> dict:
     others = [find_fill(drawings, c["fill"], c["near"]) for c in cfg["calibration"]]
     inner = unary_union([p.buffer(-keep_mm / scale) for p in [demise, *others]])
     segments = _segments(drawings, stroke)
+    # Curves (door swings above all) stay curves, so the drawing keeps their
+    # radius and the egress gate can measure door leaves from them.
+    as_splines = lw.get("curvesAsSplines", True)
+    lines = _segments(drawings, stroke, curves=not as_splines)
     inner_p, crop_p = prep(inner), prep(crop)
     kept, seen, excluded_inside = [], set(), 0
-    for a, b in segments:
+    for a, b in lines:
         if math.dist(a, b) * scale < 0.1:
             continue
         if not (crop_p.contains(Point(a)) and crop_p.contains(Point(b))):
@@ -233,6 +248,19 @@ def extract(project_dir: Path, cfg: dict) -> dict:
             continue
         seen.add(k)
         kept.append(k)
+
+    splines, seen_c = [], set()
+    for ctrl in (_curves(drawings, stroke) if as_splines else []):
+        if not all(crop_p.contains(Point(q)) for q in (ctrl[0], ctrl[3])):
+            continue
+        if inner_p.contains(LineString(ctrl)):
+            excluded_inside += 1
+            continue
+        k = tuple(cad(q) for q in ctrl)
+        if k in seen_c or k[::-1] in seen_c or math.dist(k[0], k[3]) < 1:
+            continue
+        seen_c.add(k)
+        splines.append(k)
 
     col_cfg = cfg.get("columns", {})
     candidates = square_candidates(segments, scale, tuple(col_cfg.get("sideMm", [380, 560])),
@@ -247,6 +275,9 @@ def extract(project_dir: Path, cfg: dict) -> dict:
     msp = dxf.modelspace()
     for a, b in kept:
         msp.add_line(a, b, dxfattribs={"layer": LAYERS["primary"]})
+    for ctrl in splines:
+        # Four control points with a clamped cubic knot vector is exactly the PDF's Bezier.
+        msp.add_open_spline(ctrl, degree=3, dxfattribs={"layer": LAYERS["primary"]})
     columns = []
     for n, c in enumerate(candidates, start=1):
         corners = [cad(p) for p in c["corners"]]
@@ -272,7 +303,7 @@ def extract(project_dir: Path, cfg: dict) -> dict:
         "boundary": {"vertices": len(boundary), "areaM2": round(poly_mm.area / 1e6, 2),
                      "extentMm": [round(poly_mm.bounds[2] - poly_mm.bounds[0]),
                                   round(poly_mm.bounds[3] - poly_mm.bounds[1])]},
-        "linework": {"keptLines": len(kept), "excludedInsideDemise": excluded_inside,
+        "linework": {"keptLines": len(kept), "keptSplines": len(splines), "excludedInsideDemise": excluded_inside,
                      "excludedNote": f"Strokes more than {keep_mm} mm inside a coloured demise are "
                                      "tenant furniture and partitions; excluded as the brief "
                                      "assumes the client fits out a stripped shell"},

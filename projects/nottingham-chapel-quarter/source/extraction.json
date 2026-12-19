@@ -53,8 +53,9 @@
   ]
  },
  "linework": {
-  "keptLines": 36656,
-  "excludedInsideDemise": 11124,
+  "keptLines": 17255,
+  "keptSplines": 3165,
+  "excludedInsideDemise": 7158,
   "excludedNote": "Strokes more than 450 mm inside a coloured demise are tenant furniture and partitions; excluded as the brief assumes the client fits out a stripped shell"
  },
  "columnCandidates": [
@@ -276,5 +277,5 @@
   }
  ],
  "output": "source/Chapel Quarter 5W - outline plan.dxf",
- "outputSha256": "2ffcdda5656649ff82f3c4556099b1fd611be44e4545aa46b718e259d4fad7f8"
+ "outputSha256": "94e9ec068a2e10cfe5745fa7a9e471e1374264c2fa961e2c2299fe2937c81080"
 }

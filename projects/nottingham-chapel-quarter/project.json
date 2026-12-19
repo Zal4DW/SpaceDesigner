@@ -111,9 +111,9 @@
  },
  "baseDrawing": {
   "source": "source/Chapel Quarter 5W - outline plan.dxf",
-  "sourceSha256": "2ffcdda5656649ff82f3c4556099b1fd611be44e4545aa46b718e259d4fad7f8",
-  "revision": "R01",
-  "frozenName": "ChapelQuarter_5W_BASE_R01.dxf",
+  "sourceSha256": "94e9ec068a2e10cfe5745fa7a9e471e1374264c2fa961e2c2299fe2937c81080",
+  "revision": "R02",
+  "frozenName": "ChapelQuarter_5W_BASE_R02.dxf",
   "status": "Provisional concept",
   "responsible": "Zal",
   "existingLayers": [
@@ -124,7 +124,8 @@
   "boundaryLayer": "A-DEMISE-REF",
   "columnLayer": "S-COLUMNS",
   "expectedAreaM2": 505.97,
-  "areaToleranceM2": 10.0
+  "areaToleranceM2": 10.0,
+  "revisionNote": "R02: brochure curves kept as splines (door swings measurable); linework, boundary and columns as R01."
  },
  "geometry": {
   "units": "m",
@@ -157,6 +158,10 @@
     [
      "Controls",
      "Use the previous and next buttons to tour the viewpoints. Drag to look around. Walk with the joystick or WASD. Tap the plan to move. Switch to Overview for an orbitable model. Tap the site name to switch between sites."
+    ],
+    [
+     "Entry and exit",
+     "Entrance from the lift lobby at the south end. Two escape routes in different directions: the north stair door and the pair of doors to the south-west stair, measured from the door swings on the brochure plan (1.45 m clear). On the empty floor the furthest walk to an exit is 21.4 m, against 45 m allowed (Approved Document B, Volume 2). A concept check, not a fire strategy."
     ],
     [
      "Orientation",

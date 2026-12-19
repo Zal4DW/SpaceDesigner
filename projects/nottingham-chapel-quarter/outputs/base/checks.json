@@ -1,6 +1,6 @@
 {
- "file": "ChapelQuarter_5W_BASE_R01.dxf",
- "sha256": "2ffcdda5656649ff82f3c4556099b1fd611be44e4545aa46b718e259d4fad7f8",
+ "file": "ChapelQuarter_5W_BASE_R02.dxf",
+ "sha256": "94e9ec068a2e10cfe5745fa7a9e471e1374264c2fa961e2c2299fe2937c81080",
  "checks": [
   {
    "check": "audit",
@@ -35,11 +35,12 @@
  ],
  "passed": true,
  "entities": {
-  "LINE": 36728,
+  "LINE": 17327,
+  "SPLINE": 3165,
   "LWPOLYLINE": 1
  },
  "layers": {
-  "A-EXIST-PRIMARY": 36656,
+  "A-EXIST-PRIMARY": 20420,
   "S-COLUMNS": 72,
   "A-DEMISE-REF": 1
  },
@@ -54,7 +55,7 @@
  },
  "entitiesWithXdata": 0,
  "note": "A clean audit establishes file integrity only. Plan-to-DXF calibration is recorded in the project design basis.",
- "revision": "R01",
+ "revision": "R02",
  "issueStatus": "Provisional concept",
  "responsible": "Zal"
 }

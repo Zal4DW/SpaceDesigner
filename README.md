@@ -75,7 +75,7 @@ When the brochure's floor plan is vector linework rather than a picture:
 
 1. Install the optional extractor: `pip install -e .[extract]` (adds PyMuPDF).
 2. Put the PDF in `projects/<name>/source/` and fill the `extraction` block of `project.json`: page, crop box, the fill colour of the demise, and at least two coloured demises with their published areas for calibration.
-3. Run `python -m spaceplanner extract projects/<name>`. It writes a 1:1 mm DXF (linework, demise outline, candidate square columns) and a report of the scale and each calibration residual. Check the residuals.
+3. Run `python -m spaceplanner extract projects/<name>`. It writes a 1:1 mm DXF (linework, curves kept as splines so the entry and egress gate can measure door swings, demise outline, candidate square columns) and a report of the scale and each calibration residual. Check the residuals.
 4. Review the column candidates against the plan and list the real ones in `interpretation.json`.
 5. Freeze the base and build as for any project. Re-running the extractor writes a new file, so treat it as a new base revision.
 

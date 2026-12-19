@@ -19,6 +19,10 @@
     "Use the previous and next buttons to tour the viewpoints. Drag to look around. Walk with the joystick or WASD. Tap the plan to move. Switch to Overview for an orbitable model. Tap the site name to switch between sites."
    ],
    [
+    "Entry and exit",
+    "Entrance from the lift lobby at the south end. Two escape routes in different directions: the north stair door and the pair of doors to the south-west stair, measured from the door swings on the brochure plan (1.45 m clear). On the empty floor the furthest walk to an exit is 21.4 m, against 45 m allowed (Approved Document B, Volume 2). A concept check, not a fire strategy."
+   ],
+   [
     "Orientation",
     "The plan was matched to the OpenStreetMap outline of the building: the long window wall faces south-west over Maid Marian Way. The bearing is approximate, not surveyed."
    ]
@@ -98,8 +102,8 @@
    ]
   }
  ],
- "baseRevision": "R01",
- "baseSha256": "2ffcdda5656649ff82f3c4556099b1fd611be44e4545aa46b718e259d4fad7f8",
+ "baseRevision": "R02",
+ "baseSha256": "94e9ec068a2e10cfe5745fa7a9e471e1374264c2fa961e2c2299fe2937c81080",
  "context": {
   "startDeg": -114,
   "radiusM": 64,

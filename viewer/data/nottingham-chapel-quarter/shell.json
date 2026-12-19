@@ -1,6 +1,6 @@
 {
- "baseRevision": "R01",
- "baseSha256": "2ffcdda5656649ff82f3c4556099b1fd611be44e4545aa46b718e259d4fad7f8",
+ "baseRevision": "R02",
+ "baseSha256": "94e9ec068a2e10cfe5745fa7a9e471e1374264c2fa961e2c2299fe2937c81080",
  "units": "m",
  "heightM": 2.7,
  "boundary": [
@@ -744,7 +744,7 @@
  "openings": [
   {
    "id": "CQ5W-EX-O01",
-   "type": "entrance-and-exit",
+   "type": "entrance",
    "name": "Lift lobby entrance",
    "a": [
     -8.6305,
@@ -754,7 +754,7 @@
     -7.6275,
     19.1917
    ],
-   "evidence": "Brochure plan page 5: the demise's passage between the two south stairs ends at the lift lobby; double doors drawn at its head. The lobby serves the lifts and both south stairs, so this is also an escape route. Jambs at the demise boundary, 1.14 m apart."
+   "evidence": "Brochure plan page 5: the demise's passage between the two south stairs ends at the lift lobby. Single door swing in the base, leaf about 0.8 m. Counted as the entrance only: the measured clear width (730 mm) is below the 750 mm escape minimum, and the south-west stair has its own doors."
   },
   {
    "id": "CQ5W-EX-O02",
@@ -769,6 +769,76 @@
     -17.6143
    ],
    "evidence": "Brochure plan page 5: north stair enclosure on the demise boundary; door position read by eye at the gap in the enclosure, 1.0 m width assumed."
+  },
+  {
+   "id": "CQ5W-EX-O03",
+   "type": "fire-exit",
+   "name": "South-west stair doors",
+   "a": [
+    -8.6375,
+    15.3457
+   ],
+   "b": [
+    -7.2605,
+    16.3117
+   ],
+   "evidence": "Brochure plan page 5: pair of door swings (leaves about 0.78 and 0.83 m) in the south-west wall beside the passage, opening to the south-west stair. The gate measures one leaf, so its clear width is conservative."
+  },
+  {
+   "id": "CQ5W-EX-O04",
+   "type": "door",
+   "name": "WC core door",
+   "a": [
+    0.3046,
+    6.6518
+   ],
+   "b": [
+    1.1068,
+    6.6518
+   ],
+   "evidence": "Brochure plan page 5: door swing at the north-west corner of the WC and kitchen core. Leads into the core, not an escape route."
+  },
+  {
+   "id": "CQ5W-EX-O05",
+   "type": "door",
+   "name": "Core door by the passage",
+   "a": [
+    -5.6814,
+    16.895
+   ],
+   "b": [
+    -4.9733,
+    17.2897
+   ],
+   "evidence": "Brochure plan page 5: door swing in the wall between the passage and the core. Room behind not identified."
+  },
+  {
+   "id": "CQ5W-EX-O06",
+   "type": "door",
+   "name": "Core door, south wall",
+   "a": [
+    -1.2606,
+    18.9524
+   ],
+   "b": [
+    -0.4593,
+    18.9524
+   ],
+   "evidence": "Brochure plan page 5: door swing in the south wall to the core. Room behind not identified."
+  },
+  {
+   "id": "CQ5W-EX-O07",
+   "type": "door",
+   "name": "North-east door",
+   "a": [
+    7.9128,
+    -13.5448
+   ],
+   "b": [
+    8.286,
+    -14.146
+   ],
+   "evidence": "Brochure plan page 5: door swing (leaf about 0.71 m) in the stepped north-east wall. Likely a store or riser; not counted as an exit."
   }
  ],
  "assumptions": [

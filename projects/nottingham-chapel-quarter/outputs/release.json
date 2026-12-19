@@ -1,0 +1,63 @@
+{
+ "project": "nottingham-chapel-quarter",
+ "spaceplanner": "0.1.0",
+ "baseRevision": "R02",
+ "baseSha256": "94e9ec068a2e10cfe5745fa7a9e471e1374264c2fa961e2c2299fe2937c81080",
+ "gates": {
+  "base": true,
+  "entryAndEgress": true
+ },
+ "egressRules": "england-adb-vol2",
+ "warnings": [
+  "CQ5W-EX-O02 width 1000 mm is assumed: no door swing found",
+  "CQ5W-EX-O02 position is assumed: placed from its label",
+  "CQ5W-EX-O04 role as door is assumed",
+  "CQ5W-EX-O05 role as door is assumed",
+  "CQ5W-EX-O06 role as door is assumed",
+  "CQ5W-EX-O07 role as door is assumed",
+  "No labelLayer set: exit labels in the base were not cross-checked",
+  "CQ5W-EX-O01 is an entrance only, 730 mm clear, under the 750 mm an exit would need"
+ ],
+ "files": [
+  {
+   "path": "base/ChapelQuarter_5W_BASE_R02.dxf",
+   "bytes": 3353355,
+   "sha256": "94e9ec068a2e10cfe5745fa7a9e471e1374264c2fa961e2c2299fe2937c81080"
+  },
+  {
+   "path": "base/checks.json",
+   "bytes": 1329,
+   "sha256": "8a028a72d7cc53529a355390defb712a7173c687fd76c6119727c4a6d84da47a"
+  },
+  {
+   "path": "entry_egress.dxf",
+   "bytes": 3364876,
+   "sha256": "2a9ddb2b91e94b9510e7f219f81813110891849a0ed36e3b46299c6afe3fb197"
+  },
+  {
+   "path": "entry_egress.json",
+   "bytes": 9240,
+   "sha256": "d64ca5289371d1ff344794b93f177874fa7333ed1c5246cdca8b3ce41f1a14e6"
+  },
+  {
+   "path": "schedule.json",
+   "bytes": 254,
+   "sha256": "38380cab326496d6ecc2eecf4d3f9b59f52c042ab215a036b5c77ae0cdc37d66"
+  },
+  {
+   "path": "shell.json",
+   "bytes": 12575,
+   "sha256": "635e843f7634def0b8503b5830877d35a2df4aae823dd9802514a70773fa6d7f"
+  },
+  {
+   "path": "shell_plan.pdf",
+   "bytes": 199598,
+   "sha256": "9c4bacf11c40d7cbf0329f1af5341a1cd057218fa24f6aa7f0be0e94b9758c28"
+  },
+  {
+   "path": "shell_plan.png",
+   "bytes": 320780,
+   "sha256": "15c72ad1c00f0cd955596265931d2a5256093aa28b8a7331acfbdfe90471f3cc"
+  }
+ ]
+}
