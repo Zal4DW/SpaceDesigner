@@ -107,12 +107,6 @@ segment(exterior,bottomA.clone().add(new THREE.Vector2(0,.55)),bottomB.clone().a
 // Overview base makes plan legible.
 floorShape(floorPts,-.12,mat(0xaeb8bc,.9,{side:THREE.DoubleSide}),overviewGroup);
 overviewGroup.visible=false;
-// Fit-out option from the spaceplanner pipeline, registered to the frozen base DXF.
-await boot.step('Loading the fit-out option');
-let design=null,designOn=new URLSearchParams(location.search).get('design')!=='0';
-try{if(designOn&&localStorage.getItem('tanfield-design')==='off')designOn=false}catch{}
-try{design=await import('./design.js').then(m=>m.loadDesign({boot}));design.group.visible=designOn;scene.add(design.group)}
-catch(e){boot.log('Fit-out option unavailable: '+e.message);document.getElementById('design').hidden=true}
 
 // Navigation state
 let mode='walk', ceilingOn=true, exteriorOn=true, yaw=0,pitch=0;
@@ -128,7 +122,6 @@ const spots={
  curve:{p:P(538,303),look:P(651,291),name:'The curve',detail:'Along the inside face of the curved glass'},
  atrium:{p:P(649,327),look:P(645,232),pitch:.03,name:'Atrium',detail:'Across the shared gallery towards the rooflight'}
 };
-if(design)for(const v of design.views)spots[v.id]={p:new THREE.Vector2(...v.at),look:new THREE.Vector2(...v.look),pitch:v.pitch,name:v.name,detail:v.detail,design:true}
 const stops=Object.keys(spots)
 let lastSpot='entry'
 const picker=$('bookmarks')
@@ -162,7 +155,7 @@ $('nextSpot').onclick=()=>stepSpot(1)
 $('chooseSpot').onclick=()=>{picker.showModal();const current=picker.querySelector('.active');if(current){current.focus({preventScroll:true});current.scrollIntoView({block:'nearest'})}else picker.scrollTop=0}
 $('closeSpots').onclick=()=>picker.close()
 picker.onclick=e=>{if(e.target===picker){const r=picker.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)picker.close()}}
-function canWalk(x,z){if(!inside(x,z))return false;for(const c of columns)if(Math.hypot(x-c.x,z-c.z)<c.r+.16)return false;if(design&&designOn&&design.blocks(x,z))return false;return true}
+function canWalk(x,z){if(!inside(x,z))return false;for(const c of columns)if(Math.hypot(x-c.x,z-c.z)<c.r+.16)return false;return true}
 function updateCamera(){if(mode==='walk'){camera.position.set(walkPos.x,1.65,walkPos.y);let d=new THREE.Vector3(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch));camera.lookAt(camera.position.clone().add(d));camera.fov=66;}else{const distance=orbitRadius*Math.max(1,1.03/camera.aspect);camera.position.set(target3.x+distance*Math.sin(orbitYaw)*Math.cos(orbitPitch),target3.y+distance*Math.sin(orbitPitch),target3.z+distance*Math.cos(orbitYaw)*Math.cos(orbitPitch));camera.lookAt(target3);camera.fov=50;}camera.updateProjectionMatrix()}
 function announce(t){const el=$('viewName');el.textContent=t;el.classList.add('show');clearTimeout(announce.tm);announce.tm=setTimeout(()=>el.classList.remove('show'),2300)}
 function setMode(m){mode=m;reflectSpot();if(m==='overview')$('viewName').classList.remove('show');$('walk').classList.toggle('selected',m==='walk');$('overview').classList.toggle('selected',m==='overview');$('touchMove').style.display=m==='walk'?'flex':'none';$('hint').innerHTML=m==='walk'?'<span>Drag to look</span><span class="desktop-hint"> · WASD to move</span><span class="mobile-hint"> · Joystick to walk</span>':'<span>Drag to orbit · Pinch to zoom</span>';
@@ -170,9 +163,7 @@ function setMode(m){mode=m;reflectSpot();if(m==='overview')$('viewName').classLi
  $('ceiling').setAttribute('aria-pressed',String(ceilingGroup.visible));$('outside').setAttribute('aria-pressed',String(exterior.visible));updateCamera();drawMap();}
 function setSpot(id){
  const s=spots[id]
- if(!s)return
- if(s.design&&design&&!designOn){designOn=true;design.group.visible=true;$('design').setAttribute('aria-pressed','true')}
- if(!canWalk(s.p.x,s.p.y))return
+ if(!s||!canWalk(s.p.x,s.p.y))return
  if(picker.open)picker.close()
  if(s.outside)exteriorOn=true
  walkPos.copy(s.p)
@@ -183,8 +174,6 @@ function setSpot(id){
  announce(s.name)
 }
 $('walk').onclick=()=>setMode('walk');$('overview').onclick=()=>setMode('overview');$('ceiling').onclick=()=>{if(mode==='overview'){ceilingGroup.visible=!ceilingGroup.visible;$('ceiling').setAttribute('aria-pressed',String(ceilingGroup.visible));}else{ceilingOn=!ceilingOn;ceilingGroup.visible=ceilingOn;$('ceiling').setAttribute('aria-pressed',String(ceilingOn));}renderer.shadowMap.needsUpdate=true};
-function setDesign(on){if(!design)return;designOn=on;design.group.visible=on;$('design').setAttribute('aria-pressed',String(on));try{localStorage.setItem('tanfield-design',on?'on':'off')}catch{};if(on&&mode==='walk'&&!canWalk(walkPos.x,walkPos.y)){setSpot('design-entry');return}renderer.shadowMap.needsUpdate=true;drawMap()}
-$('design').onclick=()=>setDesign(!designOn);if(design)$('design').setAttribute('aria-pressed',String(designOn));
 $('outside').onclick=()=>{if(mode==='overview'){setMode('walk');return}exteriorOn=!exteriorOn;exterior.visible=exteriorOn;$('outside').setAttribute('aria-pressed',String(exteriorOn));renderer.shadowMap.needsUpdate=true};
 $('reset').onclick=()=>{if(mode==='overview'){orbitYaw=-.65;orbitPitch=.95;orbitRadius=48;updateCamera()}else setSpot('entry')};
 document.querySelectorAll('[data-spot]').forEach(b=>b.onclick=()=>setSpot(b.dataset.spot));$('info').onclick=()=>$('about').showModal();$('closeInfo').onclick=$('closeInfo2').onclick=()=>$('about').close();
@@ -199,7 +188,7 @@ function pend(e){pointerPos.delete(e.pointerId);if(pointerPos.size===0){lookPoin
 canvas.addEventListener('wheel',e=>{e.preventDefault();if(mode==='overview'){orbitRadius=THREE.MathUtils.clamp(orbitRadius*(1+e.deltaY*.001),17,100);updateCamera()}},{passive:false});
 window.addEventListener('keydown',e=>{if(picker.open||$('about').open||e.ctrlKey||e.metaKey||e.altKey)return;if(stops[e.key-1]){setSpot(stops[e.key-1]);return}if(['w','a','s','d','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Shift'].includes(e.key)){keys.add(e.key.toLowerCase());e.preventDefault()}});window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));window.addEventListener('blur',()=>{keys.clear();joystick={x:0,y:0,id:null};stick.style.transform='translate(0,0)'});
 const map=$('map'),ctx=map.getContext('2d');let mp={s:1,x:0,y:0,pad:10};
-function drawMap(){if(!showMini)return;const w=map.clientWidth,h=map.clientHeight;if(!w||!h)return;const dpr=Math.min(devicePixelRatio,2);if(map.width!==Math.round(w*dpr)||map.height!==Math.round(h*dpr)){map.width=Math.round(w*dpr);map.height=Math.round(h*dpr)}ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);let minX=Math.min(...floorPts.map(p=>p.x)),maxX=Math.max(...floorPts.map(p=>p.x)),minZ=Math.min(...floorPts.map(p=>p.y)),maxZ=Math.max(...floorPts.map(p=>p.y));let sc=Math.min((w-15)/(maxX-minX),(h-15)/(maxZ-minZ));mp={s:sc,x:(w-sc*(minX+maxX))/2,y:(h-sc*(minZ+maxZ))/2};const xy=p=>[mp.x+p.x*sc,mp.y+p.y*sc];ctx.beginPath();floorPts.forEach((p,i)=>{let q=xy(p);i?ctx.lineTo(...q):ctx.moveTo(...q)});ctx.closePath();ctx.fillStyle='#e4e9e7';ctx.fill();if(design&&designOn)design.drawPlan(ctx,q=>xy({x:q[0],y:q[1]}),sc);ctx.beginPath();floorPts.forEach((p,i)=>{let q=xy(p);i?ctx.lineTo(...q):ctx.moveTo(...q)});ctx.closePath();ctx.strokeStyle='#6f838c';ctx.lineWidth=1.3;ctx.stroke();ctx.strokeStyle='#31897f';ctx.lineWidth=2.4;[[edgeA,edgeB],[bottomA,bottomB]].forEach(([a,b])=>{ctx.beginPath();ctx.moveTo(...xy(a));ctx.lineTo(...xy(b));ctx.stroke()});ctx.fillStyle='#87979d';for(const c of columns){ctx.beginPath();ctx.arc(mp.x+c.x*sc,mp.y+c.z*sc,Math.max(1.5,c.r*sc),0,Math.PI*2);ctx.fill()}
+function drawMap(){if(!showMini)return;const w=map.clientWidth,h=map.clientHeight;if(!w||!h)return;const dpr=Math.min(devicePixelRatio,2);if(map.width!==Math.round(w*dpr)||map.height!==Math.round(h*dpr)){map.width=Math.round(w*dpr);map.height=Math.round(h*dpr)}ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);let minX=Math.min(...floorPts.map(p=>p.x)),maxX=Math.max(...floorPts.map(p=>p.x)),minZ=Math.min(...floorPts.map(p=>p.y)),maxZ=Math.max(...floorPts.map(p=>p.y));let sc=Math.min((w-15)/(maxX-minX),(h-15)/(maxZ-minZ));mp={s:sc,x:(w-sc*(minX+maxX))/2,y:(h-sc*(minZ+maxZ))/2};const xy=p=>[mp.x+p.x*sc,mp.y+p.y*sc];ctx.beginPath();floorPts.forEach((p,i)=>{let q=xy(p);i?ctx.lineTo(...q):ctx.moveTo(...q)});ctx.closePath();ctx.fillStyle='#e4e9e7';ctx.fill();ctx.strokeStyle='#6f838c';ctx.lineWidth=1.3;ctx.stroke();ctx.strokeStyle='#31897f';ctx.lineWidth=2.4;[[edgeA,edgeB],[bottomA,bottomB]].forEach(([a,b])=>{ctx.beginPath();ctx.moveTo(...xy(a));ctx.lineTo(...xy(b));ctx.stroke()});ctx.fillStyle='#87979d';for(const c of columns){ctx.beginPath();ctx.arc(mp.x+c.x*sc,mp.y+c.z*sc,Math.max(1.5,c.r*sc),0,Math.PI*2);ctx.fill()}
 for(const id of stops){
  if(mode==='walk'&&id===activeSpot)continue
  ctx.beginPath();ctx.arc(...xy(spots[id].p),w<150?3.1:4.2,0,Math.PI*2)

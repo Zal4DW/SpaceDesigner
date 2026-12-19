@@ -28,9 +28,8 @@ def make_base_dxf(path: Path) -> None:
     doc.saveas(path)
 
 
-def write_project(folder: Path, *, rooms: list[dict] | None = None) -> Path:
+def write_project(folder: Path) -> Path:
     (folder / "source").mkdir(parents=True)
-    (folder / "options").mkdir()
     dxf = folder / "source" / "base.dxf"
     make_base_dxf(dxf)
     from spaceplanner.base import sha256
@@ -45,7 +44,6 @@ def write_project(folder: Path, *, rooms: list[dict] | None = None) -> Path:
                         "expectedAreaM2": 336.0},
         "geometry": {"heightM": 2.7},
         "interpretation": "interpretation.json",
-        "options": ["options/option-a.json"],
         "outputs": "outputs",
         "presentation": {"title": "SYNTHETIC"},
     }
@@ -61,23 +59,8 @@ def write_project(folder: Path, *, rooms: list[dict] | None = None) -> Path:
     areas = ("key,activity,initial_sqft,generous_sqft\n"
              "work,Work area,600,900\nmeeting,Meeting,150,260\n"
              "circulation,Circulation,500,3000\n")
-    option = {
-        "option": "A", "revision": "R01", "idPrefix": "SYN-A", "title": "Test option",
-        "issueStatus": "Provisional concept",
-        "rooms": rooms or [
-            {"ref": "work", "name": "Desks", "function": "work", "schedule": "work",
-             "band": {"run": "South glazing", "along": [500, 15000], "across": [0, 6500]},
-             "kits": [{"kit": "deskBank", "count": 2, "strategy": "rows", "marginMm": 900}]},
-            {"ref": "meet", "name": "Meeting", "function": "meeting", "schedule": "meeting",
-             "enclosure": "enclosed", "partition": "glazed", "capacity": 6,
-             "rect": [18000, 9000, 24000, 14000], "door": {"side": "W", "at": 0.3},
-             "kits": [{"kit": "meetingTable", "seats": 6, "strategy": "centre"}]},
-        ],
-        "views": [{"id": "v1", "name": "Desks", "detail": "", "at": [12000, 9000],
-                   "look": [4000, 3000]}],
-    }
     for name, data in [("project.json", project), ("interpretation.json", interpretation),
-                       ("brief.json", brief), ("options/option-a.json", option)]:
+                       ("brief.json", brief)]:
         (folder / name).write_text(json.dumps(data), encoding="utf-8")
     (folder / "areas.csv").write_text(areas, encoding="utf-8")
     return folder
