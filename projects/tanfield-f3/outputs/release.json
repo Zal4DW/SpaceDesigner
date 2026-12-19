@@ -7,10 +7,8 @@
   "base": true,
   "entryAndEgress": true
  },
- "egressRules": "scotland-nondomestic (not verified)",
- "warnings": [
-  "Rule profile 'scotland-nondomestic' not verified: Office occupancy load factor of 6.0 m2 per person confirmed from the handbook's occupancy table. The travel distance, exit number and width values are taken equal to the England profile until checked against the current handbook (the gov.scot text could not be fetched from this environment)."
- ],
+ "egressRules": "scotland-nondomestic",
+ "warnings": [],
  "files": [
   {
    "path": "base/Tanfield_F3_BASE_R01.dxf",
@@ -24,13 +22,13 @@
   },
   {
    "path": "entry_egress.dxf",
-   "bytes": 882708,
-   "sha256": "436f7855d08e63af2c4c0f58185a2d63794a57e3859cc85e872c2167c7d4673e"
+   "bytes": 882488,
+   "sha256": "f0d031778155eebc39d67fdcd988e71aee43d517fb454cc781d6e714dd0f65d4"
   },
   {
    "path": "entry_egress.json",
-   "bytes": 7500,
-   "sha256": "6750c05a4dce6aa6102a852e4f2b3f79a1473f5e47a5133d845d8e84e33a3436"
+   "bytes": 7791,
+   "sha256": "33349621320c82906acc987d18cb2c6bd5c2edbbd66eebd9bc513b6d4620625b"
   },
   {
    "path": "schedule.json",
@@ -44,13 +42,13 @@
   },
   {
    "path": "shell_plan.pdf",
-   "bytes": 83719,
-   "sha256": "a854fd72efcb60fa68fe4e3a7c2464a315f02f5e002778a9b97b4f397f262540"
+   "bytes": 83992,
+   "sha256": "804c57d6f220a4ce9bcfcd1041e348d7fe0f55671e3359c363bc5a11d4b18d7c"
   },
   {
    "path": "shell_plan.png",
-   "bytes": 246242,
-   "sha256": "f5829436b14029d8ab29b7732bd3a569ccb6f233d138ef67075f3dea15a7f2ef"
+   "bytes": 244206,
+   "sha256": "d58c7c56f3c2ffab4ea24900d29a457a1c83df797a994e90b62d92466c5dfc05"
   }
  ]
 }

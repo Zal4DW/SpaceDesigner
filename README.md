@@ -65,25 +65,39 @@ Copy the shape of `projects/tanfield-f3/` (the tests also build a small syntheti
 
 Flow and fire planning depend on knowing where people come in and get out, so this is a gate, not a note. Each entry in `openings` has an `id`, `type`, `name` and `evidence`, plus either `points` (the two door jambs on the boundary, in mm) or `label` with `widthMm` (placed on the nearest stretch of boundary). `type` is `entrance`, `fire-exit`, `entrance-and-exit` or `door` (a door of the space that is not an exit). Mark guesses with `widthAssumed` or `roleAssumed`; they pass but are reported as warnings.
 
-Door swings are read from the base: any arc of 80 to 100 degrees with a 600 to 1,400 mm leaf hinged near the boundary. An opening within `doorMatchMm` (1,500 mm) of a swing takes its leaf width, less 75 mm for the stop and open leaf, as its clear width, and a label-placed opening is moved to the swing. Swings near the boundary that match no opening are listed for review.
+Door swings are read from the base: any arc (or arc-shaped spline) of 80 to 100 degrees with a 600 to 1,400 mm leaf hinged near the boundary. An opening within `doorMatchMm` (1,500 mm) of a swing takes its leaf width, less 75 mm for the stop and open leaf, as its clear width. A second swing hinged about the two leaf widths away (within `doorPairToleranceMm`, 300 mm) makes a pair of leaves, and both count. A label-placed opening is moved onto its swing. Swings near the boundary that match no opening are listed for review.
 
-The `egress` block chooses a rule profile and overrides any default:
+The `egress` block chooses the rule profile for the jurisdiction and overrides any default:
 
 ```json
 "egress": {"profile": "scotland-nondomestic", "labelLayer": "A-CORE-LABELS",
            "exitLabelPattern": "FIRE EXIT"}
 ```
 
-Profiles live in `src/spaceplanner/rules/egress_profiles.json`: `england-adb-vol2` (the default) and `scotland-nondomestic`, both for office use. Each holds the floor space factor, exits by occupancy, exit widths by occupancy, whether the widest exit is discounted, travel limits in one and in more than one direction, the direct distance factor and the alternative-route angle. Both are marked unverified until their figures are checked against the current official text; the gate says so in its warnings. Other defaults: `minEntrances` 1, `minEgress` (from occupancy), `minClearWidthMm` 750, `onBoundaryToleranceMm` 150, `leafToClearDeductionMm` 75, `labelMatchMm` 2,500, `designOccupancy` (from area or headcount, whichever is higher), `gridMm` 200, `minPassageMm` 300 (gaps narrower than this, such as between a column and the glazing, are left out of the travel check).
+Profiles live in `src/spaceplanner/rules/egress_profiles.json`, each with its source and the clause for every figure, checked against the official text on 19 December 2026:
+
+| | `england-adb-vol2` (default) | `scotland-nondomestic` |
+|---|---|---|
+| Source | Approved Document B Volume 2, 2019 with amendments to 2026 | Technical Handbook 2022, Non-domestic, 2.9 |
+| Occupancy | 6.0 m² per person (Table D1) | 6.0 m² per person (Table 2.10) |
+| Exits | 1 up to 60 people, 2 up to 600, then 3 (Table 2.2) | the same (Tables 2.12, 2.13) |
+| Width | per exit: 750 mm for 60, 850 for 110, 1,050 for 220, then 5 mm a person (Table 2.3) | 5.3 mm a person in total (2.9.8); doors at least 800 mm for up to 100 people served, 850 mm up to 225 |
+| Widest exit | discounted where two exits are needed (2.21 to 2.22) | discounted (2.9.8) |
+| Travel | 18 m one direction, 45 m more than one (Table 2.1) | 18 m and 45 m (Table 2.11), along the route (2.9.4) |
+| Direct distance | two thirds of travel, layout unknown (Table 2.1 note 1) | not used |
+| Alternatives | 45 degrees apart (2.10) | 45 degrees plus 2.5 degrees for each metre already travelled (2.9.9) |
+| Route width | not checked here | 1,200 mm escape routes: travel is measured through 1,200 mm passages |
+
+Other defaults: `minEntrances` 1, `minEgress` (from occupancy), `minClearWidthMm` 750 (exits only; an entrance that is not an exit gets a warning below it), `onBoundaryToleranceMm` 150, `leafToClearDeductionMm` 75 per leaf, `labelMatchMm` 2,500, `designOccupancy` (from area or headcount, whichever is higher), `gridMm` 200, `minPassageMm` 300 (gaps narrower than this, such as between a column and the glazing, are left out of the travel check).
 
 The gate fails the build when any of these fail:
 
-1. opening types are known, with enough entrances, and enough egress doors for the occupancy;
-2. every entrance and exit is at least the minimum clear width, and exit capacity covers the occupancy with the widest exit discounted (where two exits are needed);
+1. opening types are known, with enough entrances, and enough exits for the occupancy;
+2. every exit is at least its minimum clear width for the people it serves (the share of the floor nearest to it), and exit capacity covers the occupancy with the widest exit discounted;
 3. door jambs sit on the demise boundary;
-4. every exit label in the base has an egress door near it (when `labelLayer` is set);
-5. on the empty floor, walking around columns: every point reaches an exit, within the travel limit, and any area with one direction of escape only (no two exits at least 45 degrees apart) reaches a second direction within the one-direction limit;
-6. direct distances, at two thirds of those limits, because the layout is unknown.
+4. every exit label in the base has an exit near it (when `labelLayer` is set);
+5. on the empty floor, walking around columns: every point reaches an exit within the travel limit, and any area with one direction of escape only reaches a second direction within the one-direction limit, with the divergence the profile asks for;
+6. direct distances, where the profile uses them.
 
 The report is `outputs/entry_egress.json`. `outputs/entry_egress.dxf` adds layers `A-ENTRY-EGRESS` (doors, clear zones, hinges, IDs) and `A-EGRESS-TRAVEL` (one-direction points) to a copy of the base, and the shell plan shows travel contours. `outputs/release.json` lists every output with its SHA-256; builds are byte-for-byte repeatable.
 
