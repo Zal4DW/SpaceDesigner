@@ -121,9 +121,9 @@ def test_tanfield_entry_and_egress(tanfield_build):
 
 
 def test_sliver_behind_a_column_is_not_cut_off(synthetic):
-    # A column 30 mm off the east wall leaves a gap no one can stand in.
+    # A column tucked into a corner leaves a pocket no one can stand in.
     _edit(synthetic, lambda d: d.update(columns=[
-        {"id": "C-EDGE", "centre": [23720, 7000], "shape": "round", "displayRadiusMm": 250,
+        {"id": "C-EDGE", "centre": [23700, 300], "shape": "round", "displayRadiusMm": 250,
          "evidence": "test"}]))
     assert build(synthetic, plan=False) == 0
     assert _report(synthetic)["travel"]["unreachableCells"] == 0
