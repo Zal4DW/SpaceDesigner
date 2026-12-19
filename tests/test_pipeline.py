@@ -1,6 +1,5 @@
 import json
 import re
-import shutil
 
 import pytest
 from shapely.geometry import Polygon
@@ -29,19 +28,6 @@ def test_failed_base_check_stops_the_run(synthetic):
     (synthetic / "project.json").write_text(json.dumps(project))
     assert build(synthetic, plan=False) == 2
     assert not (synthetic / "outputs" / "shell.json").exists()
-
-
-@pytest.fixture(scope="module")
-def tanfield_build(tmp_path_factory):
-    folder = tmp_path_factory.mktemp("tanfield")
-    for name in ["project.json", "brief.json", "areas.csv", "interpretation.json"]:
-        shutil.copy(TANFIELD / name, folder / name)
-    shutil.copytree(TANFIELD / "source", folder / "source")
-    project = json.loads((folder / "project.json").read_text())
-    project.pop("viewerData")
-    (folder / "project.json").write_text(json.dumps(project))
-    assert build(folder) == 0
-    return folder
 
 
 def test_tanfield_shell_matches_the_base_and_viewer(tanfield_build):

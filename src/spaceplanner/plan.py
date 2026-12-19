@@ -25,6 +25,9 @@ EDGE_STYLES = {
     "atrium-glazing": ("#8e5bb5", 2.2, "Internal or atrium glazing"),
 }
 
+ENTRANCE_COLOUR = "#1e8449"
+EXIT_COLOUR = "#c0392b"
+
 
 def plot_shell(shell: Shell, base: Drawing, out_png: Path, out_pdf: Path | None, *,
                title: str, subtitle: str, footer: str, notes: list[str]) -> None:
@@ -56,12 +59,14 @@ def plot_shell(shell: Shell, base: Drawing, out_png: Path, out_pdf: Path | None,
             ax.add_collection(LineCollection(segments, colors=colour, linewidths=weight,
                                              capstyle="butt", zorder=4))
     for opening, zone in shell.exit_zones():
+        colour = ENTRANCE_COLOUR if opening.type.startswith("entrance") else EXIT_COLOUR
         ax.add_patch(PolygonPatch(list(zone.exterior.coords), closed=True, facecolor="none",
-                                  edgecolor="#c0392b", lw=0.5, hatch="////", zorder=3))
-        ax.plot([opening.a[0], opening.b[0]], [opening.a[1], opening.b[1]], color="#c0392b",
+                                  edgecolor=colour, lw=0.5, hatch="////", zorder=3))
+        ax.plot([opening.a[0], opening.b[0]], [opening.a[1], opening.b[1]], color=colour,
                 lw=2.6, solid_capstyle="butt", zorder=5)
         mid = ((opening.a[0] + opening.b[0]) / 2, (opening.a[1] + opening.b[1]) / 2)
-        ax.text(mid[0], mid[1], f" {opening.name}", fontsize=5, color="#c0392b", zorder=8)
+        ax.text(mid[0], mid[1], f" {opening.id.split('-')[-1]} {opening.name}", fontsize=5,
+                color=colour, zorder=8)
     for column in shell.columns:
         ax.add_patch(PolygonPatch(list(column.footprint().exterior.coords), closed=True,
                                   facecolor="#87979d", edgecolor="#39424a", lw=0.3, zorder=6))
@@ -79,8 +84,11 @@ def plot_shell(shell: Shell, base: Drawing, out_png: Path, out_pdf: Path | None,
         fig.add_artist(plt.Line2D([0.04, 0.07], [y + 0.004, y + 0.004], color=colour, lw=2.2))
         fig.text(0.078, y, label, fontsize=7.5, color="#536170")
         y -= 0.022
-    fig.add_artist(plt.Line2D([0.04, 0.07], [y + 0.004, y + 0.004], color="#c0392b", lw=2.6))
-    fig.text(0.078, y, "Opening, with hatched exit clearance", fontsize=7.5, color="#536170")
+    for colour, label in ((ENTRANCE_COLOUR, "Entrance, with hatched clearance"),
+                          (EXIT_COLOUR, "Fire exit, with hatched clearance")):
+        fig.add_artist(plt.Line2D([0.04, 0.07], [y + 0.004, y + 0.004], color=colour, lw=2.6))
+        fig.text(0.078, y, label, fontsize=7.5, color="#536170")
+        y -= 0.022
 
     fig.text(0.04, 0.17, f"5 m  (1:{scale:.0f} at A3)", fontsize=8, color="#536170")
     bar = fig.add_axes([0.04, 0.15, 5000 / scale / 420, 0.012])
