@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#18202a"><title>Tanfield F3 | Shell Explorer</title><meta name="description" content="Explore a scaled conceptual 3D model of the existing Tanfield Suite F3 office shell."><style>
+body{margin:0}
+#startup[hidden],#startup [hidden],#app[hidden]{display:none!important}
+#startup{position:fixed;inset:0;z-index:10;overflow:auto;overscroll-behavior:contain;background:#e5ebee;color:#192b34;font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex;box-sizing:border-box;padding:max(18px,env(safe-area-inset-top)) 16px max(22px,env(safe-area-inset-bottom))}
+#startup *{box-sizing:border-box}
+#startup article{width:100%;max-width:420px;margin:auto;background:#fff;border-radius:20px;padding:clamp(16px,5vw,25px);box-shadow:0 10px 38px #10293310}
+#startup .title{display:flex;align-items:center;justify-content:space-between;color:#276b68;font-size:12px;font-weight:700;letter-spacing:.09em}
+#clock{font:600 13px ui-monospace,monospace;letter-spacing:0}
+#startup h1{font-size:23px;letter-spacing:-.5px;line-height:1.2;margin:13px 0 8px;overflow-wrap:anywhere}
+#startup p{margin:7px 0 0;font-size:14px;overflow-wrap:anywhere;color:#455e68}
+#startup #environment{font-size:12px;font-variant-numeric:tabular-nums}
+#events{list-style:none;padding:0;margin:15px 0 0;border-top:1px solid #d6e0e3;max-height:38vh;max-height:min(38dvh,345px);overflow:auto}
+#events li{display:flex;align-items:baseline;gap:9px;font-size:14px;border-bottom:1px solid #e5ecee;padding:5px 0;overflow-wrap:anywhere}
+#events time{font:12px ui-monospace,monospace;flex:none;min-width:49px;color:#5c727a}
+#events li:last-child{font-weight:650;color:#1e6762}
+#startup #problem,#startup #previous{background:#fff1e1;color:#843f16;padding:9px 11px;border-radius:8px;font-size:13px;white-space:pre-line}
+#startup button{font:600 15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#246763;color:#fff;border:0;border-radius:11px;min-height:45px;padding:10px 15px;margin-top:14px;width:100%;cursor:pointer}
+#startup #retry{background:#e5eeef;color:#214941}
+#startup #note{font-size:13px;margin-top:12px}
+@media(max-height:520px){#startup{padding-block:9px}#startup article{padding:13px 17px}#startup h1{font-size:19px;margin:4px 0}#events{max-height:26dvh;margin-top:6px}}
+</style></head>
+<body>
+<section id="startup" aria-labelledby="phase">
+ <article>
+  <div class="title">TANFIELD &nbsp; / &nbsp; F3 <span id="clock">START-UP LOG</span></div>
+  <h1 id="phase" role="status">Page received</h1>
+  <p id="environment">Waiting for the start-up script</p>
+  <p id="previous" hidden></p>
+  <ol id="events" aria-label="Start-up log"><li><time>0.00s</time>Page received</li></ol>
+  <p id="problem" hidden></p>
+  <p id="note">If this stops here, take a screenshot of this panel.</p>
+  <button id="begin" hidden>Start 3D</button>
+  <button id="continue" hidden>Open explorer</button>
+  <button id="retry" hidden>Retry</button>
+ </article>
+</section>
+<main id="app" inert hidden>
+<canvas id="view" aria-label="Interactive three-dimensional office model"></canvas>
+<header><div class="identity"><div class="mark" aria-hidden="true">T</div><div><h1>Tanfield</h1><p>Suite F3 · First floor</p></div></div><button id="info" class="icon-btn" aria-label="Model information" title="Model information">i</button></header>
+<div class="controls top"><div class="segmented" role="group" aria-label="Viewing mode"><button class="selected" id="walk">Walkthrough</button><button id="overview">Overview</button></div><div class="segmented finishes" role="group" aria-label="Interior finish"><button data-finish="white" aria-pressed="false">White model</button><button data-finish="existing" aria-pressed="true" class="selected">Existing</button></div><div class="toggles"><button id="ceiling" aria-pressed="true" title="Show or hide ceiling"><span class="toggle-dot"></span>Ceiling</button><button id="outside" aria-pressed="true" title="Show or hide exterior context"><span class="toggle-dot"></span>Exterior</button></div></div>
+<div id="viewName" role="status" class="view-name">Explore the shell</div>
+<button id="mapToggle" class="map-toggle" aria-expanded="true" aria-controls="mini"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg><span>Plan</span></button>
+<section id="mini" class="minimap"><div class="mini-heading"><span>Floor plan</span><small>Tap to move</small></div><canvas id="map" aria-label="Miniature floor plan"></canvas><div class="mini-bottom"><span>7,062 sq ft</span><span id="position">Eye height 1.65 m</span></div></section>
+<div id="touchMove" class="joystick" aria-label="Movement control"><div class="joystick-ring"><div id="stick" class="stick"></div></div><span>Move</span></div>
+<div id="hint" class="hint"><span>Drag to look</span><span class="desktop-hint"> · WASD to move</span><span class="mobile-hint"> · Joystick to walk</span></div>
+<nav class="bottom-controls" aria-label="Viewpoint bookmarks">
+<div class="views">
+<button class="step" id="previousSpot" aria-label="Previous viewpoint" title="Previous viewpoint"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 5h2v14H5zm14 0L9 12l10 7z"/></svg></button>
+<div id="spotBar"></div>
+<button id="chooseSpot" aria-haspopup="dialog" aria-controls="bookmarks">
+<svg width="19" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4z"/></svg>
+<span><small id="counter"></small><strong id="currentSpot"></strong></span>
+<svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<button class="step" id="nextSpot" aria-label="Next viewpoint" title="Next viewpoint"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 5h2v14h-2zM5 5l10 7-10 7z"/></svg></button>
+</div><button id="reset" class="reset" title="Reset viewpoint" aria-label="Reset viewpoint"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 1 2.5 6.3M3 12V5m0 7h7"/></svg></button></nav>
+<dialog id="bookmarks" aria-labelledby="bookmarksTitle"><div class="dialog-head"><h2 id="bookmarksTitle">Viewpoints</h2><button class="icon-btn" id="closeSpots" aria-label="Close viewpoints">×</button></div><div id="spotList"></div></dialog>
+<div id="tip" role="status" class="toast"></div>
+<dialog id="about"><div class="dialog-head"><h2>Concept shell model</h2><button id="closeInfo" class="icon-btn" aria-label="Close information">×</button></div><p>Suite F3 covers 7,062 sq ft. The model follows the scaled letting plan and uses a 2.7 m ceiling height.</p>
+<figure><img loading="lazy" src="first-floor.jpeg" alt="First-floor office with a grey patterned floor and dark atrium frames"><figcaption>First-floor office · brochure page 9</figcaption></figure>
+<figure><img loading="lazy" src="atrium.jpeg" alt="Tanfield atrium seen from the lower level with a tree, timber seating and a glass balustrade"><figcaption>Shared atrium from below · brochure page 6</figcaption></figure>
+<p>Existing mode interprets these photographs. The brochure does not identify the exact F3 viewpoint. Flooring, privacy film, light positions and the view across the atrium are approximate. White model keeps the same footprint and viewing position.</p>
+<a href="https://tanfield-edinburgh.com/wp-content/uploads/2024/10/Tanfield_Brochure-2024.pdf#page=6" target="_blank" rel="noopener">View the Tanfield brochure</a>
+<dl><dt>View outside</dt><dd>The 360° panorama is an AI-generated interpretation of Canonmills based on the site plan, aerial photographs and nearby riverside views. The sightlines from Suite F3 are approximate. At Treetops, turn right to look towards the Water of Leith. At End bay, look across the approach and gardens.<br><small id="panoStatus">Loading the panorama</small></dd><dt>Controls</dt><dd>Use the previous and next buttons to tour the seven viewpoints. On a phone, tap the viewpoint name to see the full list. Tap a marker on the plan to recall its view. Drag the view to look around. Walk using the joystick or keyboard WASD. Tap inside the floor plan to move to a new position. Switch to overview for an orbitable model.</dd></dl><a href="https://www.google.com/maps/search/?api=1&query=Tanfield%2C+1+Inverleith+Row%2C+Edinburgh" target="_blank" rel="noopener">Location and Street View</a><a href="https://www.edinburgh.gov.uk/downloads/file/23069/tanfield#page=2" target="_blank" rel="noopener">Council site map</a><a href="https://www.geograph.org.uk/photo/4409819" target="_blank" rel="noopener">Water of Leith at Tanfield · Malc McDonald</a><a href="https://www.geograph.org.uk/photo/1919760" target="_blank" rel="noopener">Riverbank and Tanfield House · Christine Johnstone</a><a href="https://commons.wikimedia.org/wiki/File:Brandon_Terrace,_Tanfield,_Edinburgh_-_geograph.org.uk_-_4409824.jpg" target="_blank" rel="noopener">Brandon Terrace · Malc McDonald</a><a href="https://www.360imagery.co.uk/portfolio/tanfield/" target="_blank" rel="noopener">Original property virtual tour</a><a href="?debug=1">Restart with start-up log</a><button id="closeInfo2" class="primary">Continue exploring</button></dialog>
+</main>
+<script async src="startup.js?panorama=1"></script></body></html>
