@@ -208,7 +208,8 @@ if(withGallery){
  }
  // Back wall behind the shopfronts on both levels, away from the suite, so no
  // gaps open onto the exterior view.
- {const back=new T.Mesh(new T.CylinderGeometry(r+.6,r+.6,8.5,64,1,true,.68,2*Math.PI-1.36),solid(0xd9d8d4));back.material.side=T.BackSide;back.position.set(origin.x,4.68-4.25,origin.y);gallery.add(back)}
+ {const back=new T.Mesh(new T.CylinderGeometry(r+.6,r+.6,8.5,64,1,true,.68,2*Math.PI-1.36),solid(0xd9d8d4));back.material.side=T.BackSide;back.userData.keep=true;back.position.set(origin.x,4.68-4.25,origin.y);gallery.add(back)
+  annulus(r,r+.62,-.025,limestone)}
  const foliage=[0x456b40,0x79944e,0x4e7744,0x587640,0x678d50].map(c=>solid(c))
  const bark=solid(0x795b42)
  instance(gallery,bark,origin.x-.55,-1.19,origin.y+.5,.17,5.16,.17,.3,unit,-.087)
@@ -227,7 +228,7 @@ if(withGallery){
  // neutral materials, so the simplified hall with its open void is no longer needed.
  const neutral=solid(0xe9eae8,.9),neutralGlass=solid(0xd8e6ee,.2,{transparent:true,opacity:.18,depthWrite:false})
  const galleryParts=[]
- if(withGallery)gallery.traverse(o=>{if(o.isMesh&&!o.material.isMeshBasicMaterial)galleryParts.push([o,o.material,o.material.transparent?neutralGlass:neutral])})
+ if(withGallery)gallery.traverse(o=>{if(o.isMesh&&!o.userData.keep&&!o.material.isMeshBasicMaterial)galleryParts.push([o,o.material,o.material.transparent?neutralGlass:neutral])})
  shell.children.forEach(o=>{if(palette.has(o.material))changes.push([o,o.material,o.material===trim&&o.position.y>.2?silver:palette.get(o.material)])})
  return function apply(real){
   changes.forEach(([o,old,next])=>o.material=real?next:old)
