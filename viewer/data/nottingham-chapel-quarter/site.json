@@ -1,0 +1,258 @@
+{
+ "title": "Chapel Quarter",
+ "subtitle": "5th Floor West · Nottingham",
+ "mark": "C",
+ "place": "Nottingham",
+ "startupTitle": "CHAPEL QUARTER   /   5TH FLOOR WEST",
+ "description": "A scaled concept 3D model of the empty shell at Chapel Quarter, 5th Floor West, Nottingham.",
+ "areaLabel": "5,446 sq ft",
+ "about": {
+  "heading": "Concept shell",
+  "paragraphs": [
+   "Chapel Quarter, 5th Floor West, Nottingham NG1 6HQ: 5,446 sq ft (505.97 m²) NIA as marketed. The model is built from the floor plan in the JLL letting brochure, scaled from the published areas of three demises on the same sheet, which agree within half a per cent. The drawn desks (1.8 m) and the 6.0 m column grid support the scale. There was no survey; ceiling height (2.7 m) is assumed.",
+   "The shell, columns, window walls and doors are generated from the frozen base drawing (R01) by the same pipeline as the Tanfield model. No coordinates were placed by hand, and the viewpoints were chosen automatically from the shell.",
+   "Existing finishes follow the brochure photographs: grey quarter-turned carpet tiles, plastered white walls and columns with oak skirting, a 600 mm suspended ceiling with recessed LED panels and swirl diffusers, and pale framed glazing. Patterns and colours are interpretations, not a survey."
+  ],
+  "facts": [
+   [
+    "Controls",
+    "Use the previous and next buttons to tour the viewpoints. Drag to look around. Walk with the joystick or WASD. Tap the plan to move. Switch to Overview for an orbitable model. Tap the site name to switch between sites."
+   ],
+   [
+    "Entry and exit",
+    "Entrance from the lift lobby at the south end. Two escape routes in different directions: the north stair door and the pair of doors to the south-west stair, measured from the door swings on the brochure plan (1.45 m clear). On the empty floor the furthest walk to an exit is 21.4 m, against 45 m allowed (Approved Document B, Volume 2). A concept check, not a fire strategy."
+   ],
+   [
+    "Orientation",
+    "The plan was matched to the OpenStreetMap outline of the building: the long window wall faces south-west over Maid Marian Way. The bearing is approximate, not surveyed."
+   ]
+  ],
+  "links": [
+   {
+    "text": "Chapel Quarter letting brochure (JLL)",
+    "href": "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/6c3287ee2926506b829137364db3f6ae-Final%20Brochure%20%20Chapel%20Quarter%20Brochure%20V4.pdf"
+   }
+  ]
+ },
+ "floorLevelM": 17.5,
+ "views": [
+  {
+   "id": "arrival",
+   "name": "Arrival",
+   "detail": "From the lift lobby entrance into the floor",
+   "at": [
+    -6.21,
+    15.41
+   ],
+   "look": [
+    -6.9,
+    11.47
+   ]
+  },
+  {
+   "id": "along-1",
+   "name": "South-west windows",
+   "detail": "Along the south-west window wall",
+   "at": [
+    3.79,
+    -13.96
+   ],
+   "look": [
+    3.1,
+    -10.03
+   ]
+  },
+  {
+   "id": "along-2",
+   "name": "North-east windows",
+   "detail": "Towards the north-east window wall",
+   "at": [
+    9.19,
+    -9.06
+   ],
+   "look": [
+    11.19,
+    -5.59
+   ]
+  },
+  {
+   "id": "towards-windows",
+   "name": "Towards the windows",
+   "detail": "Across the floor to the glazing",
+   "at": [
+    -1.8,
+    17.19
+   ],
+   "look": [
+    -3.8,
+    13.73
+   ]
+  },
+  {
+   "id": "across",
+   "name": "Across the floor",
+   "detail": "The longest view in the suite",
+   "at": [
+    8.2,
+    2.19
+   ],
+   "look": [
+    4.44,
+    0.82
+   ]
+  }
+ ],
+ "baseRevision": "R02",
+ "baseSha256": "94e9ec068a2e10cfe5745fa7a9e471e1374264c2fa961e2c2299fe2937c81080",
+ "context": {
+  "startDeg": -114,
+  "radiusM": 64,
+  "note": "The 360° panorama is an AI-generated interpretation of central Nottingham from about 19 m above Chapel Bar, using the brochure's fifth-floor photograph for character and light. Landmarks (the Council House dome to the east, the castle to the south, the Albert Hall to the west) are placed by approximate bearing. It is not a site photograph.",
+  "generated": true,
+  "verifiedBearing": false,
+  "model": "Google Nano Banana 3 (gemini-nano-banana-3)",
+  "generatedOn": "2026-12-19",
+  "image": "chapel-quarter-panorama.webp"
+ },
+ "finishes": {
+  "floor": "checker-carpet",
+  "tileM": 0.5,
+  "ceiling": "grid-600",
+  "frames": "silver",
+  "evidence": "Brochure pages 4 and 5. Colours and carpet grain are cut from the photographs by `spaceplanner build` (finishes.samples), white balanced against the ceiling.",
+  "glazingSillM": 0.05,
+  "samples": [
+   {
+    "surface": "floor",
+    "photo": "typical-floor.jpeg",
+    "page": 4,
+    "region": [
+     380,
+     540,
+     1000,
+     620
+    ],
+    "pattern": "checker",
+    "sizeM": 0.5,
+    "whiteReference": false,
+    "note": "Tile tones from the quarter-turned carpet in the foreground, clear of sunlit patches; fibre grain from the near carpet in the fifth-floor photograph",
+    "rawTones": [
+     "#828183",
+     "#726f6e"
+    ],
+    "rawColour": "#797778",
+    "grainFrom": {
+     "photo": "fifth-floor-glazing.jpeg",
+     "region": [
+      860,
+      630,
+      1180,
+      737
+     ]
+    },
+    "grain": "sample-floor.webp",
+    "colour": "#9d9897",
+    "tones": [
+     "#a9a5a5",
+     "#948e8b"
+    ],
+    "whiteBalance": {
+     "reference": "ceiling",
+     "gain": [
+      1.301,
+      1.28,
+      1.259
+     ]
+    }
+   },
+   {
+    "surface": "ceiling",
+    "photo": "typical-floor.jpeg",
+    "page": 4,
+    "region": [
+     1140,
+     130,
+     1330,
+     185
+    ],
+    "pattern": "plain",
+    "whiteReference": true,
+    "note": "600 mm ceiling tiles between light panels; used as the white reference",
+    "rawColour": "#b7babd",
+    "colour": "#eeeeee",
+    "whiteBalance": {
+     "reference": "ceiling",
+     "gain": [
+      1.301,
+      1.28,
+      1.259
+     ]
+    }
+   },
+   {
+    "surface": "wall",
+    "photo": "typical-floor.jpeg",
+    "page": 4,
+    "region": [
+     1010,
+     250,
+     1200,
+     380
+    ],
+    "pattern": "plain",
+    "whiteReference": false,
+    "note": "Plain painted end wall",
+    "rawColour": "#b7bec7",
+    "colour": "#eef3fb",
+    "whiteBalance": {
+     "reference": "ceiling",
+     "gain": [
+      1.301,
+      1.28,
+      1.259
+     ]
+    }
+   },
+   {
+    "surface": "skirting",
+    "photo": "typical-floor.jpeg",
+    "page": 4,
+    "region": [
+     1000,
+     391,
+     1220,
+     397
+    ],
+    "pattern": "plain",
+    "whiteReference": false,
+    "note": "Timber skirting along the end wall",
+    "rawColour": "#7e5939",
+    "colour": "#a47248",
+    "whiteBalance": {
+     "reference": "ceiling",
+     "gain": [
+      1.301,
+      1.28,
+      1.259
+     ]
+    }
+   }
+  ],
+  "floorTones": [
+   "#a9a5a5",
+   "#948e8b"
+  ]
+ },
+ "photos": [
+  {
+   "file": "fifth-floor-glazing.jpeg",
+   "caption": "Fifth floor glazing · brochure page 5",
+   "alt": "Open office floor with grey carpet tiles, a white column and full-height glazing over red brick Victorian buildings"
+  },
+  {
+   "file": "typical-floor.jpeg",
+   "caption": "Typical office floor · brochure page 4",
+   "alt": "Long open floor with checked grey carpet tiles, white columns with oak skirting and a suspended ceiling with recessed lights"
+  }
+ ]
+}

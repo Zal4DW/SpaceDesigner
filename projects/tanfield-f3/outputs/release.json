@@ -37,18 +37,18 @@
   },
   {
    "path": "shell.json",
-   "bytes": 22610,
-   "sha256": "7bfa75510843fd36fbe25e9767e376e4595d296a8f1af02f712bc219b7526d6f"
+   "bytes": 23132,
+   "sha256": "55d33fd69d2f7530bfb8ccef8a5b76d9ceb614a3b31ce9841297ed64edf39a32"
   },
   {
    "path": "shell_plan.pdf",
-   "bytes": 83992,
-   "sha256": "804c57d6f220a4ce9bcfcd1041e348d7fe0f55671e3359c363bc5a11d4b18d7c"
+   "bytes": 84082,
+   "sha256": "524859690a3fb2a6d63e4af3c92491f6f7f7e0875a3bfecf2432ab25a49977f5"
   },
   {
    "path": "shell_plan.png",
-   "bytes": 244206,
-   "sha256": "d58c7c56f3c2ffab4ea24900d29a457a1c83df797a994e90b62d92466c5dfc05"
+   "bytes": 247244,
+   "sha256": "f82f5950e99140620e390a1296dfa46f1e353b7ebb0f7cabb727482173b81cbc"
   }
  ]
 }

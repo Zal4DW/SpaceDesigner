@@ -1,0 +1,30 @@
+{
+ "entrance": {
+  "id": "main-entrance",
+  "name": "Main entrance",
+  "detail": "Just outside the lift lobby entrance, door open, looking in",
+  "at": [
+   -8.706,
+   19.969
+  ],
+  "look": [
+   -5.244,
+   13.656
+  ],
+  "door": [
+   [
+    -8.63,
+    18.642
+   ],
+   [
+    -7.628,
+    19.192
+   ]
+  ],
+  "into": [
+   0.4808,
+   -0.8768
+  ],
+  "opening": "CQ5W-EX-O01"
+ }
+}

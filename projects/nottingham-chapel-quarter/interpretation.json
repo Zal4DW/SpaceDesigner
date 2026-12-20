@@ -1,0 +1,368 @@
+{
+ "basis": "Interpretation of the frozen base revision R01, read from the JLL brochure plan (page 5) and its photographs. Review before reuse.",
+ "baseRevision": "R01",
+ "heightMm": 2600,
+ "levels": {
+  "slabToSlabMm": 3500,
+  "slabToSlabSource": "estimated",
+  "range": [
+   3400,
+   3900
+  ],
+  "raisedFloorMm": 150,
+  "slabMm": 300,
+  "doorHeadMm": 2100,
+  "evidence": "Not published. Estimated from the brochure cover photograph: the floor markers L3, L4 and L5 on the glazed stair tower are about 186 px apart, against about 125 px for the ground floor entrance doors (taken as 2.1 to 2.4 m tall), which gives 3.4 to 3.9 m a storey once the upward foreshortening is allowed for. The lowest reading, rounded to 3.5 m, is used as the worst case. The brochure lists raised floors, suspended ceilings and VRF air conditioning but no depths: raised floor 150 mm and slab 300 mm are typical figures, and the clear height is then set at 2.6 m (the low end of the usual 2.6 to 2.75 m), leaving a 450 mm ceiling zone for the VRF cassettes."
+ },
+ "edgeToleranceMm": 200,
+ "defaultEdgeType": "wall",
+ "edgeRuns": [
+  {
+   "type": "external-glazing",
+   "name": "South-west window wall",
+   "points": [
+    [
+     9147,
+     11873
+    ],
+    [
+     27339,
+     42732
+    ]
+   ],
+   "evidence": "Brochure plan: continuous glazed facade with mullion marks; page 5 photograph shows full-height windows"
+  },
+  {
+   "type": "external-glazing",
+   "name": "North-east window wall",
+   "points": [
+    [
+     36149,
+     27855
+    ],
+    [
+     38748,
+     32271
+    ]
+   ],
+   "evidence": "Brochure plan: the demise meets the north-east facade line here"
+  },
+  {
+   "type": "wall",
+   "name": "Core wall",
+   "points": [
+    [
+     23948,
+     16889
+    ],
+    [
+     31369,
+     16889
+    ]
+   ],
+   "evidence": "Brochure plan: WC and service core"
+  },
+  {
+   "type": "wall",
+   "name": "Party line to 5th Floor East",
+   "points": [
+    [
+     31369,
+     16889
+    ],
+    [
+     36528,
+     27618
+    ]
+   ],
+   "evidence": "Brochure plan: boundary between the West and East demises"
+  }
+ ],
+ "openings": [
+  {
+   "id": "CQ5W-EX-O01",
+   "type": "entrance",
+   "name": "Lift lobby entrance",
+   "points": [
+    [
+     15317,
+     4899
+    ],
+    [
+     16320,
+     4349
+    ]
+   ],
+   "evidence": "Brochure plan page 5: the demise's passage between the two south stairs ends at the lift lobby. Single door swing in the base, leaf about 0.8 m. Counted as the entrance only: the measured clear width (730 mm) is below the 750 mm escape minimum, and the south-west stair has its own doors."
+  },
+  {
+   "id": "CQ5W-EX-O02",
+   "type": "fire-exit",
+   "name": "North stair door",
+   "label": [
+    30470,
+    40900
+   ],
+   "widthMm": 1000,
+   "evidence": "Brochure plan page 5: north stair enclosure on the demise boundary; door position read by eye at the gap in the enclosure, 1.0 m width assumed.",
+   "widthAssumed": true
+  },
+  {
+   "id": "CQ5W-EX-O03",
+   "type": "fire-exit",
+   "name": "South-west stair doors",
+   "points": [
+    [
+     15310,
+     8195
+    ],
+    [
+     16687,
+     7229
+    ]
+   ],
+   "evidence": "Brochure plan page 5: pair of door swings (leaves about 0.78 and 0.83 m) in the south-west wall beside the passage, opening to the south-west stair. The gate measures one leaf, so its clear width is conservative."
+  },
+  {
+   "id": "CQ5W-EX-O04",
+   "type": "door",
+   "name": "WC core door",
+   "label": [
+    24252,
+    16609
+   ],
+   "widthMm": 900,
+   "roleAssumed": true,
+   "evidence": "Brochure plan page 5: door swing at the north-west corner of the WC and kitchen core. Leads into the core, not an escape route."
+  },
+  {
+   "id": "CQ5W-EX-O05",
+   "type": "door",
+   "name": "Core door by the passage",
+   "label": [
+    18446,
+    6969
+   ],
+   "widthMm": 900,
+   "roleAssumed": true,
+   "evidence": "Brochure plan page 5: door swing in the wall between the passage and the core. Room behind not identified."
+  },
+  {
+   "id": "CQ5W-EX-O06",
+   "type": "door",
+   "name": "Core door, south wall",
+   "label": [
+    22687,
+    4796
+   ],
+   "widthMm": 900,
+   "roleAssumed": true,
+   "evidence": "Brochure plan page 5: door swing in the south wall to the core. Room behind not identified."
+  },
+  {
+   "id": "CQ5W-EX-O07",
+   "type": "door",
+   "name": "North-east door",
+   "label": [
+    31937,
+    37038
+   ],
+   "widthMm": 800,
+   "roleAssumed": true,
+   "evidence": "Brochure plan page 5: door swing (leaf about 0.71 m) in the stepped north-east wall. Likely a store or riser; not counted as an exit."
+  }
+ ],
+ "exitClearanceMm": 1500,
+ "columns": [
+  {
+   "id": "CQ5W-EX-C01",
+   "centre": [
+    24789.2,
+    37849.4
+   ],
+   "shape": "square",
+   "displayRadiusMm": 226,
+   "evidence": "SQ-01: isolated 453 mm square on the brochure plan, facade line of the 6.0 m by 8.4 m grid"
+  },
+  {
+   "id": "CQ5W-EX-C02",
+   "centre": [
+    21869.2,
+    32868.7
+   ],
+   "shape": "square",
+   "displayRadiusMm": 222,
+   "evidence": "SQ-03: isolated 445 mm square on the brochure plan, facade line of the 6.0 m by 8.4 m grid"
+  },
+  {
+   "id": "CQ5W-EX-C03",
+   "centre": [
+    18701.1,
+    27476.1
+   ],
+   "shape": "square",
+   "displayRadiusMm": 222,
+   "evidence": "SQ-06: isolated 445 mm square on the brochure plan, facade line of the 6.0 m by 8.4 m grid"
+  },
+  {
+   "id": "CQ5W-EX-C04",
+   "centre": [
+    15656.9,
+    22284.2
+   ],
+   "shape": "square",
+   "displayRadiusMm": 228,
+   "evidence": "SQ-09: isolated 457 mm square on the brochure plan, facade line of the 6.0 m by 8.4 m grid"
+  },
+  {
+   "id": "CQ5W-EX-C05",
+   "centre": [
+    12605.2,
+    17104.7
+   ],
+   "shape": "square",
+   "displayRadiusMm": 226,
+   "evidence": "SQ-12: isolated 453 mm square on the brochure plan, facade line of the 6.0 m by 8.4 m grid"
+  },
+  {
+   "id": "CQ5W-EX-C06",
+   "centre": [
+    9555.0,
+    11914.3
+   ],
+   "shape": "square",
+   "displayRadiusMm": 211,
+   "evidence": "SQ-15: isolated 422 mm square on the brochure plan, facade line of the 6.0 m by 8.4 m grid"
+  },
+  {
+   "id": "CQ5W-EX-C07",
+   "centre": [
+    32069.2,
+    33569.0
+   ],
+   "shape": "square",
+   "displayRadiusMm": 253,
+   "evidence": "SQ-02: isolated 506 mm square on the brochure plan, middle line of the 6.0 m by 8.4 m grid"
+  },
+  {
+   "id": "CQ5W-EX-C08",
+   "centre": [
+    29149.2,
+    28588.3
+   ],
+   "shape": "square",
+   "displayRadiusMm": 222,
+   "evidence": "SQ-05: isolated 445 mm square on the brochure plan, middle line of the 6.0 m by 8.4 m grid"
+  },
+  {
+   "id": "CQ5W-EX-C09",
+   "centre": [
+    25981.0,
+    23195.5
+   ],
+   "shape": "square",
+   "displayRadiusMm": 246,
+   "evidence": "SQ-08: isolated 491 mm square on the brochure plan, middle line of the 6.0 m by 8.4 m grid"
+  },
+  {
+   "id": "CQ5W-EX-C10",
+   "centre": [
+    22926.1,
+    18002.4
+   ],
+   "shape": "square",
+   "displayRadiusMm": 222,
+   "evidence": "SQ-11: isolated 445 mm square on the brochure plan, middle line of the 6.0 m by 8.4 m grid"
+  },
+  {
+   "id": "CQ5W-EX-C11",
+   "centre": [
+    19885.3,
+    12824.3
+   ],
+   "shape": "square",
+   "displayRadiusMm": 253,
+   "evidence": "SQ-14: isolated 506 mm square on the brochure plan, middle line of the 6.0 m by 8.4 m grid"
+  },
+  {
+   "id": "CQ5W-EX-C12",
+   "centre": [
+    37518.3,
+    30366.0
+   ],
+   "shape": "square",
+   "displayRadiusMm": 221,
+   "evidence": "SQ-04: isolated 442 mm square on the brochure plan, inner line of the 6.0 m by 8.4 m grid"
+  },
+  {
+   "id": "CQ5W-EX-C13",
+   "centre": [
+    34597.0,
+    25379.0
+   ],
+   "shape": "square",
+   "displayRadiusMm": 226,
+   "evidence": "SQ-07: isolated 453 mm square on the brochure plan, inner line of the 6.0 m by 8.4 m grid"
+  },
+  {
+   "id": "CQ5W-EX-C14",
+   "centre": [
+    31430.3,
+    19992.4
+   ],
+   "shape": "square",
+   "displayRadiusMm": 228,
+   "evidence": "SQ-10: isolated 457 mm square on the brochure plan, inner line of the 6.0 m by 8.4 m grid"
+  },
+  {
+   "id": "CQ5W-EX-C15",
+   "centre": [
+    15232.9,
+    8571.7
+   ],
+   "shape": "square",
+   "displayRadiusMm": 202,
+   "evidence": "SQ-16: isolated 404 mm square on the brochure plan, south wall of the 6.0 m by 8.4 m grid"
+  },
+  {
+   "id": "CQ5W-EX-C16",
+   "centre": [
+    18099.0,
+    6875.6
+   ],
+   "shape": "square",
+   "displayRadiusMm": 196,
+   "evidence": "SQ-17: isolated 393 mm square on the brochure plan, south wall of the 6.0 m by 8.4 m grid"
+  },
+  {
+   "id": "CQ5W-EX-C17",
+   "centre": [
+    22278.2,
+    4432.1
+   ],
+   "shape": "square",
+   "displayRadiusMm": 204,
+   "evidence": "SQ-18: isolated 407 mm square on the brochure plan, south wall of the 6.0 m by 8.4 m grid"
+  },
+  {
+   "id": "CQ5W-EX-C18",
+   "centre": [
+    31327.7,
+    16582.3
+   ],
+   "shape": "square",
+   "displayRadiusMm": 228,
+   "evidence": "SQ-13: square at the core corner, off the grid; kept for review"
+  }
+ ],
+ "assumptions": [
+  "Clear height 2.6 m assumed (not in the brochure): worst case from a 3.5 m slab to slab estimated from the cover photograph",
+  "Columns 450 mm square as drawn; facade mullion spacing and sill heights are display values",
+  "The outgoing tenant's partitions and furniture are excluded: Cat A shell assumed",
+  "Columns whose footprint does not reach the demise boundary are excluded from the shell"
+ ],
+ "egress": {
+  "profile": "england-adb-vol2",
+  "note": "Two escape routes in different directions: the north stair directly (CQ5W-EX-O02) and the south-west stair through its own doors (CQ5W-EX-O03). The lift lobby door is the entrance. Other doors in the base lead into the core and are not counted."
+ }
+}

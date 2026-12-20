@@ -1,0 +1,344 @@
+{
+ "gate": "entry and egress",
+ "passed": true,
+ "profile": {
+  "name": "england-adb-vol2",
+  "title": "England: Approved Document B, Volume 2 (2019 edition incorporating amendments to 2026), purpose group 3 offices",
+  "source": "https://assets.publishing.service.gov.uk/media/6aa3bb7492e72b8ac437f145/AD_B2_2026.pdf",
+  "verified": true,
+  "checkedOn": "2026-12-19",
+  "references": {
+   "floorSpaceFactorM2": "Table D1",
+   "exitsByOccupancy": "Table 2.2",
+   "widthByOccupancy": "Table 2.3",
+   "travel": "Table 2.1, purpose group 3",
+   "directDistanceFactor": "Table 2.1 note 1",
+   "alternativeAngleDeg": "para 2.10",
+   "discountLargestExit": "paras 2.21 to 2.22"
+  },
+  "floorSpaceFactorM2": 6.0,
+  "exitsByOccupancy": [
+   [
+    60,
+    1
+   ],
+   [
+    600,
+    2
+   ],
+   [
+    null,
+    3
+   ]
+  ],
+  "widthRule": "table",
+  "widthByOccupancy": [
+   [
+    60,
+    750
+   ],
+   [
+    110,
+    850
+   ],
+   [
+    220,
+    1050
+   ]
+  ],
+  "widthPerPersonMmOver": 5,
+  "discountLargestExit": true,
+  "travelOneDirectionM": 18,
+  "travelMoreThanOneM": 45,
+  "directDistanceFactor": 0.6667,
+  "alternativeAngleDeg": 45,
+  "divergencePerMetreDeg": 0
+ },
+ "rules": {
+  "profile": "england-adb-vol2",
+  "minEntrances": 1,
+  "minEgress": null,
+  "minClearWidthMm": 750,
+  "onBoundaryToleranceMm": 150,
+  "leafToClearDeductionMm": 75,
+  "labelLayer": null,
+  "exitLabelPattern": "FIRE EXIT",
+  "labelMatchMm": 2500,
+  "designOccupancy": null,
+  "gridMm": 200,
+  "minPassageMm": 300,
+  "note": "Two escape routes in different directions: the north stair directly (CQ5W-EX-O02) and the south-west stair through its own doors (CQ5W-EX-O03). The lift lobby door is the entrance. Other doors in the base lead into the core and are not counted."
+ },
+ "occupancy": {
+  "design": 84,
+  "byArea": 84,
+  "employees": 20,
+  "areaM2": 503.92
+ },
+ "checks": [
+  {
+   "check": "opening types",
+   "status": "pass",
+   "detail": "7 openings typed as door, entrance, entrance-and-exit, fire-exit"
+  },
+  {
+   "check": "entrances",
+   "status": "pass",
+   "detail": "1 found, 1 required: CQ5W-EX-O01"
+  },
+  {
+   "check": "egress doors",
+   "status": "pass",
+   "detail": "2 found, 2 required for 84 people (503.9 m² at 6.0 m² per person): CQ5W-EX-O02, CQ5W-EX-O03"
+  },
+  {
+   "check": "on boundary",
+   "status": "pass",
+   "detail": "all jambs within 150 mm of the demise boundary"
+  },
+  {
+   "check": "every point reaches an exit",
+   "status": "pass",
+   "detail": "0 of 12502 grid points cut off"
+  },
+  {
+   "check": "travel distance",
+   "status": "pass",
+   "detail": "worst 21.44 m, limit 45 m"
+  },
+  {
+   "check": "one-direction travel",
+   "status": "pass",
+   "detail": "worst 1.74 m before a second direction opens, limit 18 m; 0% of the floor has one direction only"
+  },
+  {
+   "check": "direct distance",
+   "status": "pass",
+   "detail": "worst 20.63 m, limit 30.0 m (two thirds of the travel limit, as the layout is unknown)"
+  },
+  {
+   "check": "one-direction direct distance",
+   "status": "pass",
+   "detail": "worst 1.72 m, limit 12.0 m (layout unknown)"
+  },
+  {
+   "check": "clear width",
+   "status": "pass",
+   "detail": "every door at or above its minimum: CQ5W-EX-O02 1000/750 mm, CQ5W-EX-O03 1454/750 mm"
+  },
+  {
+   "check": "exit capacity",
+   "status": "pass",
+   "detail": "CQ5W-EX-O03 discounted as blocked, 110 people, 84 needed"
+  }
+ ],
+ "warnings": [
+  "CQ5W-EX-O02 width 1000 mm is assumed: no door swing found",
+  "CQ5W-EX-O02 position is assumed: placed from its label",
+  "CQ5W-EX-O04 role as door is assumed",
+  "CQ5W-EX-O05 role as door is assumed",
+  "CQ5W-EX-O06 role as door is assumed",
+  "CQ5W-EX-O07 role as door is assumed",
+  "No labelLayer set: exit labels in the base were not cross-checked",
+  "CQ5W-EX-O01 is an entrance only, 730 mm clear, under the 750 mm an exit would need"
+ ],
+ "notes": [
+  "Clear width is the door leaf less 75 mm for the stop and the open leaf, per leaf",
+  "Travel is measured on the empty floor around columns on a 200 mm grid, through passages at least 300 mm wide; partitions and furniture will lengthen it. Directions are judged by the straight bearing to each exit.",
+  "Exits are measured to the suite doors. Onward escape (galleries, stairs, protected routes) belongs to the base building and is not checked here."
+ ],
+ "doors": [
+  {
+   "id": "CQ5W-EX-O01",
+   "type": "entrance",
+   "name": "Lift lobby entrance",
+   "openingMm": 1144,
+   "leafMm": 804.6,
+   "leaves": [
+    804.6
+   ],
+   "clearWidthMm": 730,
+   "widthFrom": "door swing in the base",
+   "offBoundaryMm": 0,
+   "recessMm": 0,
+   "midpoint": [
+    15818.5,
+    4624.0
+   ],
+   "positionFrom": "opening points",
+   "roleAssumed": false,
+   "evidence": "Brochure plan page 5: the demise's passage between the two south stairs ends at the lift lobby. Single door swing in the base, leaf about 0.8 m. Counted as the entrance only: the measured clear width (730 mm) is below the 750 mm escape minimum, and the south-west stair has its own doors."
+  },
+  {
+   "id": "CQ5W-EX-O02",
+   "type": "fire-exit",
+   "name": "North stair door",
+   "openingMm": 1000,
+   "leafMm": null,
+   "leaves": [],
+   "clearWidthMm": 1000,
+   "widthFrom": "assumed",
+   "offBoundaryMm": 0,
+   "recessMm": 0,
+   "midpoint": [
+    30471.7,
+    40903.0
+   ],
+   "positionFrom": "label, assumed",
+   "roleAssumed": false,
+   "evidence": "Brochure plan page 5: north stair enclosure on the demise boundary; door position read by eye at the gap in the enclosure, 1.0 m width assumed.",
+   "servesPeople": 42,
+   "minimumClearMm": 750
+  },
+  {
+   "id": "CQ5W-EX-O03",
+   "type": "fire-exit",
+   "name": "South-west stair doors",
+   "openingMm": 1682,
+   "leafMm": 1604.1,
+   "leaves": [
+    828.0,
+    776.1
+   ],
+   "clearWidthMm": 1454,
+   "widthFrom": "door swings in the base, pair of leaves",
+   "offBoundaryMm": 0,
+   "recessMm": 62,
+   "midpoint": [
+    15998.5,
+    7712.0
+   ],
+   "positionFrom": "opening points",
+   "roleAssumed": false,
+   "evidence": "Brochure plan page 5: pair of door swings (leaves about 0.78 and 0.83 m) in the south-west wall beside the passage, opening to the south-west stair. The gate measures one leaf, so its clear width is conservative.",
+   "servesPeople": 43,
+   "minimumClearMm": 750
+  },
+  {
+   "id": "CQ5W-EX-O04",
+   "type": "door",
+   "name": "WC core door",
+   "openingMm": 802,
+   "leafMm": 802.3,
+   "leaves": [
+    802.3
+   ],
+   "clearWidthMm": 727,
+   "widthFrom": "door swing in the base",
+   "offBoundaryMm": 0,
+   "recessMm": 0,
+   "midpoint": [
+    24653.2,
+    16888.9
+   ],
+   "positionFrom": "door swing in the base",
+   "roleAssumed": true,
+   "evidence": "Brochure plan page 5: door swing at the north-west corner of the WC and kitchen core. Leads into the core, not an escape route."
+  },
+  {
+   "id": "CQ5W-EX-O05",
+   "type": "door",
+   "name": "Core door by the passage",
+   "openingMm": 811,
+   "leafMm": 810.9,
+   "leaves": [
+    810.9
+   ],
+   "clearWidthMm": 736,
+   "widthFrom": "door swing in the base",
+   "offBoundaryMm": 0,
+   "recessMm": 0,
+   "midpoint": [
+    18620.2,
+    6448.3
+   ],
+   "positionFrom": "door swing in the base",
+   "roleAssumed": true,
+   "evidence": "Brochure plan page 5: door swing in the wall between the passage and the core. Room behind not identified."
+  },
+  {
+   "id": "CQ5W-EX-O06",
+   "type": "door",
+   "name": "Core door, south wall",
+   "openingMm": 801,
+   "leafMm": 801.4,
+   "leaves": [
+    801.4
+   ],
+   "clearWidthMm": 726,
+   "widthFrom": "door swing in the base",
+   "offBoundaryMm": 0,
+   "recessMm": 0,
+   "midpoint": [
+    23087.5,
+    4588.3
+   ],
+   "positionFrom": "door swing in the base",
+   "roleAssumed": true,
+   "evidence": "Brochure plan page 5: door swing in the south wall to the core. Room behind not identified."
+  },
+  {
+   "id": "CQ5W-EX-O07",
+   "type": "door",
+   "name": "North-east door",
+   "openingMm": 708,
+   "leafMm": 709.5,
+   "leaves": [
+    709.5
+   ],
+   "clearWidthMm": 634,
+   "widthFrom": "door swing in the base",
+   "offBoundaryMm": 0,
+   "recessMm": 0,
+   "midpoint": [
+    32046.9,
+    37386.1
+   ],
+   "positionFrom": "door swing in the base",
+   "roleAssumed": true,
+   "evidence": "Brochure plan page 5: door swing (leaf about 0.71 m) in the stepped north-east wall. Likely a store or riser; not counted as an exit."
+  }
+ ],
+ "exitLabels": [],
+ "travel": {
+  "gridMm": 200,
+  "minPassageMm": 300,
+  "cells": 12502,
+  "unreachableCells": 0,
+  "singleDirectionShare": 0.004,
+  "divergenceShortCells": 0,
+  "floorShareByExit": {
+   "CQ5W-EX-O02": 0.496,
+   "CQ5W-EX-O03": 0.504
+  },
+  "worstTravelM": 21.44,
+  "worstTravelAt": [
+   32447.3,
+   19449.4
+  ],
+  "worstSingleDirectionM": 1.74,
+  "worstSingleDirectionAt": [
+   15447.3,
+   4849.4
+  ],
+  "worstDirectM": 20.63,
+  "worstDirectAt": [
+   32847.3,
+   20049.4
+  ],
+  "worstSingleDirectionDirectM": 1.72,
+  "worstSingleDirectionDirectAt": [
+   15447.3,
+   4849.4
+  ],
+  "limits": {
+   "moreThanOneDirectionM": 45,
+   "oneDirectionM": 18,
+   "divergenceDeg": 45,
+   "divergencePerMetreDeg": 0,
+   "directMoreThanOneM": 30.0,
+   "directOneDirectionM": 12.0
+  }
+ },
+ "disclaimer": "Concept design gate. Not a fire strategy or a building regulations assessment; confirm with a fire engineer and building control."
+}

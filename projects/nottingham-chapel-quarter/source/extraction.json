@@ -1,0 +1,281 @@
+{
+ "source": "source/Chapel-Quarter-brochure-JLL-2023.pdf",
+ "pdfSha256": "1719a82b892b03e330e217668515ffc909d8efc72a8d6697ec7eb322ff411006",
+ "pageIndex": 4,
+ "pageSizePt": [
+  907.087,
+  595.276
+ ],
+ "drawingRecords": 1522,
+ "cropPt": [
+  600,
+  125,
+  736,
+  262
+ ],
+ "scale": {
+  "mmPerPt": 337.038,
+  "nominal": "1:955",
+  "basis": "mean of the calibration demises' published areas",
+  "calibration": [
+   {
+    "label": "5th Floor West",
+    "areaM2": 505.97,
+    "areaPt2": 4436.15,
+    "mmPerPt": 337.722,
+    "linearResidualPct": 0.2,
+    "areaAtCommonScaleM2": 503.92
+   },
+   {
+    "label": "5th Floor East",
+    "areaM2": 1007.3,
+    "areaPt2": 8945.4,
+    "mmPerPt": 335.567,
+    "linearResidualPct": -0.44,
+    "areaAtCommonScaleM2": 1016.15
+   },
+   {
+    "label": "Part 4th Floor East",
+    "areaM2": 951.75,
+    "areaPt2": 8339.42,
+    "mmPerPt": 337.826,
+    "linearResidualPct": 0.23,
+    "areaAtCommonScaleM2": 947.32
+   }
+  ]
+ },
+ "boundary": {
+  "vertices": 16,
+  "areaM2": 503.92,
+  "extentMm": [
+   29600,
+   38383
+  ]
+ },
+ "linework": {
+  "keptLines": 17255,
+  "keptSplines": 3165,
+  "excludedInsideDemise": 7158,
+  "excludedNote": "Strokes more than 450 mm inside a coloured demise are tenant furniture and partitions; excluded as the brief assumes the client fits out a stripped shell"
+ },
+ "columnCandidates": [
+  {
+   "candidate": "SQ-01",
+   "centre": [
+    24789.2,
+    37849.4
+   ],
+   "centrePt": [
+    673.55,
+    149.7
+   ],
+   "sideMm": 453
+  },
+  {
+   "candidate": "SQ-02",
+   "centre": [
+    32069.2,
+    33569.0
+   ],
+   "centrePt": [
+    695.15,
+    162.4
+   ],
+   "sideMm": 506
+  },
+  {
+   "candidate": "SQ-03",
+   "centre": [
+    21869.2,
+    32868.7
+   ],
+   "centrePt": [
+    664.89,
+    164.48
+   ],
+   "sideMm": 445
+  },
+  {
+   "candidate": "SQ-04",
+   "centre": [
+    37518.3,
+    30366.0
+   ],
+   "centrePt": [
+    711.32,
+    171.9
+   ],
+   "sideMm": 442
+  },
+  {
+   "candidate": "SQ-05",
+   "centre": [
+    29149.2,
+    28588.3
+   ],
+   "centrePt": [
+    686.49,
+    177.18
+   ],
+   "sideMm": 445
+  },
+  {
+   "candidate": "SQ-06",
+   "centre": [
+    18701.1,
+    27476.1
+   ],
+   "centrePt": [
+    655.49,
+    180.48
+   ],
+   "sideMm": 445
+  },
+  {
+   "candidate": "SQ-07",
+   "centre": [
+    34597.0,
+    25379.0
+   ],
+   "centrePt": [
+    702.65,
+    186.7
+   ],
+   "sideMm": 453
+  },
+  {
+   "candidate": "SQ-08",
+   "centre": [
+    25981.0,
+    23195.5
+   ],
+   "centrePt": [
+    677.09,
+    193.18
+   ],
+   "sideMm": 491
+  },
+  {
+   "candidate": "SQ-09",
+   "centre": [
+    15656.9,
+    22284.2
+   ],
+   "centrePt": [
+    646.45,
+    195.88
+   ],
+   "sideMm": 457
+  },
+  {
+   "candidate": "SQ-10",
+   "centre": [
+    31430.3,
+    19992.4
+   ],
+   "centrePt": [
+    693.25,
+    202.68
+   ],
+   "sideMm": 457
+  },
+  {
+   "candidate": "SQ-11",
+   "centre": [
+    22926.1,
+    18002.4
+   ],
+   "centrePt": [
+    668.02,
+    208.59
+   ],
+   "sideMm": 445
+  },
+  {
+   "candidate": "SQ-12",
+   "centre": [
+    12605.2,
+    17104.7
+   ],
+   "centrePt": [
+    637.4,
+    211.25
+   ],
+   "sideMm": 453
+  },
+  {
+   "candidate": "SQ-13",
+   "centre": [
+    31327.7,
+    16582.3
+   ],
+   "centrePt": [
+    692.95,
+    212.8
+   ],
+   "sideMm": 455
+  },
+  {
+   "candidate": "SQ-14",
+   "centre": [
+    19885.3,
+    12824.3
+   ],
+   "centrePt": [
+    659.0,
+    223.95
+   ],
+   "sideMm": 506
+  },
+  {
+   "candidate": "SQ-15",
+   "centre": [
+    9555.0,
+    11914.3
+   ],
+   "centrePt": [
+    628.35,
+    226.65
+   ],
+   "sideMm": 422
+  },
+  {
+   "candidate": "SQ-16",
+   "centre": [
+    15232.9,
+    8571.7
+   ],
+   "centrePt": [
+    645.2,
+    236.57
+   ],
+   "sideMm": 404
+  },
+  {
+   "candidate": "SQ-17",
+   "centre": [
+    18099.0,
+    6875.6
+   ],
+   "centrePt": [
+    653.7,
+    241.6
+   ],
+   "sideMm": 393
+  },
+  {
+   "candidate": "SQ-18",
+   "centre": [
+    22278.2,
+    4432.1
+   ],
+   "centrePt": [
+    666.1,
+    248.85
+   ],
+   "sideMm": 407
+  }
+ ],
+ "output": "source/Chapel Quarter 5W - outline plan.dxf",
+ "outputSha256": "94e9ec068a2e10cfe5745fa7a9e471e1374264c2fa961e2c2299fe2937c81080"
+}
