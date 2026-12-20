@@ -77,6 +77,7 @@ class Shell:
     exit_clearance_mm: float
     assumptions: list[str] = field(default_factory=list)
     door_swings: list[DoorSwing] = field(default_factory=list)
+    levels: dict = field(default_factory=dict)
 
     def inward_normal(self, a: tuple[float, float], b: tuple[float, float]) -> tuple[float, float]:
         """Unit normal of segment a-b that points into the floor."""

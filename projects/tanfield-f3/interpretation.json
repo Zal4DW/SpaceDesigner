@@ -2,6 +2,14 @@
  "basis": "Interpretation of the frozen base revision. Classifications follow the method 1.2 viewer, which read them from the Trident letting plan. Review before reuse.",
  "baseRevision": "R01",
  "heightMm": 2700,
+ "levels": {
+  "slabToSlabMm": 3800,
+  "slabToSlabSource": "typical",
+  "raisedFloorMm": 150,
+  "slabMm": 300,
+  "doorHeadMm": 2100,
+  "evidence": "Clear height 2.7 m and a 150 mm access floor void are from the brochure (method 1.2, page 5). Slab to slab is not published, so a typical UK office storey of 3.8 m is assumed; it agrees with the method's atrium illustration, which puts the concourse 3.82 m below."
+ },
  "edgeToleranceMm": 150,
  "defaultEdgeType": "wall",
  "edgeRuns": [
@@ -238,7 +246,8 @@
  ],
  "assumptions": [
   "Wall thickness 140 mm, external sill 380 mm, head 170 mm and mullion spacing near 1.48 m are first-pass display values (method 1.2 section 6)",
-  "Columns whose footprint does not reach the demise boundary are excluded from the shell"
+  "Columns whose footprint does not reach the demise boundary are excluded from the shell",
+  "Slab to slab 3.8 m assumed (typical; not in the brochure)"
  ],
  "egress": {
   "profile": "scotland-nondomestic",

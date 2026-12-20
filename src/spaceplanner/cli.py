@@ -122,6 +122,17 @@ def build(project_dir: Path, *, plan: bool = True) -> int:
     if not gate["passed"]:
         return 2
 
+    from .levels import LevelsError, derive_levels
+
+    try:
+        shell.levels = derive_levels(interpretation)
+    except LevelsError as error:
+        print(f"Storey heights: {error}", file=sys.stderr)
+        return 2
+    lv = shell.levels
+    print(f"Storey: slab to slab {lv['slabToSlabMm'] / 1000:.2f} m ({lv['slabToSlabSource']}), "
+          f"clear {lv['clearHeightMm'] / 1000:.2f} m, ceiling zone {lv['ceilingZoneMm']:.0f} mm")
+
     shell_data = shell_json(shell, transform, base_revision=frozen.revision,
                             base_hash=frozen.sha256)
     _write_json(out / "shell.json", shell_data)
@@ -149,7 +160,8 @@ def build(project_dir: Path, *, plan: bool = True) -> int:
                   f"{len(shell.edges)} edges"),
                  f"Schedule {schedule.initial_total:,} to {schedule.generous_total:,} sq ft",
                  f"{len(shell.columns)} columns, {len(shell.openings)} openings",
-                 f"Clear height {shell.height_mm / 1000:.2f} m",
+                 (f"Clear height {shell.height_mm / 1000:.2f} m, slab to slab "
+                  f"{lv['slabToSlabMm'] / 1000:.2f} m ({lv['slabToSlabSource']})"),
                  (f"Entry and egress gate passed: {gate['occupancy']['design']} people, "
                   f"{sum(d['type'] in ('fire-exit', 'entrance-and-exit') for d in gate['doors'])}"
                   " exits"),
@@ -237,6 +249,15 @@ def site_json(project: dict, project_dir: Path, base_checks: dict, shell, transf
     if "photos" in v:
         data["photos"] = [{"file": Path(ph["source"]).name, "caption": ph.get("caption", ""),
                            "alt": ph.get("alt", "")} for ph in v["photos"]]
+    if v.get("finishes", {}).get("samples"):
+        from .samples import cut_samples
+
+        samples = cut_samples(project_dir, v["finishes"]["samples"], viewer_dir)
+        finishes = {**v["finishes"], "samples": samples}
+        floor = next((s for s in samples if s["surface"] == "floor"), None)
+        if floor and "tones" in floor:
+            finishes["floorTones"] = floor["tones"]
+        data["finishes"] = finishes
     return data
 
 

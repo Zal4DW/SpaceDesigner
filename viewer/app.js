@@ -71,20 +71,22 @@ const floorMat=mat(0xffffff,.98,{map:floorTex});
 function floorShape(points,y,material,parent){const shape=new THREE.Shape();points.forEach((p,i)=>i?shape.lineTo(p.x,-p.y):shape.moveTo(p.x,-p.y));shape.closePath();let g=new THREE.ShapeGeometry(shape);const mesh=new THREE.Mesh(g,material);mesh.rotation.x=-Math.PI/2;mesh.position.y=y;mesh.receiveShadow=true;mesh.userData.planPolygon=points.map(q=>[q.x,-q.y,0]);parent.add(mesh);return mesh}
 const deck=floorShape(floorPts,0,floorMat,shell);
 floorShape(floorPts,-.02,mat(0xb2b9bc,.9,{side:THREE.DoubleSide}),shell);
-const soffit=floorShape(floorPts,2.7,mat(0xe9eae8,.88,{side:THREE.DoubleSide}),ceilingGroup);
+// Storey heights come from the shell data (levels); Tanfield keeps its brochure 2.7 m.
+const H=site?.shell?.levels?.clearHeightM??2.7,DH=site?.shell?.levels?.doorHeadM??2.1;
+const soffit=floorShape(floorPts,H,mat(0xe9eae8,.88,{side:THREE.DoubleSide}),ceilingGroup);
 const outlinePts=floorPts.map(p=>new THREE.Vector3(p.x,0.016,p.y));outlinePts.push(outlinePts[0]);const outline=new THREE.Line(new THREE.BufferGeometry().setFromPoints(outlinePts),new THREE.LineBasicMaterial({color:0x9ca6a9}));shell.add(outline);
-function wall(a,b){segment(shell,a,b,1.35,2.7,.14,wallMat);segment(shell,a,b,.055,.11,.17,trim)}
-function glazing(a,b,{internal=false,sillM=null}={}){const len=a.distanceTo(b);if(len<.12)return;const sill=sillM??(internal?.06:.38),head=.17,gh=2.7-sill-head;
-  segment(shell,a,b,sill/2,sill,.16,wallMat);segment(shell,a,b,2.7-head/2,head,.16,offwhite);const pane=segment(shell,a,b,sill+gh/2,gh,.045,glassMat,false),bars=[];
+function wall(a,b){segment(shell,a,b,H/2,H,.14,wallMat);segment(shell,a,b,.055,.11,.17,trim)}
+function glazing(a,b,{internal=false,sillM=null}={}){const len=a.distanceTo(b);if(len<.12)return;const sill=sillM??(internal?.06:.38),head=.17,gh=H-sill-head;
+  segment(shell,a,b,sill/2,sill,.16,wallMat);segment(shell,a,b,H-head/2,head,.16,offwhite);const pane=segment(shell,a,b,sill+gh/2,gh,.045,glassMat,false),bars=[];
   const n=Math.max(1,Math.round(len/1.48));for(let i=0;i<=n;i++){const t=i/n,p=a.clone().lerp(b,t);bars.push(box(shell,p.x,sill+gh/2,p.y,.052,gh,.086,mullion,-Math.atan2(b.y-a.y,b.x-a.x),false))}
   glassRuns.push({a:a.clone(),b:b.clone(),pane,bars,sill,gh})
   if(!internal)segment(shell,a,b,sill+.035,.07,.17,trim,false)
 }
-function door(a,b){const len=a.distanceTo(b);segment(shell,a,b,2.53,.34,.14,wallMat);const leaf=segment(shell,a,b,1.05,2.1,.065,mat(0xe3e5e4,.78));const side=a.clone().lerp(b,.88);const handle=box(shell,side.x,1.02,side.y,.075,.045,.16,metal);doorLeaves.push({a:a.clone(),b:b.clone(),leaf,handle})}
+function door(a,b){const len=a.distanceTo(b);segment(shell,a,b,(DH+H)/2,H-DH,.14,wallMat);const leaf=segment(shell,a,b,DH/2,DH,.065,mat(0xe3e5e4,.78));const side=a.clone().lerp(b,.88);const handle=box(shell,side.x,1.02,side.y,.075,.045,.16,metal);doorLeaves.push({a:a.clone(),b:b.clone(),leaf,handle})}
 const columns=[];let curved=[],daylight=[],mapWindows=[];
 if(site){
  const {buildShell}=await import('./site.js');
- ({daylight}=buildShell({THREE,data:site.shell,sillM:site.finishes?.glazingSillM,shell,columns,wall,glazing,door,box,trim,columnMat,floorPts}));
+ ({daylight}=buildShell({THREE,data:site.shell,height:H,sillM:site.finishes?.glazingSillM,shell,columns,wall,glazing,door,box,trim,columnMat,floorPts}));
 }else{
 // Fixed shell walls and actual glazed portions, inferred from the letting plan.
 const polyWall=ps=>{let q=arr(ps);for(let i=1;i<q.length;i++)wall(q[i-1],q[i])};
@@ -103,7 +105,7 @@ for(let i=1;i<curved.length;i++)glazing(curved[i-1],curved[i],{internal:true});
 polyWall([[315.84,242.84],[562.92,242.84],[579.96,258.62]]);
 door(P(289.5,243.2),P(315.84,242.84));
 // Existing round and octagonal structural columns (centres extracted from PDF).
-function column(x,y,r,round=true){let p=P(x,y);const c=new THREE.Mesh(new THREE.CylinderGeometry(r,r,2.7,round?24:8),columnMat);c.position.set(p.x,1.35,p.y);c.rotation.y=Math.PI/8;c.castShadow=true;c.receiveShadow=true;shell.add(c);columns.push({x:p.x,z:p.y,r});let base=new THREE.Mesh(new THREE.CylinderGeometry(r+.022,r+.022,.06,round?24:8),trim);base.position.set(p.x,.03,p.y);shell.add(base)}
+function column(x,y,r,round=true){let p=P(x,y);const c=new THREE.Mesh(new THREE.CylinderGeometry(r,r,H,round?24:8),columnMat);c.position.set(p.x,H/2,p.y);c.rotation.y=Math.PI/8;c.castShadow=true;c.receiveShadow=true;shell.add(c);columns.push({x:p.x,z:p.y,r});let base=new THREE.Mesh(new THREE.CylinderGeometry(r+.022,r+.022,.06,round?24:8),trim);base.position.set(p.x,.03,p.y);shell.add(base)}
 [[285,346.6],[380.7,442.2],[476.4,538],[763.2,633.9]].forEach(q=>column(...q,.40,true));
 [[380.7,251.5],[572.1,251.5],[572.1,442.3],[763.3,442.3]].forEach(q=>column(...q,.55,false));
 }
@@ -115,10 +117,10 @@ const xs=floorPts.map(p=>p.x),zs=floorPts.map(p=>p.y);
 const B={minX:Math.min(...xs),maxX:Math.max(...xs),minZ:Math.min(...zs),maxZ:Math.max(...zs)};
 const G=site?{x0:Math.floor(B.minX),x1:Math.ceil(B.maxX),z0:Math.floor(B.minZ),z1:Math.ceil(B.maxZ)}:{x0:-19,x1:20,z0:-15,z1:15};
 const LG=site?{x0:G.x0+1.2,x1:G.x1,z0:G.z0+1.2,z1:G.z1}:{x0:-16,x1:19,z0:-13,z1:14};
-for(let x=G.x0;x<G.x1;x+=pitchGrid){let start=null;for(let z=G.z0;z<=G.z1;z+=.12){let ok=inside(x,z);if(ok&&start===null)start=z;if(!ok&&start!==null){gridSegments.push(x,2.694,start,x,2.694,z-.12);start=null}}}
-for(let z=G.z0;z<G.z1;z+=pitchGrid){let start=null;for(let x=G.x0;x<=G.x1;x+=.12){let ok=inside(x,z);if(ok&&start===null)start=x;if(!ok&&start!==null){gridSegments.push(start,2.693,z,x-.12,2.693,z);start=null}}}
+for(let x=G.x0;x<G.x1;x+=pitchGrid){let start=null;for(let z=G.z0;z<=G.z1;z+=.12){let ok=inside(x,z);if(ok&&start===null)start=z;if(!ok&&start!==null){gridSegments.push(x,H-.006,start,x,H-.006,z-.12);start=null}}}
+for(let z=G.z0;z<G.z1;z+=pitchGrid){let start=null;for(let x=G.x0;x<=G.x1;x+=.12){let ok=inside(x,z);if(ok&&start===null)start=x;if(!ok&&start!==null){gridSegments.push(start,H-.007,z,x-.12,H-.007,z);start=null}}}
 const gridGeo=new THREE.BufferGeometry();gridGeo.setAttribute('position',new THREE.Float32BufferAttribute(gridSegments,3));ceilingGroup.add(new THREE.LineSegments(gridGeo,ceilGridMat));
-for(let x=LG.x0;x<LG.x1;x+=4.8)for(let z=LG.z0;z<LG.z1;z+=3.6)if(inside(x-.7,z)&&inside(x+.7,z))box(ceilingGroup,x,2.688,z,1.2,.018,.18,whiteLight,0,false);
+for(let x=LG.x0;x<LG.x1;x+=4.8)for(let z=LG.z0;z<LG.z1;z+=3.6)if(inside(x-.7,z)&&inside(x+.7,z))box(ceilingGroup,x,H-.012,z,1.2,.018,.18,whiteLight,0,false);
 
 if(!site){
 // Atrium context: the curved interior frontage looks to a shared gallery, not the city.
@@ -197,7 +199,7 @@ function openGlazedDoor(da,db,n){
  for(const bar of run.bars){const t=new THREE.Vector2(bar.position.x,bar.position.z).sub(run.a).dot(dir);if(t>t0+.06&&t<t1-.06)bar.visible=false}
  for(const t of [t0,t1]){const p=run.a.clone().addScaledVector(dir,t);box(shell,p.x,run.sill+run.gh/2,p.y,.06,run.gh,.09,mullion,-Math.atan2(dir.y,dir.x),false)}
  const hinge=run.a.clone().addScaledVector(dir,t0),open=hinge.clone().addScaledVector(n,w);
- segment(shell,hinge,open,1.05,2.1,.04,glassMat,false);
+ segment(shell,hinge,open,DH/2,DH,.04,glassMat,false);
  segment(shell,hinge,open,2.12,.06,.05,mullion,false);segment(shell,hinge,open,.03,.06,.05,mullion,false);
  openDoorMid=mid;
 }
@@ -206,8 +208,8 @@ function approachLobby(da,db,n){
  const out=n.clone().negate(),t=db.clone().sub(da).normalize(),w=da.distanceTo(db),depth=3.2,half=w/2+1.1;
  const mid=da.clone().lerp(db,.5),c=mid.clone().addScaledVector(out,depth/2);
  const corner=(s,d)=>mid.clone().addScaledVector(t,s*half).addScaledVector(out,d);
- const lobbyFloor=new THREE.Mesh(new THREE.PlaneGeometry(2*half,depth),mat(0x9a9c9f,.9));lobbyFloor.rotation.x=-Math.PI/2;lobbyFloor.rotation.z=-Math.atan2(t.y,t.x);lobbyFloor.position.set(c.x,.002,c.y);shell.add(lobbyFloor);
- const lobbyCeil=lobbyFloor.clone();lobbyCeil.material=mat(0xf0f0ef,.9);lobbyCeil.rotation.x=Math.PI/2;lobbyCeil.position.y=2.7;shell.add(lobbyCeil);
+ const box4=[corner(-1,0),corner(1,0),corner(1,depth),corner(-1,depth)];
+ floorShape(box4,.002,mat(0x9a9c9f,.9,{side:THREE.DoubleSide}),shell);floorShape(box4,H,mat(0xf0f0ef,.9,{side:THREE.DoubleSide}),shell);
  wall(corner(-1,0),corner(-1,depth));wall(corner(1,0),corner(1,depth));wall(corner(-1,depth),corner(1,depth));
  wall(corner(-1,0),da.distanceTo(corner(-1,0))<db.distanceTo(corner(-1,0))?da:db);wall(corner(1,0),db.distanceTo(corner(1,0))<da.distanceTo(corner(1,0))?db:da);
 }
@@ -296,7 +298,7 @@ let last=performance.now(),lastMap=0;function animate(now){if(boot.failed)return
  let f=-joystick.y+(keys.has('w')||keys.has('arrowup')?1:0)-(keys.has('s')||keys.has('arrowdown')?1:0),s=joystick.x+(keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0);const mag=Math.hypot(f,s);if(mag>.035){freeWalk();const speed=(keys.has('shift')?4.2:2.5)*dt/Math.max(1,mag);const dx=(Math.sin(yaw)*f+Math.cos(yaw)*s)*speed,dz=(-Math.cos(yaw)*f+Math.sin(yaw)*s)*speed;if(canWalk(walkPos.x+dx,walkPos.y))walkPos.x+=dx;if(canWalk(walkPos.x,walkPos.y+dz))walkPos.y+=dz;updateCamera();if(now-lastMap>45){drawMap();lastMap=now}}}
  renderer.render(scene,camera);
 }
-const applyFinish=await finishes({gallery:!site,openDoorMid,profile:site?.finishes||{},daylight,bounds:site?{...LG,extent:4*Math.ceil((Math.max(B.maxX-B.minX,B.maxZ-B.minZ)+4)/4)}:null,boot,shell,ceilingGroup,atrium,renderer,deck,soffit,columns,floorPts,curved,P,offwhite,wallMat,trim,columnMat,mullion,glassMat,whiteLight,inside,hemi,sun,fill})
+const applyFinish=await finishes({gallery:!site,height:H,dataBase:site?'data/'+siteId+'/':'',openDoorMid,profile:site?.finishes||{},daylight,bounds:site?{...LG,extent:4*Math.ceil((Math.max(B.maxX-B.minX,B.maxZ-B.minZ)+4)/4)}:null,boot,shell,ceilingGroup,atrium,renderer,deck,soffit,columns,floorPts,curved,P,offwhite,wallMat,trim,columnMat,mullion,glassMat,whiteLight,inside,hemi,sun,fill})
 function selectFinish(value){
  const real=value==='existing'
  applyFinish(real)

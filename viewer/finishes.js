@@ -1,6 +1,6 @@
 import * as T from './three.module.js';
 // Shared world-space finish maps. 40 m square in plan, with daylight and contact shading.
-export async function finishes({gallery:withGallery=true,daylight=[],bounds=null,profile={},openDoorMid=null,boot,shell,ceilingGroup,atrium,renderer,deck,soffit,columns,floorPts,curved,P,offwhite,wallMat,trim,columnMat,mullion,glassMat,whiteLight,inside,hemi,sun,fill}){
+export async function finishes({gallery:withGallery=true,height:HT=2.7,dataBase='',daylight=[],bounds=null,profile={},openDoorMid=null,boot,shell,ceilingGroup,atrium,renderer,deck,soffit,columns,floorPts,curved,P,offwhite,wallMat,trim,columnMat,mullion,glassMat,whiteLight,inside,hemi,sun,fill}){
  const room=new T.Group(), overhead=new T.Group(), gallery=new T.Group()
  const plainRoof=ceilingGroup.children.slice(),plainHall=atrium.children.slice()
  shell.add(room);ceilingGroup.add(overhead);atrium.add(gallery)
@@ -26,6 +26,12 @@ export async function finishes({gallery:withGallery=true,daylight=[],bounds=null
  // A site can describe its own finishes from its brochure photographs (site.json "finishes").
  // Without one, the Tanfield method 1.2 finishes are used unchanged.
  const carpet=profile.floor==='checker-carpet',grid=profile.ceiling==='grid-600'
+ // Samples cut from the brochure photographs (spaceplanner build): colours per surface,
+ // and a fibre grain laid over the carpet pattern.
+ const sample=k=>(profile.samples||[]).find(s=>s.surface===k)
+ const sampled=k=>sample(k)?solid(parseInt(sample(k).colour.slice(1),16)):null
+ let grainImage=null
+ if(sample('floor')?.grain){grainImage=new Image();grainImage.src=dataBase+sample('floor').grain;try{await grainImage.decode()}catch{grainImage=null}}
  const tone=(hex,d)=>{const v=parseInt(hex.slice(1),16);return [(v>>16)+d,(v>>8&255)+d,(v&255)+d].map(c=>Math.max(0,Math.min(255,Math.round(c))))}
  const recessed=[]
  // Tanfield keeps its original 40 m map and light grid; other sites size both to the floor.
@@ -34,12 +40,12 @@ export async function finishes({gallery:withGallery=true,daylight=[],bounds=null
   if(!inside(x-.85,z-.2)||!inside(x+.85,z+.2)||!inside(x-.85,z+.2)||!inside(x+.85,z-.2)||columns.some(c=>Math.abs(x-c.x)<1.35&&Math.abs(z-c.z)<.86))continue
   lightPositions.push([x,z])
   if(grid){recessed.push([x,z]);continue}
-  instance(overhead,silver,x,2.54,z,1.46,.046,.205)
-  instance(overhead,led,x,2.51,z,1.43,.019,.19)
-  for(const sign of [-1,1])instance(overhead,shadow,x+sign*.54,2.62,z,.007,.16,.007)
+  instance(overhead,silver,x,HT-.16,z,1.46,.046,.205)
+  instance(overhead,led,x,HT-.19,z,1.43,.019,.19)
+  for(const sign of [-1,1])instance(overhead,shadow,x+sign*.54,HT-.08,z,.007,.16,.007)
  }
  // Recessed 1200 x 600 LED panels sit flush in the grid: a thin luminous face just below it.
- for(const [x,z] of recessed)instance(overhead,led,Math.round(x/.6)*.6,2.692,Math.round(z/.6)*.6+.3,1.18,.006,.58)
+ for(const [x,z] of recessed)instance(overhead,led,Math.round(x/.6)*.6,HT-.008,Math.round(z/.6)*.6+.3,1.18,.006,.58)
  function makeMap(top){
   const c=document.createElement('canvas'),n=c.width=c.height=2048,ctx=c.getContext('2d',{willReadFrequently:true}),scale=n/E
   ctx.setTransform(scale,0,0,scale,n/2,n/2)
@@ -55,9 +61,16 @@ export async function finishes({gallery:withGallery=true,daylight=[],bounds=null
      if(odd)ctx.fillRect(x+o,z,w,t);else ctx.fillRect(x,z+o,t,w)
     }
    }
+   if(grainImage){
+    // Photographed carpet grain, one swatch per tile, blended over the tones.
+    const pattern=ctx.createPattern(grainImage,'repeat'),k=t/grainImage.width
+    pattern.setTransform(new DOMMatrix([k,0,0,k,0,0]))
+    ctx.save();ctx.globalCompositeOperation='overlay';ctx.globalAlpha=.85;ctx.fillStyle=pattern;ctx.fillRect(-half,-half,E,E);ctx.restore()
+   }else{
    const data=ctx.getImageData(0,0,n,n),pix=data.data
    for(let i=0;i<pix.length;i+=4){let delta=18*(rand()+rand()-1);for(let j=0;j<3;j++)pix[i+j]+=delta}
    ctx.putImageData(data,0,0)
+   }
    for(const {a,b,inward:[nx,nz]} of daylight){
     const mx=(a[0]+b[0])/2,mz=(a[1]+b[1])/2
     const g=ctx.createLinearGradient(mx,mz,mx+nx*6,mz+nz*6)
@@ -140,7 +153,7 @@ export async function finishes({gallery:withGallery=true,daylight=[],bounds=null
   }
   const tex=new T.CanvasTexture(c);tex.repeat.set(1/E,1/E);tex.offset.set(.5,.5);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=Math.min(renderer.capabilities.getMaxAnisotropy(),8)
   const material=new T.MeshBasicMaterial({map:tex,side:T.DoubleSide,toneMapped:false})
-  material.userData.surface=top?2.7:0
+  material.userData.surface=top?HT:0
   return material
  }
  await boot.step('Creating the floor texture')
@@ -190,9 +203,12 @@ if(withGallery){
   g(r+.47,1.33,2.67,.09,panes[i%5]);g(r+.36,2.26,.047,.043,i%4?led:amber)
   g(r+.26,.63,1.19,.09,i%6===0?timber:panes[2])
   if(i%8===0){g(r-.12,1.315,2.7,.39,white);g(r-.13,-1.96,3.64,.4,white)}
-  g(r,-1.87,3.63,.07,panes[(i+2)%5]);g(r-.1,-1.05,.07,.08,dark)
+  g(r,-1.935,3.77,.07,panes[(i+2)%5]);g(r-.1,-1.05,.07,.08,dark)
   if(i%6===0)g(r-.2,-1.87,3.63,.14,timber)
  }
+ // Back wall behind the shopfronts on both levels, away from the suite, so no
+ // gaps open onto the exterior view.
+ {const back=new T.Mesh(new T.CylinderGeometry(r+.6,r+.6,8.5,64,1,true,.68,2*Math.PI-1.36),solid(0xd9d8d4));back.material.side=T.BackSide;back.position.set(origin.x,4.68-4.25,origin.y);gallery.add(back)}
  const foliage=[0x456b40,0x79944e,0x4e7744,0x587640,0x678d50].map(c=>solid(c))
  const bark=solid(0x795b42)
  instance(gallery,bark,origin.x-.55,-1.19,origin.y+.5,.17,5.16,.17,.3,unit,-.087)
@@ -204,14 +220,21 @@ if(withGallery){
  }
   flush()
  const frame=profile.frames==='silver'?solid(0xdfe3e6,.38):dark
- const palette=new Map([[offwhite,white],[wallMat,solid(0xf5f4f2)],[columnMat,solid(0xf9f8f7)],[mullion,frame],[trim,timber],[glassMat,solid(0xc5e2f4,.24,{transparent:true,opacity:.074,depthWrite:false})]])
+ const wallFinish=sampled('wall')||solid(0xf5f4f2),skirting=sampled('skirting')||timber
+ const palette=new Map([[offwhite,white],[wallMat,wallFinish],[columnMat,sampled('column')||(sample('wall')?wallFinish:solid(0xf9f8f7))],[mullion,frame],[trim,skirting],[glassMat,solid(0xc5e2f4,.24,{transparent:true,opacity:.074,depthWrite:false})]])
  const changes=[]
+ // White model keeps the atrium's full geometry (gallery floor, concourse below, roof) in
+ // neutral materials, so the simplified hall with its open void is no longer needed.
+ const neutral=solid(0xe9eae8,.9),neutralGlass=solid(0xd8e6ee,.2,{transparent:true,opacity:.18,depthWrite:false})
+ const galleryParts=[]
+ if(withGallery)gallery.traverse(o=>{if(o.isMesh&&!o.material.isMeshBasicMaterial)galleryParts.push([o,o.material,o.material.transparent?neutralGlass:neutral])})
  shell.children.forEach(o=>{if(palette.has(o.material))changes.push([o,o.material,o.material===trim&&o.position.y>.2?silver:palette.get(o.material)])})
  return function apply(real){
   changes.forEach(([o,old,next])=>o.material=real?next:old)
   deck.material=real?floor:base
-  plainRoof.forEach(c=>c.visible=!real);plainHall.forEach(c=>c.visible=!real)
-  room.visible=gallery.visible=overhead.visible=real
+  plainRoof.forEach(c=>c.visible=!real);plainHall.forEach(c=>c.visible=!real&&!withGallery)
+  galleryParts.forEach(([o,own,plain])=>o.material=real?own:plain)
+  room.visible=overhead.visible=real;gallery.visible=withGallery
   hemi.intensity=real?2.37:2;sun.intensity=real?1.35:2.05;fill.intensity=real?.79:.55
   renderer.shadowMap.needsUpdate=true
   if(renderer.isSoftware){renderer.cache=null;renderer.lastKey=''}

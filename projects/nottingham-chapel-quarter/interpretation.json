@@ -1,7 +1,19 @@
 {
  "basis": "Interpretation of the frozen base revision R01, read from the JLL brochure plan (page 5) and its photographs. Review before reuse.",
  "baseRevision": "R01",
- "heightMm": 2700,
+ "heightMm": 2600,
+ "levels": {
+  "slabToSlabMm": 3500,
+  "slabToSlabSource": "estimated",
+  "range": [
+   3400,
+   3900
+  ],
+  "raisedFloorMm": 150,
+  "slabMm": 300,
+  "doorHeadMm": 2100,
+  "evidence": "Not published. Estimated from the brochure cover photograph: the floor markers L3, L4 and L5 on the glazed stair tower are about 186 px apart, against about 125 px for the ground floor entrance doors (taken as 2.1 to 2.4 m tall), which gives 3.4 to 3.9 m a storey once the upward foreshortening is allowed for. The lowest reading, rounded to 3.5 m, is used as the worst case. The brochure lists raised floors, suspended ceilings and VRF air conditioning but no depths: raised floor 150 mm and slab 300 mm are typical figures, and the clear height is then set at 2.6 m (the low end of the usual 2.6 to 2.75 m), leaving a 450 mm ceiling zone for the VRF cassettes."
+ },
  "edgeToleranceMm": 200,
  "defaultEdgeType": "wall",
  "edgeRuns": [
@@ -344,7 +356,7 @@
   }
  ],
  "assumptions": [
-  "Clear height 2.7 m assumed (not stated in the brochure)",
+  "Clear height 2.6 m assumed (not in the brochure): worst case from a 3.5 m slab to slab estimated from the cover photograph",
   "Columns 450 mm square as drawn; facade mullion spacing and sill heights are display values",
   "The outgoing tenant's partitions and furniture are excluded: Cat A shell assumed",
   "Columns whose footprint does not reach the demise boundary are excluded from the shell"

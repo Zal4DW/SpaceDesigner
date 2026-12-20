@@ -189,15 +189,73 @@
   },
   "finishes": {
    "floor": "checker-carpet",
-   "floorTones": [
-    "#a4a5a8",
-    "#8b8c90"
-   ],
    "tileM": 0.5,
    "ceiling": "grid-600",
    "frames": "silver",
-   "evidence": "Brochure pages 4 and 5: fifth-floor and typical floor photographs",
-   "glazingSillM": 0.05
+   "evidence": "Brochure pages 4 and 5. Colours and carpet grain are cut from the photographs by `spaceplanner build` (finishes.samples), white balanced against the ceiling.",
+   "glazingSillM": 0.05,
+   "samples": [
+    {
+     "surface": "floor",
+     "photo": "source/photos/typical-floor.jpeg",
+     "page": 4,
+     "region": [
+      380,
+      540,
+      1000,
+      620
+     ],
+     "pattern": "checker",
+     "sizeM": 0.5,
+     "grain": {
+      "photo": "source/photos/fifth-floor-glazing.jpeg",
+      "region": [
+       860,
+       630,
+       1180,
+       737
+      ]
+     },
+     "note": "Tile tones from the quarter-turned carpet in the foreground, clear of sunlit patches; fibre grain from the near carpet in the fifth-floor photograph"
+    },
+    {
+     "surface": "ceiling",
+     "photo": "source/photos/typical-floor.jpeg",
+     "page": 4,
+     "region": [
+      1140,
+      130,
+      1330,
+      185
+     ],
+     "whiteReference": true,
+     "note": "600 mm ceiling tiles between light panels; used as the white reference"
+    },
+    {
+     "surface": "wall",
+     "photo": "source/photos/typical-floor.jpeg",
+     "page": 4,
+     "region": [
+      1010,
+      250,
+      1200,
+      380
+     ],
+     "note": "Plain painted end wall"
+    },
+    {
+     "surface": "skirting",
+     "photo": "source/photos/typical-floor.jpeg",
+     "page": 4,
+     "region": [
+      1000,
+      391,
+      1220,
+      397
+     ],
+     "note": "Timber skirting along the end wall"
+    }
+   ]
   },
   "photos": [
    {

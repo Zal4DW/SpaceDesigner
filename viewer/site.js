@@ -78,7 +78,7 @@ function openingsOn(a, b, openings, V) {
 // Build the empty shell from shell.json: floor edges classified as wall,
 // external glazing or internal glazing, openings as doors, columns as drawn.
 // Returns the daylight edges (external glazing with its inward normal).
-export function buildShell({THREE, data, sillM = null, shell, columns, wall, glazing, door, box, trim, columnMat, floorPts}) {
+export function buildShell({THREE, data, height = 2.7, sillM = null, shell, columns, wall, glazing, door, box, trim, columnMat, floorPts}) {
   const V = THREE.Vector2;
   const daylight = [];
   const inside = (x, z) => {
@@ -130,13 +130,13 @@ export function buildShell({THREE, data, sillM = null, shell, columns, wall, gla
         if (l > best) { best = l; angle = -Math.atan2(q.y - p.y, q.x - p.x); }
       }
       const side = Math.max(best, c.radiusM * 2);
-      box(shell, c.centre[0], 1.35, c.centre[1], side, 2.7, side, columnMat, angle);
+      box(shell, c.centre[0], height / 2, c.centre[1], side, height, side, columnMat, angle);
       box(shell, c.centre[0], .03, c.centre[1], side + .044, .06, side + .044, trim, angle);
       columns.push({x: c.centre[0], z: c.centre[1], r: side * .62});
     } else {
       const r = c.radiusM, round = c.shape !== 'octagonal';
-      const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 2.7, round ? 24 : 8), columnMat);
-      m.position.set(c.centre[0], 1.35, c.centre[1]); m.rotation.y = Math.PI / 8;
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, height, round ? 24 : 8), columnMat);
+      m.position.set(c.centre[0], height / 2, c.centre[1]); m.rotation.y = Math.PI / 8;
       m.castShadow = m.receiveShadow = true; shell.add(m);
       columns.push({x: c.centre[0], z: c.centre[1], r});
     }

@@ -3,6 +3,16 @@
  "baseSha256": "e9828ce42f8ceee8722b1137a5eb943324c2f51b80497ee035537fa6ec96bc95",
  "units": "m",
  "heightM": 2.7,
+ "levels": {
+  "clearHeightM": 2.7,
+  "slabToSlabM": 3.8,
+  "slabM": 0.3,
+  "raisedFloorM": 0.15,
+  "doorHeadM": 2.1,
+  "slabToSlabSource": "typical",
+  "evidence": "Clear height 2.7 m and a 150 mm access floor void are from the brochure (method 1.2, page 5). Slab to slab is not published, so a typical UK office storey of 3.8 m is assumed; it agrees with the method's atrium illustration, which puts the concourse 3.82 m below.",
+  "ceilingZoneM": 0.65
+ },
  "boundary": [
   [
    9.7607,
@@ -2025,7 +2035,8 @@
  ],
  "assumptions": [
   "Wall thickness 140 mm, external sill 380 mm, head 170 mm and mullion spacing near 1.48 m are first-pass display values (method 1.2 section 6)",
-  "Columns whose footprint does not reach the demise boundary are excluded from the shell"
+  "Columns whose footprint does not reach the demise boundary are excluded from the shell",
+  "Slab to slab 3.8 m assumed (typical; not in the brochure)"
  ],
  "derivedFrom": "frozen base DXF: boundary and column layers named in project.json"
 }
